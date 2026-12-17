@@ -34,6 +34,7 @@ Suricata Rules
    sip-keywords
    sdp-keywords
    sctp-keywords
+   goose-keywords
    rfb-keywords
    mqtt-keywords
    ike-keywords

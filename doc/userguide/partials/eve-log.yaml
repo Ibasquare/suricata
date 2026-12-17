@@ -240,6 +240,8 @@ outputs:
         - ssh
         - arp:
             enabled: no
+        - goose:
+            enabled: no
         - ntp:
             enabled: no
         - snmp

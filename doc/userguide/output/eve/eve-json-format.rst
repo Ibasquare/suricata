@@ -3328,6 +3328,82 @@ Example of ARP logging: request and response
     "dest_ip": "10.10.10.1"
   }
 
+Event type: GOOSE
+-----------------
+
+GOOSE (IEC 61850-8-1) messages are logged one event per packet. See
+:doc:`../../rules/goose-keywords` for the protocol.
+
+Fields
+~~~~~~
+
+* "src_mac": source MAC address, which identifies the publisher
+* "dest_mac": destination MAC address, usually a multicast address
+* "appid": application identifier of the header
+* "length": length of the header and the PDU
+* "header_simulation": simulation bit of Reserved 1 in the header
+* "reserved1", "reserved2": the reserved fields of the header
+* "gocbref": reference of the GOOSE control block
+* "time_allowed_to_live": milliseconds before the next message is expected
+* "datset": reference of the data set
+* "goid" (optional): identifier of the message
+* "t": time of the last state change
+* "t_quality": quality of "t": "leap_seconds_known", "clock_failure",
+  "clock_not_synchronized" and "time_accuracy"
+* "stnum": state number, incremented on each change of the data set
+* "sqnum": sequence number, incremented on each repetition of a state
+* "simulation": simulation (test) flag of the PDU
+* "confrev": configuration revision of the data set
+* "ndscom": set when the data set needs commissioning
+* "num_dataset_entries": number of values in the data set, as announced
+* "data": the values of the data set, one object per value named after
+  its type: "boolean", "bit_string", "integer", "unsigned",
+  "floating_point", "octet_string", "visible_string", "binary_time",
+  "bcd", "boolean_array", "objid", "mms_string" or "utc_time", and
+  "array" and "structure" with the values they hold. Bit strings are
+  logged as strings of 0 and 1, octet strings as hexadecimal.
+
+Only the header fields are logged when the PDU is not valid.
+
+Example
+~~~~~~~
+
+A protection relay that reports a trip:
+
+::
+
+  "goose": {
+    "src_mac": "02:30:a7:00:00:01",
+    "dest_mac": "01:0c:cd:01:00:01",
+    "appid": 4097,
+    "length": 117,
+    "header_simulation": false,
+    "reserved1": 0,
+    "reserved2": 0,
+    "gocbref": "IED1CTRL/LLN0$GO$gcb01",
+    "time_allowed_to_live": 2000,
+    "datset": "IED1CTRL/LLN0$DS_Trip",
+    "goid": "IED1_Trip",
+    "t": "2026-12-17T10:00:00.750000+0000",
+    "t_quality": {
+      "leap_seconds_known": false,
+      "clock_failure": false,
+      "clock_not_synchronized": false,
+      "time_accuracy": 10
+    },
+    "stnum": 2,
+    "sqnum": 0,
+    "simulation": false,
+    "confrev": 1,
+    "ndscom": false,
+    "num_dataset_entries": 3,
+    "data": [
+      {"boolean": true},
+      {"bit_string": "0000000000000"},
+      {"utc_time": "2026-12-17T10:00:00.500000+0000"}
+    ]
+  }
+
 Event type: POP3
 ----------------
 

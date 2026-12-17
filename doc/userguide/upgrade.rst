@@ -53,6 +53,11 @@ Major Changes
   (``max-rcpt-size``, ``max-rcpt``); recipients past either limit are not
   logged or matched. See :ref:`suricata-yaml-configure-smtp`.
 - LLMNR protocol parser, logger and sticky buffers are implemented.
+- IEC 61850-8-1 GOOSE packets, Ethernet type ``0x88B8``, are now
+  decoded instead of being counted as an unknown Ethernet type. They
+  can be logged with the new ``goose`` EVE event type, disabled by
+  default, and matched with the new ``goose.*`` keywords. See
+  :doc:`rules/goose-keywords`.
 - ERSPAN Type III (GRE protocol type ``0x22EB``) is now decoded. Only
   Ethernet frames are supported; other frame types set the
   ``erspan.unsupported_encapsulation`` decoder event.

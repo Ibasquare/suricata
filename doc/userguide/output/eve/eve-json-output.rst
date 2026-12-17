@@ -357,6 +357,19 @@ YAML::
 The logger is disabled by default since ARP can generate a large
 number of events.
 
+GOOSE
+~~~~~
+
+IEC 61850-8-1 GOOSE packets are logged as one entry per packet.
+
+YAML::
+
+        - goose:
+            enabled: no
+
+The logger is disabled by default: every publisher sends a message at
+least once per second, and many in a burst when its state changes.
+
 Netflow
 ~~~~~~~
 
