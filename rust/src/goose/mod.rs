@@ -19,6 +19,7 @@
 
 //! IEC 61850-8-1 GOOSE, the frames of Ethernet type 0x88b8.
 
+pub mod detect;
 pub mod goose;
 pub mod log;
 pub mod parser;

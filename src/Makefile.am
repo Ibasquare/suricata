@@ -158,6 +158,7 @@ noinst_HEADERS = \
 	detect-engine.h \
 	detect-entropy.h \
 	detect-etherhdr.h \
+	detect-goose.h \
 	detect-fast-pattern.h \
 	detect-file-data.h \
 	detect-file-hash-common.h \
@@ -735,6 +736,7 @@ libsuricata_c_a_SOURCES = \
 	detect-engine.c \
 	detect-entropy.c \
 	detect-etherhdr.c \
+	detect-goose.c \
 	detect-fast-pattern.c \
 	detect-file-data.c \
 	detect-file-hash-common.c \
