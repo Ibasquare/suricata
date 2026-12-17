@@ -350,6 +350,8 @@ outputs:
         - imap
         - arp:
             enabled: no        # Many events can be logged. Disabled by default
+        - goose:
+            enabled: no        # Many events can be logged. Disabled by default
         - dhcp:
             enabled: yes
             # When extended mode is on, all DHCP messages are logged

@@ -81,6 +81,7 @@
 #include "app-layer-parser.h"
 #include "output-filestore.h"
 #include "output-json-arp.h"
+#include "output-json-goose.h"
 #include "output-json-llmnr.h"
 
 typedef struct RootLogger_ {
@@ -1235,6 +1236,8 @@ void OutputRegisterLoggers(void)
     }
     /* ARP JSON logger */
     JsonArpLogRegister();
+    /* GOOSE JSON logger */
+    JsonGooseLogRegister();
     /* LLMNR JSON logger */
     JsonLLMNRLogRegister();
     /* IMAP JSON logger. */

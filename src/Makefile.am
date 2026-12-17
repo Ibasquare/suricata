@@ -354,6 +354,7 @@ noinst_HEADERS = \
 	output-json-alert.h \
 	output-json-anomaly.h \
 	output-json-arp.h \
+	output-json-goose.h \
 	output-json-dcerpc.h \
 	output-json-dhcp.h \
 	output-json-dnp3-objects.h \
@@ -926,6 +927,7 @@ libsuricata_c_a_SOURCES = \
 	output-json-alert.c \
 	output-json-anomaly.c \
 	output-json-arp.c \
+	output-json-goose.c \
 	output-json-common.c \
 	output-json-dcerpc.c \
 	output-json-dhcp.c \
