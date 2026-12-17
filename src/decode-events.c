@@ -668,6 +668,28 @@ const struct DecodeEvents_ DEvents[] = {
             IGMP_MALFORMED,
     },
 
+    /* GOOSE EVENTS */
+    {
+            "decoder.goose.pkt_too_small",
+            GOOSE_PKT_TOO_SMALL,
+    },
+    {
+            "decoder.goose.invalid_length",
+            GOOSE_INVALID_LENGTH,
+    },
+    {
+            "decoder.goose.invalid_pdu",
+            GOOSE_INVALID_PDU,
+    },
+    {
+            "decoder.goose.unsupported_pdu",
+            GOOSE_UNSUPPORTED_PDU,
+    },
+    {
+            "decoder.goose.dataset_entries_mismatch",
+            GOOSE_DATASET_ENTRIES_MISMATCH,
+    },
+
     /* GENERIC EVENTS */
     {
             "decoder.too_many_layers",

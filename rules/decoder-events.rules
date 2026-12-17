@@ -171,4 +171,11 @@ alert ipv4 any any -> any any (msg:"SURICATA IPv4 unknown protocol"; decode-even
 
 alert pkthdr any any -> any any (msg:"SURICATA TCP wscale over maximum"; decode-event:tcp.opt_wscale_over_max; classtype:protocol-command-decode; sid:2200130; rev:1;)
 
-# next sid is 2200133
+# GOOSE
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE packet too small"; decode-event:goose.pkt_too_small; classtype:protocol-command-decode; sid:2200133; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE invalid length"; decode-event:goose.invalid_length; classtype:protocol-command-decode; sid:2200134; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE invalid PDU"; decode-event:goose.invalid_pdu; classtype:protocol-command-decode; sid:2200135; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE unsupported PDU"; decode-event:goose.unsupported_pdu; classtype:protocol-command-decode; sid:2200136; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE data set entries mismatch"; decode-event:goose.dataset_entries_mismatch; classtype:protocol-command-decode; sid:2200137; rev:1;)
+
+# next sid is 2200138

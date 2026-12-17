@@ -2039,6 +2039,7 @@ pub enum PacketL3Types {
     PACKET_L3_IPV4 = 1,
     PACKET_L3_IPV6 = 2,
     PACKET_L3_ARP = 3,
+    PACKET_L3_GOOSE = 4,
 }
 extern "C" {
     pub fn SCPacketGetIPProto(p: *const Packet) -> u8;

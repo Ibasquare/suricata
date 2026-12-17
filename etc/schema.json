@@ -7354,6 +7354,32 @@
                                         }
                                     }
                                 },
+                                "goose": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "dataset_entries_mismatch": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets with a numDatSetEntries that differs from the number of values sent"
+                                        },
+                                        "invalid_length": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets with a length smaller than the header or past the end of the packet"
+                                        },
+                                        "invalid_pdu": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets with a PDU that is not a valid IECGoosePdu"
+                                        },
+                                        "pkt_too_small": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets too small for the header"
+                                        },
+                                        "unsupported_pdu": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets with a GSE management PDU, which is not decoded"
+                                        }
+                                    }
+                                },
                                 "gre": {
                                     "type": "object",
                                     "additionalProperties": false,
@@ -7971,6 +7997,10 @@
                         "geneve": {
                             "type": "integer",
                             "description": "Number of GENEVE packets decoded"
+                        },
+                        "goose": {
+                            "type": "integer",
+                            "description": "Number of IEC 61850 GOOSE packets decoded"
                         },
                         "gre": {
                             "type": "integer",

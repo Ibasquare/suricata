@@ -64,6 +64,7 @@ noinst_HEADERS = \
 	datasets-string.h \
 	datasets.h \
 	decode-arp.h \
+	decode-goose.h \
 	decode-chdlc.h \
 	decode-erspan.h \
 	decode-esp.h \
@@ -638,6 +639,7 @@ libsuricata_c_a_SOURCES = \
 	datasets-string.c \
 	datasets.c \
 	decode-arp.c \
+	decode-goose.c \
 	decode-chdlc.c \
 	decode-erspan.c \
 	decode-esp.c \

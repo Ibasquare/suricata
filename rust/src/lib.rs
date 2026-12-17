@@ -122,6 +122,7 @@ pub mod enip;
 pub mod feature;
 pub mod ffi;
 pub mod flow;
+pub mod goose;
 pub mod http2;
 pub mod ldap;
 pub mod lzma;

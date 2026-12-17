@@ -288,6 +288,11 @@ const uint8_t *SCPacketGetL3(const Packet *p, uint32_t *len)
         case PACKET_L3_ARP:
             *len = ARP_HEADER_LEN;
             return (const uint8_t *)PacketGetARP(p);
+        case PACKET_L3_GOOSE: {
+            const GOOSEHdr *gooseh = PacketGetGOOSE(p);
+            *len = SCNtohs(gooseh->length);
+            return (const uint8_t *)gooseh;
+        }
         case PACKET_L3_UNKNOWN:
             break;
     }
