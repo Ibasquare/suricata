@@ -114,6 +114,8 @@ you can pick from. These are:
 * iec104 (disabled by default)
 * mms (disabled by default)
 * c37118 (disabled by default)
+* rgoose (disabled by default)
+* rsv (disabled by default)
 * nfs
 * ike
 * krb5

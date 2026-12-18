@@ -28,6 +28,7 @@ Suricata Rules
    iec104-keywords
    mms-keywords
    c37118-keywords
+   rgoose-rsv-keywords
    ftp-keywords
    kerberos-keywords
    smb-keywords

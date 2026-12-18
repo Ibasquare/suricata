@@ -76,6 +76,10 @@ Major Changes
 - IEEE C37.118.2 synchrophasor protocol parser, logger and keywords are
   implemented, over TCP and UDP. The parser is disabled by default. See
   :doc:`rules/c37118-keywords`.
+- R-GOOSE and R-SV (IEC 61850-90-5) protocol parsers, loggers and
+  keywords are implemented, as the ``rgoose`` and ``rsv`` protocols over
+  UDP. The parsers are disabled by default. See
+  :doc:`rules/rgoose-rsv-keywords`.
 - ERSPAN Type III (GRE protocol type ``0x22EB``) is now decoded. Only
   Ethernet frames are supported; other frame types set the
   ``erspan.unsupported_encapsulation`` decoder event.

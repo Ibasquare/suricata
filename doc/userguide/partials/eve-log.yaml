@@ -229,6 +229,8 @@ outputs:
         #- iec104
         #- mms
         #- c37118
+        #- rgoose
+        #- rsv
         - websocket
         - ftp
         - ftp-data

@@ -3535,6 +3535,150 @@ A command::
     "command": "transmission_on"
   }
 
+Event type: R-GOOSE and R-SV
+----------------------------
+
+One record is written for each R-GOOSE or R-SV message (IEC 61850-90-5),
+with the event type ``rgoose`` or ``rsv``. See
+:doc:`../../rules/rgoose-rsv-keywords` for the protocols.
+
+Fields
+~~~~~~
+
+* "spdu_id": session identifier: 160 (tunnelled), 161 (GOOSE), 162
+  (Sampled Values) or 163 (management)
+* "spdu_length": length of the SPDU after its length field
+* "spdu_number": SPDU number of the publisher
+* "version": version of the session header
+* "time_of_current_key", "time_to_next_key": TimeOfCurrentKey and
+  TimeToNextKey of the session header; the second is signed
+* "key_id": identifier of the key
+* "encryption_algorithm", "signature_algorithm": algorithms of a
+  version 1 header, as numbers
+* "iv_length": length of the initialization vector of a version 2
+  header
+* "payload_length": length of the payload
+* "payload_decoded": whether the payload was read as payload elements.
+  An encrypted payload is not read
+* "apdus" (optional): the first 64 payload elements, each with its
+  "type" ("goose", "sv", or the number of another type),
+  "header_simulation", "appid" and "length", and the fields of its
+  APDU: those of the ``goose`` event type for a GOOSE APDU, and
+  "num_asdu" and "asdu" of the ``sv`` event type for a Sampled Values
+  APDU
+* "apdu_count" (optional): the number of payload elements, when there
+  are more than 64
+* "padding_length" (optional): length of the padding after the payload
+* "signature_length": number of octets after the payload and the
+  padding
+* "invalid_data" (optional): the first 16 octets, in hexadecimal, of a
+  message that does not start with a CLTP unit data header, then the
+  session identifier, the common header and the version
+
+Only the fields of the session header that could be read are logged.
+
+Examples
+~~~~~~~~
+
+An R-GOOSE message of libiec61850, signed with HMAC-SHA256-128 and not
+encrypted, that carries the GOOSE message of a trip:
+
+::
+
+  "rgoose": {
+    "spdu_id": 161,
+    "spdu_length": 138,
+    "spdu_number": 0,
+    "version": 2,
+    "time_of_current_key": 0,
+    "time_to_next_key": 0,
+    "key_id": 7,
+    "iv_length": 0,
+    "payload_length": 118,
+    "payload_decoded": true,
+    "apdus": [
+      {
+        "type": "goose",
+        "header_simulation": false,
+        "appid": 12289,
+        "length": 114,
+        "gocbref": "SUB1PROT/LLN0$GO$gcbTrip",
+        "time_allowed_to_live": 2000,
+        "datset": "SUB1PROT/LLN0$dsTrip",
+        "goid": "SUB1_TRIP",
+        "t": "2026-12-18T18:13:45.601999+0000",
+        "t_quality": {
+          "leap_seconds_known": false,
+          "clock_failure": false,
+          "clock_not_synchronized": false,
+          "time_accuracy": 10
+        },
+        "stnum": 1,
+        "sqnum": 0,
+        "simulation": false,
+        "confrev": 2,
+        "ndscom": false,
+        "num_dataset_entries": 3,
+        "data": [
+          {
+            "bit_string": "01"
+          },
+          {
+            "boolean": false
+          },
+          {
+            "utc_time": "2026-12-18T18:13:45.601999+0000"
+          }
+        ]
+      }
+    ],
+    "signature_length": 18
+  }
+
+An R-SV message of libiec61850, signed and not encrypted, with a current
+and a voltage:
+
+::
+
+  "rsv": {
+    "spdu_id": 162,
+    "spdu_length": 89,
+    "spdu_number": 0,
+    "version": 2,
+    "time_of_current_key": 0,
+    "time_to_next_key": 0,
+    "key_id": 7,
+    "iv_length": 0,
+    "payload_length": 69,
+    "payload_decoded": true,
+    "apdus": [
+      {
+        "type": "sv",
+        "header_simulation": false,
+        "appid": 16385,
+        "length": 65,
+        "num_asdu": 1,
+        "asdu": [
+          {
+            "svid": "SUB1MU01/LLN0$MS$smv1",
+            "smpcnt": 0,
+            "confrev": 1,
+            "smpsynch": 2,
+            "samples": [
+              {
+                "value": 1000
+              },
+              {
+                "value": -2000
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "signature_length": 18
+  }
+
 Event type: QUIC
 -----------------
 
