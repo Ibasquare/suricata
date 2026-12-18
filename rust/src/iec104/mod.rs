@@ -15,8 +15,9 @@
  * 02110-1301, USA.
  */
 
-//! IEC 60870-5-104 telecontrol protocol.
+//! IEC 60870-5-104 telecontrol protocol: parser, logger and keywords.
 
+pub mod detect;
 pub mod iec104;
 pub mod logger;
 pub mod parser;
