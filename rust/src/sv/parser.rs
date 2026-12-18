@@ -89,7 +89,7 @@ fn octets_unsigned(v: &[u8], max: usize) -> Option<u32> {
     Some(v.iter().fold(0u32, |acc, b| (acc << 8) | *b as u32))
 }
 
-fn optional_unsigned<'a>(i: &'a [u8], tag: u8, max: usize) -> IResult<&'a [u8], Option<u32>> {
+fn optional_unsigned(i: &[u8], tag: u8, max: usize) -> IResult<&[u8], Option<u32>> {
     let (i, v) = optional_tlv(i, tag)?;
     match v {
         Some(v) => match octets_unsigned(v, max) {
