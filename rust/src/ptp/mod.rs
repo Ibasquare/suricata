@@ -20,6 +20,7 @@
 //! PTP (IEEE 1588) messages over Ethernet, Ethernet type 0x88f7, as the
 //! power profile of IEC 61850-9-3 and IEEE C37.238 uses them.
 
+pub mod detect;
 pub mod log;
 pub mod parser;
 pub mod ptp;
