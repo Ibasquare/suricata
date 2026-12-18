@@ -2340,7 +2340,8 @@
                                 "type": "array",
                                 "description": "Values of the array, each an object as in data",
                                 "items": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "additionalProperties": true
                                 }
                             },
                             "bcd": {
@@ -2382,7 +2383,8 @@
                                 "type": "array",
                                 "description": "Values of the structure, each an object as in data",
                                 "items": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "additionalProperties": true
                                 }
                             },
                             "unknown": {
@@ -4893,7 +4895,8 @@
                     "description": "Values of a write request",
                     "items": {
                         "type": "object",
-                        "description": "A value, as an object whose key is its type, or a failure"
+                        "description": "A value, as an object whose key is its type, or a failure",
+                        "additionalProperties": true
                     }
                 },
                 "error": {
@@ -5056,7 +5059,8 @@
                     "description": "Results of a read response or values of an information report",
                     "items": {
                         "type": "object",
-                        "description": "A value, as an object whose key is its type, or a failure"
+                        "description": "A value, as an object whose key is its type, or a failure",
+                        "additionalProperties": true
                     }
                 },
                 "revision": {
