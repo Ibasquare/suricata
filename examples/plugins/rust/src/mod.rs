@@ -105,6 +105,8 @@ fn log_eve_wrapped(
             PacketL3Types::PACKET_L3_IPV4 => "ipv4",
             PacketL3Types::PACKET_L3_IPV6 => "ipv6",
             PacketL3Types::PACKET_L3_ARP => "arp",
+            PacketL3Types::PACKET_L3_GOOSE => "goose",
+            PacketL3Types::PACKET_L3_SV => "sv",
             PacketL3Types::PACKET_L3_UNKNOWN => "unknown",
         };
 
