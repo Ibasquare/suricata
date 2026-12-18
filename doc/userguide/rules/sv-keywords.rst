@@ -44,11 +44,10 @@ Example rule:
 ``sv.svid`` can be used as ``fast_pattern``.
 
 The buffer can be used with :doc:`datasets` to check that the streams
-seen on a process bus are the ones expected:
+seen on a process bus are the ones expected, listed one per line in the
+file that ``load`` names::
 
-.. container:: example-rule
-
-    alert ether any any -> any any (msg:"SV stream not in the list"; :example-rule-emphasis:`sv.svid; dataset:isnotset,sv-svid,type string,load svid.lst;` sid:2; rev:1;)
+    alert ether any any -> any any (msg:"SV stream not in the list"; sv.svid; dataset:isnotset,sv-svid,type string,load svid.lst; sid:2; rev:1;)
 
 sv.datset
 ---------

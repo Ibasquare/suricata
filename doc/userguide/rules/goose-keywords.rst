@@ -40,11 +40,10 @@ Example rule:
 ``goose.gocbref`` can be used as ``fast_pattern``.
 
 The buffer can be used with :doc:`datasets` to check that the control
-blocks seen on a network are the ones expected:
+blocks seen on a network are the ones expected, listed one per line in
+the file that ``load`` names::
 
-.. container:: example-rule
-
-    alert ether any any -> any any (msg:"GOOSE control block not in the list"; :example-rule-emphasis:`goose.gocbref; dataset:isnotset,goose-gocbref,type string,load gocbref.lst;` sid:2; rev:1;)
+    alert ether any any -> any any (msg:"GOOSE control block not in the list"; goose.gocbref; dataset:isnotset,goose-gocbref,type string,load gocbref.lst; sid:2; rev:1;)
 
 goose.datset
 ------------
