@@ -991,6 +991,9 @@ void OutputRegisterRootLoggers(void)
     RegisterSimpleJsonApplayerLogger(
             ALPROTO_C37118, (EveJsonSimpleTxLogFunc)SCC37118LoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(
+            ALPROTO_RGOOSE, (EveJsonSimpleTxLogFunc)SCRgooseLoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(ALPROTO_RSV, (EveJsonSimpleTxLogFunc)SCRsvLoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(
             ALPROTO_TEMPLATE, (EveJsonSimpleTxLogFunc)SCTemplateLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(ALPROTO_RDP, (EveJsonSimpleTxLogFunc)SCRdpToJson, NULL);
     // special case : http2 is logged in http object
@@ -1251,6 +1254,13 @@ void OutputRegisterLoggers(void)
     /* IEEE C37.118.2 JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonC37118Log", "eve-log.c37118",
             OutputJsonLogInitSub, ALPROTO_C37118, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    /* R-GOOSE and R-SV JSON loggers. */
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonRGooseLog", "eve-log.rgoose",
+            OutputJsonLogInitSub, ALPROTO_RGOOSE, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonRSvLog", "eve-log.rsv",
+            OutputJsonLogInitSub, ALPROTO_RSV, JsonGenericDirTxLogger, JsonLogThreadInit,
             JsonLogThreadDeinit);
     /* Template JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonTemplateLog", "eve-log.template",

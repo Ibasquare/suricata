@@ -19,7 +19,7 @@
 
 //! EVE logging of Sampled Values frames.
 
-use super::parser::{parse_frame, SvAsdu, SvAsduIter};
+use super::parser::{parse_frame, SvAsdu, SvAsduIter, SvPdu};
 use crate::goose::log::format_utc_time;
 use crate::goose::parser::{parse_header, GOOSE_RESERVED1_SIMULATION};
 use crate::jsonbuilder::{JsonBuilder, JsonError};
@@ -127,12 +127,17 @@ fn log_sv(js: &mut JsonBuilder, frame: &[u8]) -> Result<(), JsonError> {
     )?;
     js.set_uint("reserved1", hdr.reserved1)?;
     js.set_uint("reserved2", hdr.reserved2)?;
-    let Ok((_, (_, pdu))) = parse_frame(frame) else {
-        return Ok(());
-    };
+    if let Ok((_, (_, pdu))) = parse_frame(frame) {
+        log_pdu(js, &pdu)?;
+    }
+    Ok(())
+}
+
+/// Log the number of ASDUs of a savPdu and the ASDUs that are valid, up
+/// to the first that is not, into the object that is open.
+pub(crate) fn log_pdu(js: &mut JsonBuilder, pdu: &SvPdu) -> Result<(), JsonError> {
     js.set_uint("num_asdu", pdu.no_asdu)?;
     js.open_array("asdu")?;
-    // The ASDUs that are valid, up to the first that is not.
     for asdu in SvAsduIter::new(pdu.seq_asdu).map_while(Result::ok) {
         log_asdu(js, &asdu)?;
     }

@@ -20,5 +20,6 @@
 //! R-GOOSE and R-SV: GOOSE and Sampled Values over UDP, in the session
 //! protocol of IEC 61850-90-5.
 
+pub mod logger;
 pub mod parser;
 pub mod routable;

@@ -7497,6 +7497,388 @@
                 }
             }
         },
+        "rgoose": {
+            "type": "object",
+            "description": "R-GOOSE message of IEC 61850-90-5",
+            "additionalProperties": false,
+            "properties": {
+                "apdu_count": {
+                    "type": "integer",
+                    "description": "Number of payload elements, when more than are logged"
+                },
+                "apdus": {
+                    "type": "array",
+                    "description": "Payload elements, up to 64",
+                    "items": {
+                        "type": "object",
+                        "description": "Payload element",
+                        "additionalProperties": false,
+                        "properties": {
+                            "appid": {
+                                "type": "integer",
+                                "description": "Application identifier of the payload element",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.appid"
+                                    ]
+                                }
+                            },
+                            "asdu": {
+                                "type": "array",
+                                "description": "ASDUs of the frame, up to the first that is not valid",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "confrev": {
+                                            "type": "integer",
+                                            "description": "Configuration revision of the data set"
+                                        },
+                                        "data": {
+                                            "type": "string",
+                                            "description": "Values of the data set in hex, when they are not pairs of 32 bit values and qualities"
+                                        },
+                                        "datset": {
+                                            "type": "string",
+                                            "description": "Reference of the data set"
+                                        },
+                                        "gmidentity": {
+                                            "type": "string",
+                                            "description": "Identity of the grandmaster clock the merging unit is synchronised to (EUI-64)"
+                                        },
+                                        "refrtm": {
+                                            "type": "string",
+                                            "description": "Refresh time of the buffer"
+                                        },
+                                        "samples": {
+                                            "type": "array",
+                                            "description": "Values of the data set, each with its quality",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "quality": {
+                                                        "type": "array",
+                                                        "description": "Quality flags that are set",
+                                                        "items": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "overflow",
+                                                                "out_of_range",
+                                                                "bad_reference",
+                                                                "oscillatory",
+                                                                "failure",
+                                                                "old_data",
+                                                                "inconsistent",
+                                                                "inaccurate",
+                                                                "substituted",
+                                                                "test",
+                                                                "operator_blocked",
+                                                                "derived"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "validity": {
+                                                        "type": "string",
+                                                        "description": "Validity of the value, when it is not good",
+                                                        "enum": [
+                                                            "invalid",
+                                                            "questionable"
+                                                        ]
+                                                    },
+                                                    "value": {
+                                                        "type": "integer",
+                                                        "description": "Value, a 32 bit integer"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "smpcnt": {
+                                            "type": "integer",
+                                            "description": "Sample counter"
+                                        },
+                                        "smpmod": {
+                                            "type": "integer",
+                                            "description": "Sampling mode: 0 samples per nominal period, 1 samples per second, 2 seconds per sample"
+                                        },
+                                        "smprate": {
+                                            "type": "integer",
+                                            "description": "Sample rate"
+                                        },
+                                        "smpsynch": {
+                                            "type": "integer",
+                                            "description": "Synchronisation of the samples: 0 none, 1 local, 2 global, or the identity of a time source"
+                                        },
+                                        "svid": {
+                                            "type": "string",
+                                            "description": "Identifier of the sampled value control block"
+                                        }
+                                    }
+                                }
+                            },
+                            "confrev": {
+                                "type": "integer",
+                                "description": "Configuration revision of the data set"
+                            },
+                            "data": {
+                                "type": "array",
+                                "description": "Values of a GOOSE data set, one object per value named after its type",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "array": {
+                                            "type": "array",
+                                            "description": "Values of the array, each an object as in data",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": true
+                                            }
+                                        },
+                                        "bcd": {
+                                            "type": "integer"
+                                        },
+                                        "binary_time": {
+                                            "type": "string"
+                                        },
+                                        "bit_string": {
+                                            "type": "string",
+                                            "description": "Bits as a string of 0 and 1"
+                                        },
+                                        "boolean": {
+                                            "type": "boolean"
+                                        },
+                                        "boolean_array": {
+                                            "type": "string",
+                                            "description": "Bits as a string of 0 and 1"
+                                        },
+                                        "floating_point": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "integer": {
+                                            "type": "integer"
+                                        },
+                                        "mms_string": {
+                                            "type": "string"
+                                        },
+                                        "objid": {
+                                            "type": "string"
+                                        },
+                                        "octet_string": {
+                                            "type": "string"
+                                        },
+                                        "structure": {
+                                            "type": "array",
+                                            "description": "Values of the structure, each an object as in data",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": true
+                                            }
+                                        },
+                                        "unknown": {
+                                            "type": "object",
+                                            "description": "Value of a type the decoder does not know",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "tag": {
+                                                    "type": "integer"
+                                                },
+                                                "value": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        },
+                                        "unsigned": {
+                                            "type": "integer"
+                                        },
+                                        "utc_time": {
+                                            "type": "string"
+                                        },
+                                        "visible_string": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "datset": {
+                                "type": "string",
+                                "description": "Reference of the data set",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.datset"
+                                    ]
+                                }
+                            },
+                            "gocbref": {
+                                "type": "string",
+                                "description": "Reference of the GOOSE control block that publishes the message",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.gocbref"
+                                    ]
+                                }
+                            },
+                            "goid": {
+                                "type": "string",
+                                "description": "Identifier of the GOOSE message",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.goid"
+                                    ]
+                                }
+                            },
+                            "header_simulation": {
+                                "type": "boolean",
+                                "description": "Simulation flag of the payload element"
+                            },
+                            "length": {
+                                "type": "integer",
+                                "description": "APDU length of the payload element"
+                            },
+                            "ndscom": {
+                                "type": "boolean",
+                                "description": "Set when the data set needs commissioning"
+                            },
+                            "num_asdu": {
+                                "type": "integer",
+                                "description": "Number of ASDUs the frame announces (noASDU)"
+                            },
+                            "num_dataset_entries": {
+                                "type": "integer",
+                                "description": "Number of values in the data set, as announced by the publisher"
+                            },
+                            "simulation": {
+                                "type": "boolean",
+                                "description": "Simulation (test) flag of the PDU"
+                            },
+                            "sqnum": {
+                                "type": "integer",
+                                "description": "Sequence number, incremented on each retransmission and reset on a state change",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.sqnum"
+                                    ]
+                                }
+                            },
+                            "stnum": {
+                                "type": "integer",
+                                "description": "State number, incremented on each change of the data set",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.stnum"
+                                    ]
+                                }
+                            },
+                            "t": {
+                                "type": "string",
+                                "description": "Time of the last state change"
+                            },
+                            "t_quality": {
+                                "type": "object",
+                                "description": "Quality of the time of the last state change",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "clock_failure": {
+                                        "type": "boolean"
+                                    },
+                                    "clock_not_synchronized": {
+                                        "type": "boolean"
+                                    },
+                                    "leap_seconds_known": {
+                                        "type": "boolean"
+                                    },
+                                    "time_accuracy": {
+                                        "type": "integer",
+                                        "description": "Number of significant bits in the fraction of a second"
+                                    }
+                                }
+                            },
+                            "time_allowed_to_live": {
+                                "type": "integer",
+                                "description": "Time in milliseconds before the next message is expected"
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Type of the APDU: goose, sv, or the number of another type"
+                            }
+                        }
+                    }
+                },
+                "encryption_algorithm": {
+                    "type": "integer",
+                    "description": "Encryption algorithm of a version 1 header"
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "First octets in hex of a message whose headers could not be read"
+                },
+                "iv_length": {
+                    "type": "integer",
+                    "description": "Length of the initialization vector of a version 2 header"
+                },
+                "key_id": {
+                    "type": "integer",
+                    "description": "Identifier of the key",
+                    "suricata": {
+                        "keywords": [
+                            "rgoose.key_id"
+                        ]
+                    }
+                },
+                "padding_length": {
+                    "type": "integer",
+                    "description": "Length of the padding"
+                },
+                "payload_decoded": {
+                    "type": "boolean",
+                    "description": "Whether the payload was read as payload elements"
+                },
+                "payload_length": {
+                    "type": "integer",
+                    "description": "Length of the payload"
+                },
+                "signature_algorithm": {
+                    "type": "integer",
+                    "description": "Signature algorithm of a version 1 header"
+                },
+                "signature_length": {
+                    "type": "integer",
+                    "description": "Number of octets after the payload and the padding"
+                },
+                "spdu_id": {
+                    "type": "integer",
+                    "description": "Session identifier: 160 tunnelled, 161 GOOSE, 162 Sampled Values, 163 management"
+                },
+                "spdu_length": {
+                    "type": "integer",
+                    "description": "Length of the SPDU after its length field"
+                },
+                "spdu_number": {
+                    "type": "integer",
+                    "description": "SPDU number of the publisher",
+                    "suricata": {
+                        "keywords": [
+                            "rgoose.spdu_number"
+                        ]
+                    }
+                },
+                "time_of_current_key": {
+                    "type": "integer",
+                    "description": "TimeOfCurrentKey of the session header"
+                },
+                "time_to_next_key": {
+                    "type": "integer",
+                    "description": "TimeToNextKey of the session header"
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Version of the session protocol"
+                }
+            }
+        },
         "rpc": {
             "type": "object",
             "additionalProperties": false,
@@ -7524,6 +7906,373 @@
                 },
                 "xid": {
                     "type": "integer"
+                }
+            }
+        },
+        "rsv": {
+            "type": "object",
+            "description": "R-SV message of IEC 61850-90-5",
+            "additionalProperties": false,
+            "properties": {
+                "apdu_count": {
+                    "type": "integer",
+                    "description": "Number of payload elements, when more than are logged"
+                },
+                "apdus": {
+                    "type": "array",
+                    "description": "Payload elements, up to 64",
+                    "items": {
+                        "type": "object",
+                        "description": "Payload element",
+                        "additionalProperties": false,
+                        "properties": {
+                            "appid": {
+                                "type": "integer",
+                                "description": "Application identifier of the payload element",
+                                "suricata": {
+                                    "keywords": [
+                                        "rsv.appid"
+                                    ]
+                                }
+                            },
+                            "asdu": {
+                                "type": "array",
+                                "description": "ASDUs of the frame, up to the first that is not valid",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "confrev": {
+                                            "type": "integer",
+                                            "description": "Configuration revision of the data set"
+                                        },
+                                        "data": {
+                                            "type": "string",
+                                            "description": "Values of the data set in hex, when they are not pairs of 32 bit values and qualities"
+                                        },
+                                        "datset": {
+                                            "type": "string",
+                                            "description": "Reference of the data set"
+                                        },
+                                        "gmidentity": {
+                                            "type": "string",
+                                            "description": "Identity of the grandmaster clock the merging unit is synchronised to (EUI-64)"
+                                        },
+                                        "refrtm": {
+                                            "type": "string",
+                                            "description": "Refresh time of the buffer"
+                                        },
+                                        "samples": {
+                                            "type": "array",
+                                            "description": "Values of the data set, each with its quality",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "quality": {
+                                                        "type": "array",
+                                                        "description": "Quality flags that are set",
+                                                        "items": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "overflow",
+                                                                "out_of_range",
+                                                                "bad_reference",
+                                                                "oscillatory",
+                                                                "failure",
+                                                                "old_data",
+                                                                "inconsistent",
+                                                                "inaccurate",
+                                                                "substituted",
+                                                                "test",
+                                                                "operator_blocked",
+                                                                "derived"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "validity": {
+                                                        "type": "string",
+                                                        "description": "Validity of the value, when it is not good",
+                                                        "enum": [
+                                                            "invalid",
+                                                            "questionable"
+                                                        ]
+                                                    },
+                                                    "value": {
+                                                        "type": "integer",
+                                                        "description": "Value, a 32 bit integer"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "smpcnt": {
+                                            "type": "integer",
+                                            "description": "Sample counter",
+                                            "suricata": {
+                                                "keywords": [
+                                                    "rsv.smpcnt"
+                                                ]
+                                            }
+                                        },
+                                        "smpmod": {
+                                            "type": "integer",
+                                            "description": "Sampling mode: 0 samples per nominal period, 1 samples per second, 2 seconds per sample"
+                                        },
+                                        "smprate": {
+                                            "type": "integer",
+                                            "description": "Sample rate"
+                                        },
+                                        "smpsynch": {
+                                            "type": "integer",
+                                            "description": "Synchronisation of the samples: 0 none, 1 local, 2 global, or the identity of a time source"
+                                        },
+                                        "svid": {
+                                            "type": "string",
+                                            "description": "Identifier of the sampled value control block",
+                                            "suricata": {
+                                                "keywords": [
+                                                    "rsv.svid"
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "confrev": {
+                                "type": "integer",
+                                "description": "Configuration revision of the data set"
+                            },
+                            "data": {
+                                "type": "array",
+                                "description": "Values of a GOOSE data set, one object per value named after its type",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "array": {
+                                            "type": "array",
+                                            "description": "Values of the array, each an object as in data",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": true
+                                            }
+                                        },
+                                        "bcd": {
+                                            "type": "integer"
+                                        },
+                                        "binary_time": {
+                                            "type": "string"
+                                        },
+                                        "bit_string": {
+                                            "type": "string",
+                                            "description": "Bits as a string of 0 and 1"
+                                        },
+                                        "boolean": {
+                                            "type": "boolean"
+                                        },
+                                        "boolean_array": {
+                                            "type": "string",
+                                            "description": "Bits as a string of 0 and 1"
+                                        },
+                                        "floating_point": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "integer": {
+                                            "type": "integer"
+                                        },
+                                        "mms_string": {
+                                            "type": "string"
+                                        },
+                                        "objid": {
+                                            "type": "string"
+                                        },
+                                        "octet_string": {
+                                            "type": "string"
+                                        },
+                                        "structure": {
+                                            "type": "array",
+                                            "description": "Values of the structure, each an object as in data",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": true
+                                            }
+                                        },
+                                        "unknown": {
+                                            "type": "object",
+                                            "description": "Value of a type the decoder does not know",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "tag": {
+                                                    "type": "integer"
+                                                },
+                                                "value": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        },
+                                        "unsigned": {
+                                            "type": "integer"
+                                        },
+                                        "utc_time": {
+                                            "type": "string"
+                                        },
+                                        "visible_string": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "datset": {
+                                "type": "string",
+                                "description": "Reference of the data set"
+                            },
+                            "gocbref": {
+                                "type": "string",
+                                "description": "Reference of the GOOSE control block that publishes the message"
+                            },
+                            "goid": {
+                                "type": "string",
+                                "description": "Identifier of the GOOSE message"
+                            },
+                            "header_simulation": {
+                                "type": "boolean",
+                                "description": "Simulation flag of the payload element"
+                            },
+                            "length": {
+                                "type": "integer",
+                                "description": "APDU length of the payload element"
+                            },
+                            "ndscom": {
+                                "type": "boolean",
+                                "description": "Set when the data set needs commissioning"
+                            },
+                            "num_asdu": {
+                                "type": "integer",
+                                "description": "Number of ASDUs the frame announces (noASDU)"
+                            },
+                            "num_dataset_entries": {
+                                "type": "integer",
+                                "description": "Number of values in the data set, as announced by the publisher"
+                            },
+                            "simulation": {
+                                "type": "boolean",
+                                "description": "Simulation (test) flag of the PDU"
+                            },
+                            "sqnum": {
+                                "type": "integer",
+                                "description": "Sequence number, incremented on each retransmission and reset on a state change"
+                            },
+                            "stnum": {
+                                "type": "integer",
+                                "description": "State number, incremented on each change of the data set"
+                            },
+                            "t": {
+                                "type": "string",
+                                "description": "Time of the last state change"
+                            },
+                            "t_quality": {
+                                "type": "object",
+                                "description": "Quality of the time of the last state change",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "clock_failure": {
+                                        "type": "boolean"
+                                    },
+                                    "clock_not_synchronized": {
+                                        "type": "boolean"
+                                    },
+                                    "leap_seconds_known": {
+                                        "type": "boolean"
+                                    },
+                                    "time_accuracy": {
+                                        "type": "integer",
+                                        "description": "Number of significant bits in the fraction of a second"
+                                    }
+                                }
+                            },
+                            "time_allowed_to_live": {
+                                "type": "integer",
+                                "description": "Time in milliseconds before the next message is expected"
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Type of the APDU: goose, sv, or the number of another type"
+                            }
+                        }
+                    }
+                },
+                "encryption_algorithm": {
+                    "type": "integer",
+                    "description": "Encryption algorithm of a version 1 header"
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "First octets in hex of a message whose headers could not be read"
+                },
+                "iv_length": {
+                    "type": "integer",
+                    "description": "Length of the initialization vector of a version 2 header"
+                },
+                "key_id": {
+                    "type": "integer",
+                    "description": "Identifier of the key",
+                    "suricata": {
+                        "keywords": [
+                            "rsv.key_id"
+                        ]
+                    }
+                },
+                "padding_length": {
+                    "type": "integer",
+                    "description": "Length of the padding"
+                },
+                "payload_decoded": {
+                    "type": "boolean",
+                    "description": "Whether the payload was read as payload elements"
+                },
+                "payload_length": {
+                    "type": "integer",
+                    "description": "Length of the payload"
+                },
+                "signature_algorithm": {
+                    "type": "integer",
+                    "description": "Signature algorithm of a version 1 header"
+                },
+                "signature_length": {
+                    "type": "integer",
+                    "description": "Number of octets after the payload and the padding"
+                },
+                "spdu_id": {
+                    "type": "integer",
+                    "description": "Session identifier: 160 tunnelled, 161 GOOSE, 162 Sampled Values, 163 management"
+                },
+                "spdu_length": {
+                    "type": "integer",
+                    "description": "Length of the SPDU after its length field"
+                },
+                "spdu_number": {
+                    "type": "integer",
+                    "description": "SPDU number of the publisher",
+                    "suricata": {
+                        "keywords": [
+                            "rsv.spdu_number"
+                        ]
+                    }
+                },
+                "time_of_current_key": {
+                    "type": "integer",
+                    "description": "TimeOfCurrentKey of the session header"
+                },
+                "time_to_next_key": {
+                    "type": "integer",
+                    "description": "TimeToNextKey of the session header"
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Version of the session protocol"
                 }
             }
         },

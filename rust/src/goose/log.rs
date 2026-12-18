@@ -142,7 +142,8 @@ pub(crate) fn log_data_value(
     Ok(())
 }
 
-fn log_pdu(js: &mut JsonBuilder, pdu: &GoosePdu) -> Result<(), JsonError> {
+/// Log the fields of a GOOSE PDU into the object that is open.
+pub(crate) fn log_pdu(js: &mut JsonBuilder, pdu: &GoosePdu) -> Result<(), JsonError> {
     js.set_string_from_bytes("gocbref", pdu.gocbref)?;
     js.set_uint("time_allowed_to_live", pdu.time_allowed_to_live)?;
     js.set_string_from_bytes("datset", pdu.datset)?;
