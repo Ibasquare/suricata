@@ -986,6 +986,7 @@ void OutputRegisterRootLoggers(void)
     RegisterSimpleJsonApplayerLogger(ALPROTO_DOH2, AlertJsonDoh2, NULL);
     RegisterSimpleJsonApplayerLogger(
             ALPROTO_IEC104, (EveJsonSimpleTxLogFunc)SCIec104LoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(ALPROTO_MMS, (EveJsonSimpleTxLogFunc)SCMmsLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(
             ALPROTO_TEMPLATE, (EveJsonSimpleTxLogFunc)SCTemplateLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(ALPROTO_RDP, (EveJsonSimpleTxLogFunc)SCRdpToJson, NULL);
@@ -1239,6 +1240,10 @@ void OutputRegisterLoggers(void)
     /* IEC 60870-5-104 JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonIec104Log", "eve-log.iec104",
             OutputJsonLogInitSub, ALPROTO_IEC104, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    /* MMS JSON logger. */
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonMmsLog", "eve-log.mms",
+            OutputJsonLogInitSub, ALPROTO_MMS, JsonGenericDirTxLogger, JsonLogThreadInit,
             JsonLogThreadDeinit);
     /* Template JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonTemplateLog", "eve-log.template",

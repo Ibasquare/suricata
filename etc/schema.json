@@ -4754,6 +4754,467 @@
                 }
             }
         },
+        "mms": {
+            "type": "object",
+            "description": "MMS PDU, or OSI connection event of an MMS association",
+            "additionalProperties": false,
+            "properties": {
+                "acse": {
+                    "type": "object",
+                    "description": "ACSE APDU of the association",
+                    "additionalProperties": false,
+                    "properties": {
+                        "application_context": {
+                            "type": "string",
+                            "description": "Application context name (1.0.9506.2.3 for MMS)"
+                        },
+                        "authentication": {
+                            "type": "boolean",
+                            "description": "Whether an authentication value was sent; the value itself is not logged"
+                        },
+                        "called_ae_qualifier": {
+                            "type": "integer",
+                            "description": "Called AE qualifier"
+                        },
+                        "called_ap_title": {
+                            "type": "string",
+                            "description": "Called AP title"
+                        },
+                        "calling_ae_qualifier": {
+                            "type": "integer",
+                            "description": "Calling AE qualifier"
+                        },
+                        "calling_ap_title": {
+                            "type": "string",
+                            "description": "Calling AP title"
+                        },
+                        "mechanism_name": {
+                            "type": "string",
+                            "description": "Authentication mechanism name"
+                        },
+                        "reason": {
+                            "type": "integer",
+                            "description": "Reason of a release request or response, or source of an abort"
+                        },
+                        "responding_ae_qualifier": {
+                            "type": "integer",
+                            "description": "Responding AE qualifier"
+                        },
+                        "responding_ap_title": {
+                            "type": "string",
+                            "description": "Responding AP title"
+                        },
+                        "result": {
+                            "type": "string",
+                            "description": "Result of an association response"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "ACSE APDU type",
+                            "enum": [
+                                "aarq",
+                                "aare",
+                                "rlrq",
+                                "rlre",
+                                "abrt"
+                            ]
+                        }
+                    }
+                },
+                "application": {
+                    "type": "string",
+                    "description": "Application of the association, as the names of its objects show it",
+                    "enum": [
+                        "iec61850",
+                        "tase2"
+                    ],
+                    "suricata": {
+                        "keywords": [
+                            "mms.application"
+                        ]
+                    }
+                },
+                "continue_after": {
+                    "type": "string",
+                    "description": "Identifier after which a name list continues"
+                },
+                "cotp": {
+                    "type": "object",
+                    "description": "COTP connection TPDU",
+                    "additionalProperties": false,
+                    "properties": {
+                        "called_tsap": {
+                            "type": "string",
+                            "description": "Called transport selector, in hex"
+                        },
+                        "calling_tsap": {
+                            "type": "string",
+                            "description": "Calling transport selector, in hex"
+                        },
+                        "cause": {
+                            "type": "integer",
+                            "description": "Reject cause of an error TPDU"
+                        },
+                        "class": {
+                            "type": "integer",
+                            "description": "Transport protocol class"
+                        },
+                        "dst_ref": {
+                            "type": "integer",
+                            "description": "Destination reference"
+                        },
+                        "reason": {
+                            "type": "integer",
+                            "description": "Reason of a disconnect request"
+                        },
+                        "src_ref": {
+                            "type": "integer",
+                            "description": "Source reference"
+                        },
+                        "tpdu_size": {
+                            "type": "integer",
+                            "description": "Largest TPDU size proposed or accepted, in octets"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "TPDU type",
+                            "enum": [
+                                "cr",
+                                "cc",
+                                "dr",
+                                "dc",
+                                "er"
+                            ]
+                        }
+                    }
+                },
+                "data": {
+                    "type": "array",
+                    "description": "Values of a write request",
+                    "items": {
+                        "type": "object",
+                        "description": "A value, as an object whose key is its type, or a failure"
+                    }
+                },
+                "error": {
+                    "type": "object",
+                    "description": "Service error",
+                    "additionalProperties": false,
+                    "properties": {
+                        "class": {
+                            "type": "string",
+                            "description": "Error class"
+                        },
+                        "code": {
+                            "type": "integer",
+                            "description": "Error code within the class"
+                        }
+                    }
+                },
+                "file_names": {
+                    "type": "array",
+                    "description": "File names of a file service",
+                    "items": {
+                        "type": "string",
+                        "description": "File name",
+                        "suricata": {
+                            "keywords": [
+                                "mms.file_name"
+                            ]
+                        }
+                    }
+                },
+                "identifiers": {
+                    "type": "array",
+                    "description": "Identifiers of a name list response",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "initiate": {
+                    "type": "object",
+                    "description": "Parameters of an initiate request or response",
+                    "additionalProperties": false,
+                    "properties": {
+                        "local_detail": {
+                            "type": "integer",
+                            "description": "Largest PDU size, in octets"
+                        },
+                        "max_serv_outstanding_called": {
+                            "type": "integer",
+                            "description": "Largest number of outstanding requests of the called MMS user"
+                        },
+                        "max_serv_outstanding_calling": {
+                            "type": "integer",
+                            "description": "Largest number of outstanding requests of the calling MMS user"
+                        },
+                        "nesting_level": {
+                            "type": "integer",
+                            "description": "Deepest nesting of data structures"
+                        },
+                        "version": {
+                            "type": "integer",
+                            "description": "MMS version"
+                        }
+                    }
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "The first octets, in hex, of data that could not be read"
+                },
+                "invoke_id": {
+                    "type": "integer",
+                    "description": "Invoke ID of a confirmed service",
+                    "suricata": {
+                        "keywords": [
+                            "mms.invoke_id"
+                        ]
+                    }
+                },
+                "model": {
+                    "type": "string",
+                    "description": "Model name of an identify response"
+                },
+                "more_follows": {
+                    "type": "boolean",
+                    "description": "Whether more identifiers or files follow"
+                },
+                "object_class": {
+                    "type": "string",
+                    "description": "Object class of a name list request"
+                },
+                "object_scope": {
+                    "type": "string",
+                    "description": "Object scope of a name list request",
+                    "enum": [
+                        "vmd",
+                        "domain",
+                        "aa"
+                    ]
+                },
+                "pdu_type": {
+                    "type": "string",
+                    "description": "MMS PDU type",
+                    "enum": [
+                        "confirmed_request",
+                        "confirmed_response",
+                        "confirmed_error",
+                        "unconfirmed",
+                        "reject",
+                        "cancel_request",
+                        "cancel_response",
+                        "cancel_error",
+                        "initiate_request",
+                        "initiate_response",
+                        "initiate_error",
+                        "conclude_request",
+                        "conclude_response",
+                        "conclude_error"
+                    ],
+                    "suricata": {
+                        "keywords": [
+                            "mms.pdu_type"
+                        ]
+                    }
+                },
+                "presentation": {
+                    "type": "object",
+                    "description": "Presentation selectors of the connection",
+                    "additionalProperties": false,
+                    "properties": {
+                        "called_selector": {
+                            "type": "string",
+                            "description": "Called presentation selector, in hex"
+                        },
+                        "calling_selector": {
+                            "type": "string",
+                            "description": "Calling presentation selector, in hex"
+                        },
+                        "responding_selector": {
+                            "type": "string",
+                            "description": "Responding presentation selector, in hex"
+                        }
+                    }
+                },
+                "reject": {
+                    "type": "object",
+                    "description": "Reject PDU",
+                    "additionalProperties": false,
+                    "properties": {
+                        "code": {
+                            "type": "integer",
+                            "description": "Reject reason code"
+                        },
+                        "pdu": {
+                            "type": "string",
+                            "description": "Type of the rejected PDU"
+                        }
+                    }
+                },
+                "results": {
+                    "type": "array",
+                    "description": "Results of a read response or values of an information report",
+                    "items": {
+                        "type": "object",
+                        "description": "A value, as an object whose key is its type, or a failure"
+                    }
+                },
+                "revision": {
+                    "type": "string",
+                    "description": "Revision of an identify response"
+                },
+                "scope_domain": {
+                    "type": "string",
+                    "description": "Domain of a name list request of domain scope",
+                    "suricata": {
+                        "keywords": [
+                            "mms.domain"
+                        ]
+                    }
+                },
+                "service": {
+                    "type": "string",
+                    "description": "Confirmed or unconfirmed service",
+                    "suricata": {
+                        "keywords": [
+                            "mms.confirmed_service",
+                            "mms.unconfirmed_service"
+                        ]
+                    }
+                },
+                "session": {
+                    "type": "object",
+                    "description": "Session SPDU of a connection event",
+                    "additionalProperties": false,
+                    "properties": {
+                        "reason": {
+                            "type": "integer",
+                            "description": "Reason of a refuse SPDU"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "SPDU type",
+                            "enum": [
+                                "connect",
+                                "accept",
+                                "refuse",
+                                "finish",
+                                "disconnect",
+                                "not_finished",
+                                "abort",
+                                "abort_accept",
+                                "data"
+                            ]
+                        }
+                    }
+                },
+                "variable_lists": {
+                    "type": "array",
+                    "description": "Named variable lists of the PDU",
+                    "items": {
+                        "type": "object",
+                        "description": "Name of an object: VMD-specific, domain-specific or association-specific",
+                        "additionalProperties": false,
+                        "properties": {
+                            "aa": {
+                                "type": "string",
+                                "description": "Identifier of an association-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            },
+                            "domain": {
+                                "type": "string",
+                                "description": "Domain of a domain-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.domain"
+                                    ]
+                                }
+                            },
+                            "item": {
+                                "type": "string",
+                                "description": "Identifier of a domain-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            },
+                            "vmd": {
+                                "type": "string",
+                                "description": "Identifier of a VMD-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "variables": {
+                    "type": "array",
+                    "description": "Named variables of the PDU",
+                    "items": {
+                        "type": "object",
+                        "description": "Name of an object: VMD-specific, domain-specific or association-specific",
+                        "additionalProperties": false,
+                        "properties": {
+                            "aa": {
+                                "type": "string",
+                                "description": "Identifier of an association-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            },
+                            "domain": {
+                                "type": "string",
+                                "description": "Domain of a domain-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.domain"
+                                    ]
+                                }
+                            },
+                            "item": {
+                                "type": "string",
+                                "description": "Identifier of a domain-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            },
+                            "vmd": {
+                                "type": "string",
+                                "description": "Identifier of a VMD-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "vendor": {
+                    "type": "string",
+                    "description": "Vendor name of an identify response"
+                },
+                "write_results": {
+                    "type": "array",
+                    "description": "Results of a write response",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
         "modbus": {
             "type": "object",
             "additionalProperties": false,

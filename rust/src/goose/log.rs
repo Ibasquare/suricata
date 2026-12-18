@@ -58,7 +58,9 @@ fn log_time(js: &mut JsonBuilder, key: &str, t: &[u8]) -> Result<(), JsonError> 
 
 /// Log a list of data set values into the array that is open, one
 /// object per value, named after the type of the value.
-fn log_data_list(js: &mut JsonBuilder, mut i: &[u8], depth: u32) -> Result<(), JsonError> {
+pub(crate) fn log_data_list(
+    js: &mut JsonBuilder, mut i: &[u8], depth: u32,
+) -> Result<(), JsonError> {
     if depth >= GOOSE_MAX_DATA_DEPTH {
         return Ok(());
     }
@@ -68,65 +70,74 @@ fn log_data_list(js: &mut JsonBuilder, mut i: &[u8], depth: u32) -> Result<(), J
             break;
         };
         js.start_object()?;
-        match data {
-            GooseData::Array(v) => {
-                js.open_array("array")?;
-                log_data_list(js, v, depth + 1)?;
-                js.close()?;
-            }
-            GooseData::Structure(v) => {
-                js.open_array("structure")?;
-                log_data_list(js, v, depth + 1)?;
-                js.close()?;
-            }
-            GooseData::Boolean(b) => {
-                js.set_bool("boolean", b)?;
-            }
-            GooseData::BitString { unused, bits } => {
-                js.set_string("bit_string", &format_bits(unused, bits))?;
-            }
-            GooseData::Integer(n) => {
-                js.set_int("integer", n)?;
-            }
-            GooseData::Unsigned(n) => {
-                js.set_uint("unsigned", n)?;
-            }
-            GooseData::FloatingPoint(f) => {
-                js.set_float("floating_point", f)?;
-            }
-            GooseData::OctetString(v) => {
-                js.set_hex("octet_string", v)?;
-            }
-            GooseData::VisibleString(v) => {
-                js.set_string_from_bytes("visible_string", v)?;
-            }
-            GooseData::BinaryTime(v) => {
-                js.set_hex("binary_time", v)?;
-            }
-            GooseData::Bcd(n) => {
-                js.set_int("bcd", n)?;
-            }
-            GooseData::BooleanArray { unused, bits } => {
-                js.set_string("boolean_array", &format_bits(unused, bits))?;
-            }
-            GooseData::ObjId(v) => {
-                js.set_hex("objid", v)?;
-            }
-            GooseData::MmsString(v) => {
-                js.set_string_from_bytes("mms_string", v)?;
-            }
-            GooseData::UtcTime(v) => {
-                log_time(js, "utc_time", v)?;
-            }
-            GooseData::Unknown { tag, value } => {
-                js.open_object("unknown")?;
-                js.set_uint("tag", tag)?;
-                js.set_hex("value", value)?;
-                js.close()?;
-            }
-        }
+        log_data_value(js, data, depth)?;
         js.close()?;
         i = rem;
+    }
+    Ok(())
+}
+
+/// Log one value into the object that is open, under a key named after
+/// its type. MMS uses the same values (ISO 9506-2 Data).
+pub(crate) fn log_data_value(
+    js: &mut JsonBuilder, data: GooseData, depth: u32,
+) -> Result<(), JsonError> {
+    match data {
+        GooseData::Array(v) => {
+            js.open_array("array")?;
+            log_data_list(js, v, depth + 1)?;
+            js.close()?;
+        }
+        GooseData::Structure(v) => {
+            js.open_array("structure")?;
+            log_data_list(js, v, depth + 1)?;
+            js.close()?;
+        }
+        GooseData::Boolean(b) => {
+            js.set_bool("boolean", b)?;
+        }
+        GooseData::BitString { unused, bits } => {
+            js.set_string("bit_string", &format_bits(unused, bits))?;
+        }
+        GooseData::Integer(n) => {
+            js.set_int("integer", n)?;
+        }
+        GooseData::Unsigned(n) => {
+            js.set_uint("unsigned", n)?;
+        }
+        GooseData::FloatingPoint(f) => {
+            js.set_float("floating_point", f)?;
+        }
+        GooseData::OctetString(v) => {
+            js.set_hex("octet_string", v)?;
+        }
+        GooseData::VisibleString(v) => {
+            js.set_string_from_bytes("visible_string", v)?;
+        }
+        GooseData::BinaryTime(v) => {
+            js.set_hex("binary_time", v)?;
+        }
+        GooseData::Bcd(n) => {
+            js.set_int("bcd", n)?;
+        }
+        GooseData::BooleanArray { unused, bits } => {
+            js.set_string("boolean_array", &format_bits(unused, bits))?;
+        }
+        GooseData::ObjId(v) => {
+            js.set_hex("objid", v)?;
+        }
+        GooseData::MmsString(v) => {
+            js.set_string_from_bytes("mms_string", v)?;
+        }
+        GooseData::UtcTime(v) => {
+            log_time(js, "utc_time", v)?;
+        }
+        GooseData::Unknown { tag, value } => {
+            js.open_object("unknown")?;
+            js.set_uint("tag", tag)?;
+            js.set_hex("value", value)?;
+            js.close()?;
+        }
     }
     Ok(())
 }
