@@ -69,6 +69,9 @@ Major Changes
   the TPKT, COTP, session, presentation and ACSE layers below it. The
   parser recognises the associations of IEC 61850 and TASE.2 (ICCP) and is
   disabled by default. See :doc:`rules/mms-keywords`.
+- IEEE C37.118.2 synchrophasor protocol parser, logger and keywords are
+  implemented, over TCP and UDP. The parser is disabled by default. See
+  :doc:`rules/c37118-keywords`.
 - ERSPAN Type III (GRE protocol type ``0x22EB``) is now decoded. Only
   Ethernet frames are supported; other frame types set the
   ``erspan.unsupported_encapsulation`` decoder event.

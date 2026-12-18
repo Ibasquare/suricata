@@ -3399,6 +3399,142 @@ attribute of a controllable point::
     "application": "iec61850"
   }
 
+Event type: C37.118
+-------------------
+
+One record is written for each IEEE C37.118.2 frame, from the side that
+sent it.
+
+Fields
+~~~~~~
+
+* "frame_type": The frame type: "data", "header", "cfg1", "cfg2",
+  "cfg3", "command", or "reserved" for the types 6 and 7
+* "version": The version of the frame: 1 for C37.118-2005, 2 for
+  C37.118.2-2011
+* "idcode": The ID code of the data stream
+* "soc", "fracsec": The time of the frame: the second of century and the
+  fraction of second, in units of the time base of the configuration
+* "time_quality": The message time quality of the frame
+* "leap_second": The leap second flags ("direction", "occurred",
+  "pending"), only when one is set
+* "pmus": The PMUs of a data or configuration frame. In a data frame,
+  each has its "idcode", its "stat", its "phasors", its "frequency" in
+  Hz, its "rocof" (rate of change of frequency) in Hz/s, and its
+  "analogs" and "digitals" words. A phasor is a "magnitude" and an
+  "angle" in polar notation, a "real" and an "imaginary" part in
+  rectangular notation. Floating-point values are logged as sent, with
+  the angles in radians; 16-bit integer phasors and analog values are
+  logged as sent too, without the scaling of the configuration. A NaN
+  value is logged as null. In a configuration frame, each PMU has its
+  "station" name, "idcode", "format", "phasor_names", "analog_names",
+  "digital_words", "nominal_frequency" (50 or 60) and "cfgcnt"; a CFG-3
+  adds the "global_pmu_id", "latitude", "longitude", "elevation",
+  "service_class", "window" and "group_delay"
+* "stat": The STAT word of the first PMU of a data frame whose
+  configuration was not seen: its "value", the "data_error" code
+  ("good", "pmu_error", "test_mode" or "pmu_error_do_not_use"),
+  "pmu_sync", "sorting" ("timestamp" or "arrival"), "trigger",
+  "config_change", "data_modified", "time_quality", "unlocked_time" and
+  "trigger_reason". Each PMU of a data frame has the same object
+* "time_base", "data_rate": The time base and the data rate of a
+  configuration frame
+* "continuation_index": The continuation index of a fragment of a CFG-3.
+  A fragmented CFG-3 is not put back together
+* "header": The text of a header frame
+* "command": The command, such as "transmission_on", "transmission_off",
+  "send_header", "send_cfg2" or "extended_frame"; "user_designated" or
+  "reserved" for the other codes, which "command_code" gives
+* "extended_length": The length of the extended frame data of a command
+* "invalid_data": The first octets, in hex, of data that is not a frame,
+  with the event that reports it
+
+The parser keeps the last CFG-2 or CFG-3 of each data stream of a flow,
+up to four streams, and reads the data frames of the flow with it. A
+CFG-1 gives what a PMU can send, not what it sends, so it is not used.
+
+Examples
+~~~~~~~~
+
+A data frame of a PMU in floating-point polar format::
+
+  "c37118": {
+    "frame_type": "data",
+    "version": 1,
+    "idcode": 1410,
+    "soc": 1797607183,
+    "fracsec": 443611,
+    "time_quality": 0,
+    "pmus": [
+      {
+        "idcode": 1410,
+        "stat": {
+          "value": 64,
+          "data_error": "good",
+          "pmu_sync": true,
+          "sorting": "timestamp",
+          "trigger": false,
+          "config_change": false,
+          "data_modified": false,
+          "time_quality": 1,
+          "unlocked_time": 0,
+          "trigger_reason": 0
+        },
+        "phasors": [
+          {"magnitude": 231000, "angle": 0.1},
+          {"magnitude": 231000, "angle": -2.0944},
+          {"magnitude": 231000, "angle": 2.0944}
+        ],
+        "frequency": 50,
+        "rocof": 0.02,
+        "analogs": [412.5],
+        "digitals": [3]
+      }
+    ]
+  }
+
+The configuration of that PMU::
+
+  "c37118": {
+    "frame_type": "cfg2",
+    "version": 1,
+    "idcode": 1410,
+    "soc": 1797607183,
+    "fracsec": 345665,
+    "time_quality": 0,
+    "time_base": 1000000,
+    "data_rate": 10,
+    "pmus": [
+      {
+        "station": "SUBST NORD 400",
+        "idcode": 1410,
+        "format": {
+          "phasor_notation": "polar",
+          "phasors": "float",
+          "analogs": "float",
+          "frequency": "float"
+        },
+        "phasor_names": ["VA", "VB", "VC"],
+        "analog_names": ["P_LINE1"],
+        "digital_words": 1,
+        "nominal_frequency": 50,
+        "cfgcnt": 3
+      }
+    ]
+  }
+
+A command::
+
+  "c37118": {
+    "frame_type": "command",
+    "version": 1,
+    "idcode": 7,
+    "soc": 1797607183,
+    "fracsec": 345862,
+    "time_quality": 0,
+    "command": "transmission_on"
+  }
+
 Event type: QUIC
 -----------------
 
