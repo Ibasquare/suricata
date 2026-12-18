@@ -1340,6 +1340,21 @@ app-layer:
       # Maximum number of frames waiting to be inspected and logged.
       #max-tx: 256
 
+    # R-GOOSE and R-SV of IEC 61850-90-5: GOOSE and Sampled Values over
+    # UDP, in a session protocol that can sign or encrypt them.
+    rgoose:
+      enabled: no
+      detection-ports:
+        dp: 102
+      # Maximum number of messages waiting to be inspected and logged.
+      #max-tx: 256
+    rsv:
+      enabled: no
+      detection-ports:
+        dp: 102
+      # Maximum number of messages waiting to be inspected and logged.
+      #max-tx: 256
+
     ntp:
       enabled: yes
 

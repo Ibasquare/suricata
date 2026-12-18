@@ -28,6 +28,8 @@ pgsql-events.rules \
 pop3-events.rules \
 quic-events.rules \
 rfb-events.rules \
+rgoose-events.rules \
+rsv-events.rules \
 sctp-events.rules \
 sip-events.rules \
 smb-events.rules \

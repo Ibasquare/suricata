@@ -8344,6 +8344,14 @@
                                     "description": "Errors encountered parsing RFB protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
                                 },
+                                "rgoose": {
+                                    "description": "Errors encountered parsing R-GOOSE",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
+                                "rsv": {
+                                    "description": "Errors encountered parsing R-SV",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
                                 "sip_tcp": {
                                     "description": "Errors encountered parsing SIP/TCP protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
@@ -8551,6 +8559,14 @@
                                     "type": "integer",
                                     "description": "Number of flows for RFB protocol"
                                 },
+                                "rgoose": {
+                                    "type": "integer",
+                                    "description": "Number of flows for R-GOOSE"
+                                },
+                                "rsv": {
+                                    "type": "integer",
+                                    "description": "Number of flows for R-SV"
+                                },
                                 "sip_tcp": {
                                     "type": "integer",
                                     "description": "Number of flows for SIP/TCP protocol"
@@ -8745,6 +8761,14 @@
                                 "rfb": {
                                     "type": "integer",
                                     "description": "Number of transactions for RFB protocol"
+                                },
+                                "rgoose": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for R-GOOSE"
+                                },
+                                "rsv": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for R-SV"
                                 },
                                 "sip_tcp": {
                                     "type": "integer",

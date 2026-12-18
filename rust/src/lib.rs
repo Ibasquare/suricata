@@ -110,6 +110,7 @@ pub mod mdns;
 pub mod modbus;
 pub mod nfs;
 pub mod ptp;
+pub mod routable;
 pub mod smb;
 pub mod sv;
 
