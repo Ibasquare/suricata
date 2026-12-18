@@ -192,6 +192,9 @@
 #include "detect-tcpmss.h"
 #include "detect-udphdr.h"
 #include "detect-etherhdr.h"
+#include "detect-goose.h"
+#include "detect-sv.h"
+#include "detect-ptp.h"
 #include "detect-icmpv6hdr.h"
 #include "detect-icmpv6-mtu.h"
 #include "detect-ipv4hdr.h"
@@ -815,6 +818,9 @@ void SigTableSetup(void)
     DetectICMPv6mtuRegister();
     DetectIPAddrBufferRegister();
     DetectEtherhdrRegister();
+    DetectGooseRegister();
+    DetectSvRegister();
+    DetectPtpRegister();
     DetectIpv4hdrRegister();
     DetectIpv6hdrRegister();
     DetectSipMethodRegister();
@@ -880,6 +886,10 @@ void SigTableSetup(void)
     SCDetectKrb5Register();
     SCDetectNfsRegister();
     SCDetectModbusRegister();
+    SCDetectIec104Register();
+    SCDetectMmsRegister();
+    SCDetectC37118Register();
+    SCDetectRoutableRegister();
 
     for (size_t i = 0; i < preregistered_callbacks_nb; i++) {
         PreregisteredCallbacks[i]();

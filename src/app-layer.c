@@ -1079,6 +1079,11 @@ static void AppLayerNamesSetup(void)
     AppProtoRegisterProtoString(ALPROTO_DOH2, "doh2");
     AppProtoRegisterProtoString(ALPROTO_MDNS, "mdns");
     AppProtoRegisterProtoString(ALPROTO_LLMNR, "llmnr");
+    AppProtoRegisterProtoString(ALPROTO_IEC104, "iec104");
+    AppProtoRegisterProtoString(ALPROTO_MMS, "mms");
+    AppProtoRegisterProtoString(ALPROTO_C37118, "c37118");
+    AppProtoRegisterProtoString(ALPROTO_RGOOSE, "rgoose");
+    AppProtoRegisterProtoString(ALPROTO_RSV, "rsv");
     AppProtoRegisterProtoString(ALPROTO_TEMPLATE, "template");
     AppProtoRegisterProtoString(ALPROTO_RDP, "rdp");
     AppProtoRegisterProtoString(ALPROTO_HTTP2, "http2");

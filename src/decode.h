@@ -111,6 +111,9 @@ enum PktSrcEnum {
 #include "decode-vlan.h"
 #include "decode-mpls.h"
 #include "decode-arp.h"
+#include "decode-goose.h"
+#include "decode-sv.h"
+#include "decode-ptp.h"
 
 #include "util-validate.h"
 
@@ -464,6 +467,9 @@ struct PacketL3 {
         IPV4Hdr *ip4h;
         IPV6Hdr *ip6h;
         ARPHdr *arph;
+        GOOSEHdr *gooseh;
+        SVHdr *svh;
+        PTPHdr *ptph;
     } hdrs;
     /* IPv4 and IPv6 are mutually exclusive */
     union {
@@ -993,6 +999,63 @@ static inline bool PacketIsARP(const Packet *p)
     return p->l3.type == PACKET_L3_ARP;
 }
 
+static inline const GOOSEHdr *PacketGetGOOSE(const Packet *p)
+{
+    DEBUG_VALIDATE_BUG_ON(p->l3.type != PACKET_L3_GOOSE);
+    return p->l3.hdrs.gooseh;
+}
+
+static inline GOOSEHdr *PacketSetGOOSE(Packet *p, const uint8_t *buf)
+{
+    DEBUG_VALIDATE_BUG_ON(p->l3.type != PACKET_L3_UNKNOWN);
+    p->l3.type = PACKET_L3_GOOSE;
+    p->l3.hdrs.gooseh = (GOOSEHdr *)buf;
+    return p->l3.hdrs.gooseh;
+}
+
+static inline bool PacketIsGOOSE(const Packet *p)
+{
+    return p->l3.type == PACKET_L3_GOOSE;
+}
+
+static inline const SVHdr *PacketGetSV(const Packet *p)
+{
+    DEBUG_VALIDATE_BUG_ON(p->l3.type != PACKET_L3_SV);
+    return p->l3.hdrs.svh;
+}
+
+static inline SVHdr *PacketSetSV(Packet *p, const uint8_t *buf)
+{
+    DEBUG_VALIDATE_BUG_ON(p->l3.type != PACKET_L3_UNKNOWN);
+    p->l3.type = PACKET_L3_SV;
+    p->l3.hdrs.svh = (SVHdr *)buf;
+    return p->l3.hdrs.svh;
+}
+
+static inline bool PacketIsSV(const Packet *p)
+{
+    return p->l3.type == PACKET_L3_SV;
+}
+
+static inline const PTPHdr *PacketGetPTP(const Packet *p)
+{
+    DEBUG_VALIDATE_BUG_ON(p->l3.type != PACKET_L3_PTP);
+    return p->l3.hdrs.ptph;
+}
+
+static inline PTPHdr *PacketSetPTP(Packet *p, const uint8_t *buf)
+{
+    DEBUG_VALIDATE_BUG_ON(p->l3.type != PACKET_L3_UNKNOWN);
+    p->l3.type = PACKET_L3_PTP;
+    p->l3.hdrs.ptph = (PTPHdr *)buf;
+    return p->l3.hdrs.ptph;
+}
+
+static inline bool PacketIsPTP(const Packet *p)
+{
+    return p->l3.type == PACKET_L3_PTP;
+}
+
 static inline IGMPHdr *PacketSetIGMP(Packet *p, const uint8_t *buf)
 {
     DEBUG_VALIDATE_BUG_ON(p->l4.type != PACKET_L4_UNKNOWN);
@@ -1042,6 +1105,9 @@ typedef struct DecodeThreadVars_
     StatsCounterId counter_icmpv6;
     StatsCounterId counter_igmp;
     StatsCounterId counter_arp;
+    StatsCounterId counter_goose;
+    StatsCounterId counter_sv;
+    StatsCounterId counter_ptp;
     StatsCounterId counter_ethertype_unknown;
 
     StatsCounterId counter_sll;
@@ -1225,6 +1291,9 @@ int DecodeCHDLC(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uin
 int DecodeTEMPLATE(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
 int DecodeNSH(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
 int DecodeARP(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
+int DecodeGOOSE(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
+int DecodeSV(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
+int DecodePTP(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
 int DecodeIGMP(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
 
 #ifdef UNITTESTS
@@ -1543,6 +1612,15 @@ static inline bool DecodeNetworkLayer(ThreadVars *tv, DecodeThreadVars *dtv,
             break;
         case ETHERNET_TYPE_ARP:
             DecodeARP(tv, dtv, p, data, len);
+            break;
+        case ETHERNET_TYPE_GOOSE:
+            DecodeGOOSE(tv, dtv, p, data, len);
+            break;
+        case ETHERNET_TYPE_SV:
+            DecodeSV(tv, dtv, p, data, len);
+            break;
+        case ETHERNET_TYPE_PTP:
+            DecodePTP(tv, dtv, p, data, len);
             break;
         case ETHERNET_TYPE_MPLS_UNICAST:
         case ETHERNET_TYPE_MPLS_MULTICAST:

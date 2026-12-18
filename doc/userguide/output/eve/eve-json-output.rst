@@ -357,6 +357,46 @@ YAML::
 The logger is disabled by default since ARP can generate a large
 number of events.
 
+GOOSE
+~~~~~
+
+IEC 61850-8-1 GOOSE packets are logged as one entry per packet.
+
+YAML::
+
+        - goose:
+            enabled: no
+
+The logger is disabled by default: every publisher sends a message at
+least once per second, and many in a burst when its state changes.
+
+Sampled Values
+~~~~~~~~~~~~~~
+
+IEC 61850-9-2 Sampled Values packets are logged as one entry per
+packet.
+
+YAML::
+
+        - sv:
+            enabled: no
+
+The logger is disabled by default: a merging unit sends thousands of
+packets per second.
+
+PTP
+~~~
+
+PTP (IEEE 1588) packets on Ethernet are logged as one entry per packet.
+
+YAML::
+
+        - ptp:
+            enabled: no
+
+The logger is disabled by default: every clock of a domain sends
+several messages per second.
+
 Netflow
 ~~~~~~~
 

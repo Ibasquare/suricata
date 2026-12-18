@@ -111,6 +111,11 @@ you can pick from. These are:
 * modbus (disabled by default)
 * dnp3 (disabled by default)
 * enip (disabled by default)
+* iec104 (disabled by default)
+* mms (disabled by default)
+* c37118 (disabled by default)
+* rgoose (disabled by default)
+* rsv (disabled by default)
 * nfs
 * ike
 * krb5

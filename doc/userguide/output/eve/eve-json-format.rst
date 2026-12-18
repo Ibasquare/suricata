@@ -3168,6 +3168,517 @@ Example of Modbus logging of a request and response:
     },
   }
 
+Event type: IEC104
+------------------
+
+One record is written for each IEC 60870-5-104 APDU, from the station
+that sent it.
+
+Fields
+~~~~~~
+
+* "length": The APDU length octet
+* "apci.type": The APDU format: "i", "s" or "u"
+* "apci.send_seq", "apci.recv_seq": The send and receive sequence numbers
+  of I-format APDUs; "recv_seq" only for S-format APDUs
+* "apci.function": The function of a U-format APDU, such as "startdt_act"
+  or "testfr_con"; "apci.control" holds the first control octet instead
+  when it is not a valid function
+* "asdu.type_id", "asdu.type": The type identification, as a number and
+  as its name, such as "C_SC_NA_1"
+* "asdu.sq": Whether the objects form a sequence of consecutive addresses
+* "asdu.num_objects": The number of information objects
+* "asdu.cot", "asdu.cause": The cause of transmission, as a number and
+  as a name, such as "activation_con"
+* "asdu.test", "asdu.negative": The test and negative confirmation bits
+* "asdu.originator": The originator address
+* "asdu.common_address": The common address of ASDU
+* "asdu.objects": The information objects. Each has its address, "ioa",
+  and one field per information element, named after the element:
+  "sp" and "dp" for single and double points, "normalized", "scaled"
+  and "float" for measured values and set-points, "counter", "sc", "dc"
+  and "rc" for commands with "select" and "qu", "qoi" for interrogations,
+  "time" for the CP56Time2a time tag, and so on. "quality" lists the
+  quality flags that are set, and "time_flags" those of the time tag.
+* "asdu.data": The information objects in hex, when their type is
+  unknown or not decoded
+* "invalid_data": The first octets of data that is not an APDU
+
+Examples
+~~~~~~~~
+
+A single command, the select step of a select-before-operate::
+
+  "iec104": {
+    "length": 14,
+    "apci": {
+      "type": "i",
+      "send_seq": 1,
+      "recv_seq": 6
+    },
+    "asdu": {
+      "type_id": 45,
+      "type": "C_SC_NA_1",
+      "sq": false,
+      "num_objects": 1,
+      "cot": 6,
+      "cause": "activation",
+      "test": false,
+      "negative": false,
+      "originator": 3,
+      "common_address": 1,
+      "objects": [
+        {
+          "ioa": 5000,
+          "sc": true,
+          "qu": 0,
+          "select": true
+        }
+      ]
+    }
+  }
+
+A measured value with a time tag, sent spontaneously::
+
+  "iec104": {
+    "length": 25,
+    "apci": {
+      "type": "i",
+      "send_seq": 12,
+      "recv_seq": 6
+    },
+    "asdu": {
+      "type_id": 36,
+      "type": "M_ME_TF_1",
+      "sq": false,
+      "num_objects": 1,
+      "cot": 3,
+      "cause": "spontaneous",
+      "test": false,
+      "negative": false,
+      "originator": 0,
+      "common_address": 1,
+      "objects": [
+        {
+          "ioa": 302,
+          "float": 50.01,
+          "time": "2026-12-17T10:00:09.500"
+        }
+      ]
+    }
+  }
+
+Event type: MMS
+---------------
+
+One record is written for each MMS PDU, and for each connection event
+of the OSI layers below it: COTP connection TPDUs and the session SPDUs
+that set up or clear the association. Each record comes from the side
+that sent it.
+
+Fields
+~~~~~~
+
+* "cotp.type": The COTP TPDU: "cr", "cc", "dr", "dc" or "er"
+* "cotp.dst_ref", "cotp.src_ref", "cotp.class": The references and the
+  transport class of a connection TPDU
+* "cotp.calling_tsap", "cotp.called_tsap": The transport selectors, in
+  hex
+* "cotp.tpdu_size": The largest TPDU size proposed or accepted, in octets
+* "cotp.reason", "cotp.cause": The reason of a disconnect request and
+  the cause of an error TPDU
+* "session.type": The session SPDU of a connection event: "connect",
+  "accept", "refuse", "finish", "disconnect", "abort" and so on
+* "session.reason": The reason of a refuse SPDU
+* "presentation": The calling, called and responding presentation
+  selectors, in hex
+* "acse.type": The ACSE APDU: "aarq", "aare", "rlrq", "rlre" or "abrt"
+* "acse.application_context": The application context, "1.0.9506.2.3"
+  for MMS
+* "acse.called_ap_title", "acse.calling_ap_title",
+  "acse.responding_ap_title": The AP titles, as object identifiers
+* "acse.called_ae_qualifier", "acse.calling_ae_qualifier",
+  "acse.responding_ae_qualifier": The AE qualifiers
+* "acse.mechanism_name": The authentication mechanism
+* "acse.authentication": Whether the association request or response
+  sent an authentication value. The value itself, a password with the
+  mechanism of ISO/IEC 8650-1, is never logged
+* "acse.result": The result of an association response: "accepted",
+  "rejected_permanent" or "rejected_transient"
+* "acse.reason": The reason of a release request or response, or the
+  source of an abort
+* "pdu_type": The MMS PDU, such as "confirmed_request",
+  "unconfirmed" or "initiate_response"
+* "invoke_id": The invoke ID of a confirmed service or of a cancel
+* "service": The confirmed or unconfirmed service, such as "read",
+  "write", "get_name_list" or "information_report"
+* "variables", "variable_lists": The named variables and variable lists
+  of the PDU. Each is an object with "domain" and "item" for a
+  domain-specific name, "vmd" or "aa" for a VMD-specific or
+  association-specific name
+* "data": The values of a write request
+* "results": The results of a read response or the values of an
+  information report. Each is a value, as an object whose key is its
+  type, as for GOOSE, or a "failure" with the data access error
+* "write_results": The result of each write: "success" or the data
+  access error
+* "object_class", "object_scope", "scope_domain", "continue_after": The
+  request of a name list
+* "identifiers", "more_follows": The response of a name list
+* "vendor", "model", "revision": The response of an identify
+* "file_names": The file names of a file service request, or of a file
+  directory response
+* "initiate": The parameters of an initiate request or response:
+  "local_detail" (the largest PDU size), "max_serv_outstanding_calling",
+  "max_serv_outstanding_called", "nesting_level" and "version"
+* "error.class", "error.code": The service error of an error PDU
+* "reject.pdu", "reject.code": The type of PDU a reject refers to, and
+  the reason
+* "application": The application of the association, "iec61850" or
+  "tase2", once the names of its objects have shown it
+* "invalid_data": The first octets, in hex, of data that could not be
+  read, with the event that reports it
+
+Examples
+~~~~~~~~
+
+The association request of an IEC 61850 client::
+
+  "mms": {
+    "session": {
+      "type": "connect"
+    },
+    "presentation": {
+      "calling_selector": "00000001",
+      "called_selector": "00000001"
+    },
+    "acse": {
+      "type": "aarq",
+      "application_context": "1.0.9506.2.3",
+      "called_ap_title": "1.1.1.999.1",
+      "calling_ap_title": "1.1.1.999",
+      "called_ae_qualifier": 12,
+      "calling_ae_qualifier": 12,
+      "authentication": false
+    },
+    "pdu_type": "initiate_request",
+    "initiate": {
+      "local_detail": 65000,
+      "max_serv_outstanding_calling": 5,
+      "max_serv_outstanding_called": 5,
+      "nesting_level": 10,
+      "version": 1
+    }
+  }
+
+The operate step of an IEC 61850 control, a write of the ``Oper``
+attribute of a controllable point::
+
+  "mms": {
+    "pdu_type": "confirmed_request",
+    "invoke_id": 3,
+    "service": "write",
+    "variables": [
+      {
+        "domain": "simpleIOGenericIO",
+        "item": "GGIO1$CO$SPCSO1$Oper"
+      }
+    ],
+    "data": [
+      {
+        "structure": [
+          {"boolean": true},
+          {"structure": [{"integer": 3}, {"octet_string": ""}]},
+          {"unsigned": 1},
+          {"utc_time": "2026-12-18T13:46:43.018999+0000"},
+          {"boolean": false},
+          {"bit_string": "00"}
+        ]
+      }
+    ],
+    "application": "iec61850"
+  }
+
+Event type: C37.118
+-------------------
+
+One record is written for each IEEE C37.118.2 frame, from the side that
+sent it.
+
+Fields
+~~~~~~
+
+* "frame_type": The frame type: "data", "header", "cfg1", "cfg2",
+  "cfg3", "command", or "reserved" for the types 6 and 7
+* "version": The version of the frame: 1 for C37.118-2005, 2 for
+  C37.118.2-2011
+* "idcode": The ID code of the data stream
+* "soc", "fracsec": The time of the frame: the second of century and the
+  fraction of second, in units of the time base of the configuration
+* "time_quality": The message time quality of the frame
+* "leap_second": The leap second flags ("direction", "occurred",
+  "pending"), only when one is set
+* "pmus": The PMUs of a data or configuration frame. In a data frame,
+  each has its "idcode", its "stat", its "phasors", its "frequency" in
+  Hz, its "rocof" (rate of change of frequency) in Hz/s, and its
+  "analogs" and "digitals" words. A phasor is a "magnitude" and an
+  "angle" in polar notation, a "real" and an "imaginary" part in
+  rectangular notation. Floating-point values are logged as sent, with
+  the angles in radians; 16-bit integer phasors and analog values are
+  logged as sent too, without the scaling of the configuration. A NaN
+  value is logged as null. In a configuration frame, each PMU has its
+  "station" name, "idcode", "format", "phasor_names", "analog_names",
+  "digital_words", "nominal_frequency" (50 or 60) and "cfgcnt"; a CFG-3
+  adds the "global_pmu_id", "latitude", "longitude", "elevation",
+  "service_class", "window" and "group_delay"
+* "stat": The STAT word of the first PMU of a data frame whose
+  configuration was not seen: its "value", the "data_error" code
+  ("good", "pmu_error", "test_mode" or "pmu_error_do_not_use"),
+  "pmu_sync", "sorting" ("timestamp" or "arrival"), "trigger",
+  "config_change", "data_modified", "time_quality", "unlocked_time" and
+  "trigger_reason". Each PMU of a data frame has the same object
+* "time_base", "data_rate": The time base and the data rate of a
+  configuration frame
+* "continuation_index": The continuation index of a fragment of a CFG-3.
+  A fragmented CFG-3 is not put back together
+* "header": The text of a header frame
+* "command": The command, such as "transmission_on", "transmission_off",
+  "send_header", "send_cfg2" or "extended_frame"; "user_designated" or
+  "reserved" for the other codes, which "command_code" gives
+* "extended_length": The length of the extended frame data of a command
+* "invalid_data": The first octets, in hex, of data that is not a frame,
+  with the event that reports it
+
+The parser keeps the last CFG-2 or CFG-3 of each data stream of a flow,
+up to four streams, and reads the data frames of the flow with it. A
+CFG-1 gives what a PMU can send, not what it sends, so it is not used.
+
+Examples
+~~~~~~~~
+
+A data frame of a PMU in floating-point polar format::
+
+  "c37118": {
+    "frame_type": "data",
+    "version": 1,
+    "idcode": 1410,
+    "soc": 1797607183,
+    "fracsec": 443611,
+    "time_quality": 0,
+    "pmus": [
+      {
+        "idcode": 1410,
+        "stat": {
+          "value": 64,
+          "data_error": "good",
+          "pmu_sync": true,
+          "sorting": "timestamp",
+          "trigger": false,
+          "config_change": false,
+          "data_modified": false,
+          "time_quality": 1,
+          "unlocked_time": 0,
+          "trigger_reason": 0
+        },
+        "phasors": [
+          {"magnitude": 231000, "angle": 0.1},
+          {"magnitude": 231000, "angle": -2.0944},
+          {"magnitude": 231000, "angle": 2.0944}
+        ],
+        "frequency": 50,
+        "rocof": 0.02,
+        "analogs": [412.5],
+        "digitals": [3]
+      }
+    ]
+  }
+
+The configuration of that PMU::
+
+  "c37118": {
+    "frame_type": "cfg2",
+    "version": 1,
+    "idcode": 1410,
+    "soc": 1797607183,
+    "fracsec": 345665,
+    "time_quality": 0,
+    "time_base": 1000000,
+    "data_rate": 10,
+    "pmus": [
+      {
+        "station": "SUBST NORD 400",
+        "idcode": 1410,
+        "format": {
+          "phasor_notation": "polar",
+          "phasors": "float",
+          "analogs": "float",
+          "frequency": "float"
+        },
+        "phasor_names": ["VA", "VB", "VC"],
+        "analog_names": ["P_LINE1"],
+        "digital_words": 1,
+        "nominal_frequency": 50,
+        "cfgcnt": 3
+      }
+    ]
+  }
+
+A command::
+
+  "c37118": {
+    "frame_type": "command",
+    "version": 1,
+    "idcode": 7,
+    "soc": 1797607183,
+    "fracsec": 345862,
+    "time_quality": 0,
+    "command": "transmission_on"
+  }
+
+Event type: R-GOOSE and R-SV
+----------------------------
+
+One record is written for each R-GOOSE or R-SV message (IEC 61850-90-5),
+with the event type ``rgoose`` or ``rsv``. See
+:doc:`../../rules/rgoose-rsv-keywords` for the protocols.
+
+Fields
+~~~~~~
+
+* "spdu_id": session identifier: 160 (tunnelled), 161 (GOOSE), 162
+  (Sampled Values) or 163 (management)
+* "spdu_length": length of the SPDU after its length field
+* "spdu_number": SPDU number of the publisher
+* "version": version of the session header
+* "time_of_current_key", "time_to_next_key": TimeOfCurrentKey and
+  TimeToNextKey of the session header; the second is signed
+* "key_id": identifier of the key
+* "encryption_algorithm", "signature_algorithm": algorithms of a
+  version 1 header, as numbers
+* "iv_length": length of the initialization vector of a version 2
+  header
+* "payload_length": length of the payload
+* "payload_decoded": whether the payload was read as payload elements.
+  An encrypted payload is not read
+* "apdus" (optional): the first 64 payload elements, each with its
+  "type" ("goose", "sv", or the number of another type),
+  "header_simulation", "appid" and "length", and the fields of its
+  APDU: those of the ``goose`` event type for a GOOSE APDU, and
+  "num_asdu" and "asdu" of the ``sv`` event type for a Sampled Values
+  APDU
+* "apdu_count" (optional): the number of payload elements, when there
+  are more than 64
+* "padding_length" (optional): length of the padding after the payload
+* "signature_length": number of octets after the payload and the
+  padding
+* "invalid_data" (optional): the first 16 octets, in hexadecimal, of a
+  message that does not start with a CLTP unit data header, then the
+  session identifier, the common header and the version
+
+Only the fields of the session header that could be read are logged.
+
+Examples
+~~~~~~~~
+
+An R-GOOSE message of libiec61850, signed with HMAC-SHA256-128 and not
+encrypted, that carries the GOOSE message of a trip:
+
+::
+
+  "rgoose": {
+    "spdu_id": 161,
+    "spdu_length": 138,
+    "spdu_number": 0,
+    "version": 2,
+    "time_of_current_key": 0,
+    "time_to_next_key": 0,
+    "key_id": 7,
+    "iv_length": 0,
+    "payload_length": 118,
+    "payload_decoded": true,
+    "apdus": [
+      {
+        "type": "goose",
+        "header_simulation": false,
+        "appid": 12289,
+        "length": 114,
+        "gocbref": "SUB1PROT/LLN0$GO$gcbTrip",
+        "time_allowed_to_live": 2000,
+        "datset": "SUB1PROT/LLN0$dsTrip",
+        "goid": "SUB1_TRIP",
+        "t": "2026-12-18T18:13:45.601999+0000",
+        "t_quality": {
+          "leap_seconds_known": false,
+          "clock_failure": false,
+          "clock_not_synchronized": false,
+          "time_accuracy": 10
+        },
+        "stnum": 1,
+        "sqnum": 0,
+        "simulation": false,
+        "confrev": 2,
+        "ndscom": false,
+        "num_dataset_entries": 3,
+        "data": [
+          {
+            "bit_string": "01"
+          },
+          {
+            "boolean": false
+          },
+          {
+            "utc_time": "2026-12-18T18:13:45.601999+0000"
+          }
+        ]
+      }
+    ],
+    "signature_length": 18
+  }
+
+An R-SV message of libiec61850, signed and not encrypted, with a current
+and a voltage:
+
+::
+
+  "rsv": {
+    "spdu_id": 162,
+    "spdu_length": 89,
+    "spdu_number": 0,
+    "version": 2,
+    "time_of_current_key": 0,
+    "time_to_next_key": 0,
+    "key_id": 7,
+    "iv_length": 0,
+    "payload_length": 69,
+    "payload_decoded": true,
+    "apdus": [
+      {
+        "type": "sv",
+        "header_simulation": false,
+        "appid": 16385,
+        "length": 65,
+        "num_asdu": 1,
+        "asdu": [
+          {
+            "svid": "SUB1MU01/LLN0$MS$smv1",
+            "smpcnt": 0,
+            "confrev": 1,
+            "smpsynch": 2,
+            "samples": [
+              {
+                "value": 1000
+              },
+              {
+                "value": -2000
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "signature_length": 18
+  }
+
 Event type: QUIC
 -----------------
 
@@ -3326,6 +3837,261 @@ Example of ARP logging: request and response
     "src_ip": "10.10.10.2",
     "dest_mac": "00:1d:09:f0:92:ab",
     "dest_ip": "10.10.10.1"
+  }
+
+Event type: GOOSE
+-----------------
+
+GOOSE (IEC 61850-8-1) messages are logged one event per packet. See
+:doc:`../../rules/goose-keywords` for the protocol.
+
+Fields
+~~~~~~
+
+* "src_mac": source MAC address, which identifies the publisher
+* "dest_mac": destination MAC address, usually a multicast address
+* "appid": application identifier of the header
+* "length": length of the header and the PDU
+* "header_simulation": simulation bit of Reserved 1 in the header
+* "reserved1", "reserved2": the reserved fields of the header
+* "gocbref": reference of the GOOSE control block
+* "time_allowed_to_live": milliseconds before the next message is expected
+* "datset": reference of the data set
+* "goid" (optional): identifier of the message
+* "t": time of the last state change
+* "t_quality": quality of "t": "leap_seconds_known", "clock_failure",
+  "clock_not_synchronized" and "time_accuracy"
+* "stnum": state number, incremented on each change of the data set
+* "sqnum": sequence number, incremented on each repetition of a state
+* "simulation": simulation (test) flag of the PDU
+* "confrev": configuration revision of the data set
+* "ndscom": set when the data set needs commissioning
+* "num_dataset_entries": number of values in the data set, as announced
+* "data": the values of the data set, one object per value named after
+  its type: "boolean", "bit_string", "integer", "unsigned",
+  "floating_point", "octet_string", "visible_string", "binary_time",
+  "bcd", "boolean_array", "objid", "mms_string" or "utc_time", and
+  "array" and "structure" with the values they hold. Bit strings are
+  logged as strings of 0 and 1, octet strings as hexadecimal.
+
+Only the header fields are logged when the PDU is not valid.
+
+Example
+~~~~~~~
+
+A protection relay that reports a trip:
+
+::
+
+  "goose": {
+    "src_mac": "02:30:a7:00:00:01",
+    "dest_mac": "01:0c:cd:01:00:01",
+    "appid": 4097,
+    "length": 117,
+    "header_simulation": false,
+    "reserved1": 0,
+    "reserved2": 0,
+    "gocbref": "IED1CTRL/LLN0$GO$gcb01",
+    "time_allowed_to_live": 2000,
+    "datset": "IED1CTRL/LLN0$DS_Trip",
+    "goid": "IED1_Trip",
+    "t": "2026-12-17T10:00:00.750000+0000",
+    "t_quality": {
+      "leap_seconds_known": false,
+      "clock_failure": false,
+      "clock_not_synchronized": false,
+      "time_accuracy": 10
+    },
+    "stnum": 2,
+    "sqnum": 0,
+    "simulation": false,
+    "confrev": 1,
+    "ndscom": false,
+    "num_dataset_entries": 3,
+    "data": [
+      {"boolean": true},
+      {"bit_string": "0000000000000"},
+      {"utc_time": "2026-12-17T10:00:00.500000+0000"}
+    ]
+  }
+
+Event type: SV
+--------------
+
+Sampled Values (IEC 61850-9-2) frames are logged one event per packet.
+See :doc:`../../rules/sv-keywords` for the protocol.
+
+Fields
+~~~~~~
+
+* "src_mac": source MAC address, which identifies the merging unit
+* "dest_mac": destination MAC address, usually a multicast address
+* "appid": application identifier of the header
+* "length": length of the header and the PDU
+* "header_simulation": simulation bit of Reserved 1 in the header
+* "reserved1", "reserved2": the reserved fields of the header
+* "num_asdu": number of ASDUs the frame announces (``noASDU``)
+* "asdu": the ASDUs of the frame, up to the first that is not valid,
+  each with:
+
+  * "svid": identifier of the sampled value control block
+  * "datset" (optional): reference of the data set
+  * "smpcnt": sample counter
+  * "confrev": configuration revision of the data set
+  * "refrtm" (optional): refresh time of the buffer
+  * "smpsynch" (optional): synchronisation of the samples: 0 none,
+    1 local clock, 2 global clock, or the identifier of a time source
+  * "smprate" (optional): sample rate
+  * "smpmod" (optional): unit of "smprate": 0 samples per nominal
+    period, 1 samples per second, 2 seconds per sample
+  * "gmidentity" (optional): identity of the grandmaster clock the
+    merging unit is synchronised to
+  * "samples": the values of the data set when they are pairs of a
+    32-bit value and a 32-bit quality, as in the 9-2LE profile. Each
+    sample has its "value", its "validity" when it is "invalid" or
+    "questionable", and in "quality" the quality flags that are set:
+    "overflow", "out_of_range", "bad_reference", "oscillatory",
+    "failure", "old_data", "inconsistent", "inaccurate", "substituted",
+    "test", "operator_blocked" and "derived"
+  * "data": the values of the data set in hexadecimal, for other data
+    sets
+
+Only the header fields are logged when the PDU is not valid.
+
+Example
+~~~~~~~
+
+A merging unit of the 9-2LE profile, its 4 currents and 4 voltages:
+
+::
+
+  "sv": {
+    "src_mac": "02:30:a7:00:00:02",
+    "dest_mac": "01:0c:cd:04:00:01",
+    "appid": 16384,
+    "length": 102,
+    "header_simulation": false,
+    "reserved1": 0,
+    "reserved2": 0,
+    "num_asdu": 1,
+    "asdu": [
+      {
+        "svid": "MU01",
+        "smpcnt": 0,
+        "confrev": 1,
+        "smpsynch": 2,
+        "samples": [
+          {"value": 1000},
+          {"value": -500},
+          {"value": -500},
+          {"value": 0},
+          {"value": 23000},
+          {"value": -11500},
+          {"value": -11500},
+          {"value": 0}
+        ]
+      }
+    ]
+  }
+
+Event type: PTP
+---------------
+
+PTP (IEEE 1588) messages on Ethernet are logged one event per packet.
+See :doc:`../../rules/ptp-keywords` for the protocol.
+
+Fields
+~~~~~~
+
+* "src_mac", "dest_mac": source and destination MAC addresses
+* "message_type": type of the message, such as "sync", "follow_up",
+  "pdelay_req" or "announce", or "reserved"
+* "version", "minor_version": version of PTP, 2, and its minor version,
+  1 for IEEE 1588-2019
+* "length": length of the message
+* "domain": domain number
+* "major_sdo_id", "minor_sdo_id": standards organisation identifiers
+* "flags": the flags that are set, among "leap61", "leap59",
+  "current_utc_offset_valid", "ptp_timescale", "time_traceable",
+  "frequency_traceable", "synchronization_uncertain",
+  "alternate_master", "two_step", "unicast", "profile_specific_1",
+  "profile_specific_2" and "security"
+* "correction_ns": correction field in nanoseconds
+* "source_port_identity": "clock_identity" and "port_number" of the port
+  that sent the message
+* "sequence_id": sequence identifier
+* "log_message_interval": logarithm to base 2 of the mean interval
+  between messages
+* the timestamp of the message, with its "seconds" and "nanoseconds":
+  "origin_timestamp" (Sync, Delay_Req, Pdelay_Req, Announce),
+  "precise_origin_timestamp" (Follow_Up), "receive_timestamp"
+  (Delay_Resp), "request_receipt_timestamp" (Pdelay_Resp) or
+  "response_origin_timestamp" (Pdelay_Resp_Follow_Up)
+* "requesting_port_identity": port of the request that a Delay_Resp,
+  Pdelay_Resp or Pdelay_Resp_Follow_Up answers
+* for an Announce message, the grandmaster: "grandmaster_identity",
+  "priority1", "priority2", "clock_class", "clock_accuracy",
+  "offset_scaled_log_variance", "steps_removed", "time_source" (such as
+  "gnss", "alternate_profile" or "reserved"), and "current_utc_offset"
+* for Signaling and Management messages, "target_port_identity"; for
+  Management messages, "starting_boundary_hops", "boundary_hops" and
+  "action" ("get", "set", "response", "command" or "acknowledge")
+* "tlvs" (optional): the first 64 TLVs after the body, each with its
+  "type" when it is known, "type_code" and "length"; "management_id"
+  for a Management TLV; "management_error_id" and "management_id" for a
+  Management error status TLV; "organization_id" and
+  "organization_subtype" in hexadecimal for an organization extension
+  TLV
+* "tlv_count" (optional): the number of TLVs of the message, when it has
+  more than 64
+
+Only the header fields are logged when the body or the TLVs cannot be
+read.
+
+Example
+~~~~~~~
+
+An Announce message of a linuxptp grandmaster that announces a GNSS
+time source and clock class 6:
+
+::
+
+  "ptp": {
+    "src_mac": "02:1b:19:00:00:01",
+    "dest_mac": "01:1b:19:00:00:00",
+    "message_type": "announce",
+    "version": 2,
+    "minor_version": 1,
+    "length": 64,
+    "domain": 0,
+    "major_sdo_id": 0,
+    "minor_sdo_id": 0,
+    "flags": [
+      "current_utc_offset_valid",
+      "ptp_timescale",
+      "time_traceable",
+      "frequency_traceable"
+    ],
+    "correction_ns": 0,
+    "source_port_identity": {
+      "clock_identity": "02:1b:19:ff:fe:00:00:01",
+      "port_number": 1
+    },
+    "sequence_id": 0,
+    "log_message_interval": 0,
+    "origin_timestamp": {
+      "seconds": 0,
+      "nanoseconds": 0
+    },
+    "current_utc_offset": 37,
+    "grandmaster_identity": "02:1b:19:ff:fe:00:00:01",
+    "priority1": 128,
+    "priority2": 128,
+    "clock_class": 6,
+    "clock_accuracy": 33,
+    "offset_scaled_log_variance": 20061,
+    "steps_removed": 0,
+    "time_source": "gnss"
   }
 
 Event type: POP3

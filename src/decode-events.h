@@ -244,6 +244,26 @@ enum {
     IGMP_V3_PKT_TOO_SMALL, /**< packet too small to fit the IGMPv3 header */
     IGMP_MALFORMED,
 
+    /* GOOSE EVENTS */
+    GOOSE_PKT_TOO_SMALL,            /**< goose packet smaller than its header */
+    GOOSE_INVALID_LENGTH,           /**< goose length smaller than its header or past the packet */
+    GOOSE_INVALID_PDU,              /**< goose pdu is not a valid IECGoosePdu */
+    GOOSE_UNSUPPORTED_PDU,          /**< goose pdu is a GSE management pdu */
+    GOOSE_DATASET_ENTRIES_MISMATCH, /**< goose numDatSetEntries differs from the values sent */
+
+    /* SAMPLED VALUES EVENTS */
+    SV_PKT_TOO_SMALL,       /**< sv packet smaller than its header */
+    SV_INVALID_LENGTH,      /**< sv length smaller than its header or past the packet */
+    SV_INVALID_PDU,         /**< sv pdu is not a valid savPdu */
+    SV_ASDU_COUNT_MISMATCH, /**< sv noASDU differs from the ASDUs sent */
+
+    /* PTP EVENTS */
+    PTP_PKT_TOO_SMALL,        /**< ptp packet smaller than its header */
+    PTP_INVALID_LENGTH,       /**< ptp length smaller than its header or past the packet */
+    PTP_UNSUPPORTED_VERSION,  /**< ptp version is not 2 */
+    PTP_UNKNOWN_MESSAGE_TYPE, /**< ptp message type is reserved */
+    PTP_INVALID_MESSAGE,      /**< ptp body or tlvs cannot be read */
+
     /* generic events */
     GENERIC_TOO_MANY_LAYERS,
 

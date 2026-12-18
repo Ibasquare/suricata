@@ -53,6 +53,33 @@ Major Changes
   (``max-rcpt-size``, ``max-rcpt``); recipients past either limit are not
   logged or matched. See :ref:`suricata-yaml-configure-smtp`.
 - LLMNR protocol parser, logger and sticky buffers are implemented.
+- IEC 61850-8-1 GOOSE packets, Ethernet type ``0x88B8``, are now
+  decoded instead of being counted as an unknown Ethernet type. They
+  can be logged with the new ``goose`` EVE event type, disabled by
+  default, and matched with the new ``goose.*`` keywords. See
+  :doc:`rules/goose-keywords`.
+- IEC 61850-9-2 Sampled Values packets, Ethernet type ``0x88BA``, are
+  now decoded instead of being counted as an unknown Ethernet type.
+  They can be logged with the new ``sv`` EVE event type, disabled by
+  default, and matched with the new ``sv.*`` keywords. See
+  :doc:`rules/sv-keywords`.
+- PTP (IEEE 1588) packets on Ethernet, Ethernet type ``0x88F7``, are now
+  decoded instead of being counted as an unknown Ethernet type. They can
+  be logged with the new ``ptp`` EVE event type, disabled by default, and
+  matched with the new ``ptp.*`` keywords. See :doc:`rules/ptp-keywords`.
+- IEC 60870-5-104 protocol parser, logger and keywords are implemented. The
+  parser is disabled by default. See :doc:`rules/iec104-keywords`.
+- MMS (ISO 9506) protocol parser, logger and keywords are implemented, with
+  the TPKT, COTP, session, presentation and ACSE layers below it. The
+  parser recognises the associations of IEC 61850 and TASE.2 (ICCP) and is
+  disabled by default. See :doc:`rules/mms-keywords`.
+- IEEE C37.118.2 synchrophasor protocol parser, logger and keywords are
+  implemented, over TCP and UDP. The parser is disabled by default. See
+  :doc:`rules/c37118-keywords`.
+- R-GOOSE and R-SV (IEC 61850-90-5) protocol parsers, loggers and
+  keywords are implemented, as the ``rgoose`` and ``rsv`` protocols over
+  UDP. The parsers are disabled by default. See
+  :doc:`rules/rgoose-rsv-keywords`.
 - ERSPAN Type III (GRE protocol type ``0x22EB``) is now decoded. Only
   Ethernet frames are supported; other frame types set the
   ``erspan.unsupported_encapsulation`` decoder event.

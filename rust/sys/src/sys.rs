@@ -64,15 +64,20 @@ pub enum AppProtoEnum {
     ALPROTO_WEBSOCKET = 29,
     ALPROTO_LDAP = 30,
     ALPROTO_DOH2 = 31,
-    ALPROTO_TEMPLATE = 32,
-    ALPROTO_RDP = 33,
-    ALPROTO_HTTP2 = 34,
-    ALPROTO_BITTORRENT_DHT = 35,
-    ALPROTO_POP3 = 36,
-    ALPROTO_MDNS = 37,
-    ALPROTO_LLMNR = 38,
-    ALPROTO_HTTP = 39,
-    ALPROTO_MAX_STATIC = 40,
+    ALPROTO_IEC104 = 32,
+    ALPROTO_MMS = 33,
+    ALPROTO_C37118 = 34,
+    ALPROTO_RGOOSE = 35,
+    ALPROTO_RSV = 36,
+    ALPROTO_TEMPLATE = 37,
+    ALPROTO_RDP = 38,
+    ALPROTO_HTTP2 = 39,
+    ALPROTO_BITTORRENT_DHT = 40,
+    ALPROTO_POP3 = 41,
+    ALPROTO_MDNS = 42,
+    ALPROTO_LLMNR = 43,
+    ALPROTO_HTTP = 44,
+    ALPROTO_MAX_STATIC = 45,
 }
 pub type AppProto = u16;
 extern "C" {
@@ -2039,6 +2044,9 @@ pub enum PacketL3Types {
     PACKET_L3_IPV4 = 1,
     PACKET_L3_IPV6 = 2,
     PACKET_L3_ARP = 3,
+    PACKET_L3_GOOSE = 4,
+    PACKET_L3_SV = 5,
+    PACKET_L3_PTP = 6,
 }
 extern "C" {
     pub fn SCPacketGetIPProto(p: *const Packet) -> u8;

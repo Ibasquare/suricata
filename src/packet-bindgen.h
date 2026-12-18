@@ -26,6 +26,9 @@ enum PacketL3Types {
     PACKET_L3_IPV4,
     PACKET_L3_IPV6,
     PACKET_L3_ARP,
+    PACKET_L3_GOOSE,
+    PACKET_L3_SV,
+    PACKET_L3_PTP,
 };
 
 uint8_t SCPacketGetIPProto(const Packet *p);

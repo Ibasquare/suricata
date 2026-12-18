@@ -387,6 +387,260 @@
                 }
             }
         },
+        "c37118": {
+            "type": "object",
+            "description": "IEEE C37.118.2 synchrophasor frame",
+            "additionalProperties": false,
+            "properties": {
+                "command": {
+                    "type": "string",
+                    "description": "Command, or user_designated or reserved"
+                },
+                "command_code": {
+                    "type": "integer",
+                    "description": "Code of a user designated or reserved command"
+                },
+                "continuation_index": {
+                    "type": "integer",
+                    "description": "Continuation index of a fragment of a CFG-3 frame"
+                },
+                "data_rate": {
+                    "type": "integer",
+                    "description": "Rate of data transmission: frames per second, or seconds per frame if negative"
+                },
+                "extended_length": {
+                    "type": "integer",
+                    "description": "Length of the extended frame data of a command"
+                },
+                "fracsec": {
+                    "type": "integer",
+                    "description": "Fraction of second"
+                },
+                "frame_type": {
+                    "type": "string",
+                    "description": "Frame type: data, header, cfg1, cfg2, cfg3, command or reserved"
+                },
+                "header": {
+                    "type": "string",
+                    "description": "Text of a header frame"
+                },
+                "idcode": {
+                    "type": "integer",
+                    "description": "ID code of the data stream"
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "Data that is not a frame, in hexadecimal"
+                },
+                "leap_second": {
+                    "type": "object",
+                    "description": "Leap second flags",
+                    "additionalProperties": false,
+                    "properties": {
+                        "direction": {
+                            "type": "string",
+                            "description": "add or delete"
+                        },
+                        "occurred": {
+                            "type": "boolean",
+                            "description": "Leap second occurred"
+                        },
+                        "pending": {
+                            "type": "boolean",
+                            "description": "Leap second pending"
+                        }
+                    }
+                },
+                "pmus": {
+                    "type": "array",
+                    "description": "PMUs of a data or configuration frame",
+                    "items": {
+                        "type": "object",
+                        "description": "PMU of a data or configuration frame",
+                        "additionalProperties": false,
+                        "properties": {
+                            "analog_names": {
+                                "type": "array",
+                                "description": "Names of the analog values",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "analogs": {
+                                "type": "array",
+                                "description": "Analog values",
+                                "items": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                }
+                            },
+                            "cfgcnt": {
+                                "type": "integer",
+                                "description": "Configuration change count"
+                            },
+                            "digital_words": {
+                                "type": "integer",
+                                "description": "Number of 16-bit digital status words"
+                            },
+                            "digitals": {
+                                "type": "array",
+                                "description": "Digital status words",
+                                "items": {
+                                    "type": "integer"
+                                }
+                            },
+                            "elevation": {
+                                "type": "number",
+                                "description": "Elevation of the PMU, in metres"
+                            },
+                            "format": {
+                                "type": "object",
+                                "description": "Data format of the PMU",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "analogs": {
+                                        "type": "string",
+                                        "description": "integer or float"
+                                    },
+                                    "frequency": {
+                                        "type": "string",
+                                        "description": "integer or float"
+                                    },
+                                    "phasor_notation": {
+                                        "type": "string",
+                                        "description": "polar or rectangular"
+                                    },
+                                    "phasors": {
+                                        "type": "string",
+                                        "description": "integer or float"
+                                    }
+                                }
+                            },
+                            "frequency": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ],
+                                "description": "Frequency, in Hz"
+                            },
+                            "global_pmu_id": {
+                                "type": "string",
+                                "description": "Global PMU ID, in hexadecimal"
+                            },
+                            "group_delay": {
+                                "type": "integer",
+                                "description": "Group delay, in microseconds"
+                            },
+                            "idcode": {
+                                "type": "integer",
+                                "description": "ID code of the PMU"
+                            },
+                            "latitude": {
+                                "type": "number",
+                                "description": "Latitude of the PMU, in degrees"
+                            },
+                            "longitude": {
+                                "type": "number",
+                                "description": "Longitude of the PMU, in degrees"
+                            },
+                            "nominal_frequency": {
+                                "type": "integer",
+                                "description": "Nominal frequency, in Hz"
+                            },
+                            "phasor_names": {
+                                "type": "array",
+                                "description": "Names of the phasors",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "phasors": {
+                                "type": "array",
+                                "description": "Phasors: magnitude and angle in polar notation, real and imaginary parts in rectangular notation; integer values are not scaled",
+                                "items": {
+                                    "type": "object",
+                                    "description": "Phasor",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "angle": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "description": "Angle, in radians for a floating-point phasor"
+                                        },
+                                        "imaginary": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "description": "Imaginary part"
+                                        },
+                                        "magnitude": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "description": "Magnitude"
+                                        },
+                                        "real": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "description": "Real part"
+                                        }
+                                    }
+                                }
+                            },
+                            "rocof": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ],
+                                "description": "Rate of change of frequency, in Hz/s"
+                            },
+                            "service_class": {
+                                "type": "string",
+                                "description": "Service class: M or P"
+                            },
+                            "stat": {
+                                "$ref": "#/$defs/c37118.stat"
+                            },
+                            "station": {
+                                "type": "string",
+                                "description": "Station name"
+                            },
+                            "window": {
+                                "type": "integer",
+                                "description": "Measurement window, in microseconds"
+                            }
+                        }
+                    }
+                },
+                "soc": {
+                    "type": "integer",
+                    "description": "Second of century"
+                },
+                "stat": {
+                    "$ref": "#/$defs/c37118.stat"
+                },
+                "time_base": {
+                    "type": "integer",
+                    "description": "Time base of the fraction of second"
+                },
+                "time_quality": {
+                    "type": "integer",
+                    "description": "Message time quality"
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Version of the frame: 1 for 2005, 2 for 2011"
+                }
+            }
+        },
         "capture_file": {
             "type": "string"
         },
@@ -2317,6 +2571,187 @@
                 }
             }
         },
+        "goose": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "appid": {
+                    "type": "integer",
+                    "description": "Application identifier of the GOOSE header"
+                },
+                "confrev": {
+                    "type": "integer",
+                    "description": "Configuration revision of the data set"
+                },
+                "data": {
+                    "type": "array",
+                    "description": "Values of a GOOSE data set, one object per value named after its type",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "array": {
+                                "type": "array",
+                                "description": "Values of the array, each an object as in data",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": true
+                                }
+                            },
+                            "bcd": {
+                                "type": "integer"
+                            },
+                            "binary_time": {
+                                "type": "string"
+                            },
+                            "bit_string": {
+                                "type": "string",
+                                "description": "Bits as a string of 0 and 1"
+                            },
+                            "boolean": {
+                                "type": "boolean"
+                            },
+                            "boolean_array": {
+                                "type": "string",
+                                "description": "Bits as a string of 0 and 1"
+                            },
+                            "floating_point": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "integer": {
+                                "type": "integer"
+                            },
+                            "mms_string": {
+                                "type": "string"
+                            },
+                            "objid": {
+                                "type": "string"
+                            },
+                            "octet_string": {
+                                "type": "string"
+                            },
+                            "structure": {
+                                "type": "array",
+                                "description": "Values of the structure, each an object as in data",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": true
+                                }
+                            },
+                            "unknown": {
+                                "type": "object",
+                                "description": "Value of a type the decoder does not know",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "tag": {
+                                        "type": "integer"
+                                    },
+                                    "value": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "unsigned": {
+                                "type": "integer"
+                            },
+                            "utc_time": {
+                                "type": "string"
+                            },
+                            "visible_string": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "datset": {
+                    "type": "string",
+                    "description": "Reference of the data set"
+                },
+                "dest_mac": {
+                    "type": "string",
+                    "description": "Destination MAC address, usually a multicast address"
+                },
+                "gocbref": {
+                    "type": "string",
+                    "description": "Reference of the GOOSE control block that publishes the message"
+                },
+                "goid": {
+                    "type": "string",
+                    "description": "Identifier of the GOOSE message"
+                },
+                "header_simulation": {
+                    "type": "boolean",
+                    "description": "Simulation bit of Reserved 1 in the header"
+                },
+                "length": {
+                    "type": "integer",
+                    "description": "Length of the header and the PDU"
+                },
+                "ndscom": {
+                    "type": "boolean",
+                    "description": "Set when the data set needs commissioning"
+                },
+                "num_dataset_entries": {
+                    "type": "integer",
+                    "description": "Number of values in the data set, as announced by the publisher"
+                },
+                "reserved1": {
+                    "type": "integer",
+                    "description": "Reserved 1 field of the header"
+                },
+                "reserved2": {
+                    "type": "integer",
+                    "description": "Reserved 2 field of the header"
+                },
+                "simulation": {
+                    "type": "boolean",
+                    "description": "Simulation (test) flag of the PDU"
+                },
+                "sqnum": {
+                    "type": "integer",
+                    "description": "Sequence number, incremented on each retransmission and reset on a state change"
+                },
+                "src_mac": {
+                    "type": "string",
+                    "description": "Source MAC address of the publisher"
+                },
+                "stnum": {
+                    "type": "integer",
+                    "description": "State number, incremented on each change of the data set"
+                },
+                "t": {
+                    "type": "string",
+                    "description": "Time of the last state change"
+                },
+                "t_quality": {
+                    "type": "object",
+                    "description": "Quality of the time of the last state change",
+                    "additionalProperties": false,
+                    "properties": {
+                        "clock_failure": {
+                            "type": "boolean"
+                        },
+                        "clock_not_synchronized": {
+                            "type": "boolean"
+                        },
+                        "leap_seconds_known": {
+                            "type": "boolean"
+                        },
+                        "time_accuracy": {
+                            "type": "integer",
+                            "description": "Number of significant bits in the fraction of a second"
+                        }
+                    }
+                },
+                "time_allowed_to_live": {
+                    "type": "integer",
+                    "description": "Time in milliseconds before the next message is expected"
+                }
+            }
+        },
         "host": {
             "type": "string",
             "$comment": "May change to sensor_name in the future, or become user configurable: https://redmine.openinfosecfoundation.org/issues/4919",
@@ -2642,6 +3077,448 @@
                 "keywords": [
                     "itype"
                 ]
+            }
+        },
+        "iec104": {
+            "type": "object",
+            "description": "IEC 60870-5-104 APDU",
+            "additionalProperties": false,
+            "properties": {
+                "apci": {
+                    "type": "object",
+                    "description": "Application protocol control information",
+                    "additionalProperties": false,
+                    "properties": {
+                        "control": {
+                            "type": "integer",
+                            "description": "First control octet of a U-format APDU that has no valid function"
+                        },
+                        "function": {
+                            "type": "string",
+                            "description": "Function of a U-format APDU",
+                            "enum": [
+                                "startdt_act",
+                                "startdt_con",
+                                "stopdt_act",
+                                "stopdt_con",
+                                "testfr_act",
+                                "testfr_con"
+                            ],
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.u_function"
+                                ]
+                            }
+                        },
+                        "recv_seq": {
+                            "type": "integer",
+                            "description": "Receive sequence number"
+                        },
+                        "send_seq": {
+                            "type": "integer",
+                            "description": "Send sequence number"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "APDU format",
+                            "enum": [
+                                "i",
+                                "s",
+                                "u"
+                            ],
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.apci_type"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "asdu": {
+                    "type": "object",
+                    "description": "Application service data unit",
+                    "additionalProperties": false,
+                    "properties": {
+                        "cause": {
+                            "type": "string",
+                            "description": "Name of the cause of transmission",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.cot"
+                                ]
+                            }
+                        },
+                        "common_address": {
+                            "type": "integer",
+                            "description": "Common address of ASDU",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.common_address"
+                                ]
+                            }
+                        },
+                        "cot": {
+                            "type": "integer",
+                            "description": "Cause of transmission",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.cot"
+                                ]
+                            }
+                        },
+                        "data": {
+                            "type": "string",
+                            "description": "Information objects that are not decoded, in hex"
+                        },
+                        "negative": {
+                            "type": "boolean",
+                            "description": "Negative confirmation (P/N bit)"
+                        },
+                        "num_objects": {
+                            "type": "integer",
+                            "description": "Number of information objects"
+                        },
+                        "objects": {
+                            "type": "array",
+                            "description": "Information objects",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "afq": {
+                                        "type": "integer",
+                                        "description": "Acknowledge file or section qualifier (AFQ)"
+                                    },
+                                    "bitstring": {
+                                        "type": "integer",
+                                        "description": "Binary state information, 32 bits (BSI)"
+                                    },
+                                    "chs": {
+                                        "type": "integer",
+                                        "description": "Checksum (CHS)"
+                                    },
+                                    "coi": {
+                                        "type": "integer",
+                                        "description": "Cause of initialization (COI)"
+                                    },
+                                    "counter": {
+                                        "type": "integer",
+                                        "description": "Binary counter reading (BCR)"
+                                    },
+                                    "counter_seq": {
+                                        "type": "integer",
+                                        "description": "Sequence number of the counter reading"
+                                    },
+                                    "dc": {
+                                        "type": "string",
+                                        "description": "Double command state (DCO)",
+                                        "enum": [
+                                            "off",
+                                            "on",
+                                            "not_permitted"
+                                        ]
+                                    },
+                                    "delay_ms": {
+                                        "type": "integer",
+                                        "description": "Delay acquisition value, in milliseconds"
+                                    },
+                                    "dp": {
+                                        "type": "string",
+                                        "description": "Double-point information (DIQ)",
+                                        "enum": [
+                                            "intermediate",
+                                            "off",
+                                            "on",
+                                            "indeterminate"
+                                        ]
+                                    },
+                                    "elapsed_ms": {
+                                        "type": "integer",
+                                        "description": "Elapsed time, relay duration or relay operating time, in milliseconds (CP16Time2a)"
+                                    },
+                                    "event_state": {
+                                        "type": "string",
+                                        "description": "Event state of protection equipment (SEP)",
+                                        "enum": [
+                                            "intermediate",
+                                            "off",
+                                            "on",
+                                            "indeterminate"
+                                        ]
+                                    },
+                                    "fbp": {
+                                        "type": "integer",
+                                        "description": "Fixed test bit pattern (FBP)"
+                                    },
+                                    "float": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "description": "Short floating point value (IEEE 754), null when not a finite number"
+                                    },
+                                    "frq": {
+                                        "type": "integer",
+                                        "description": "File ready qualifier (FRQ)"
+                                    },
+                                    "frz": {
+                                        "type": "integer",
+                                        "description": "Freeze part of the counter interrogation qualifier (QCC)"
+                                    },
+                                    "ioa": {
+                                        "type": "integer",
+                                        "description": "Information object address",
+                                        "suricata": {
+                                            "keywords": [
+                                                "iec104.ioa"
+                                            ]
+                                        }
+                                    },
+                                    "kpa": {
+                                        "type": "integer",
+                                        "description": "Kind of parameter (QPM)"
+                                    },
+                                    "local_parameters_changed": {
+                                        "type": "boolean",
+                                        "description": "Initialization after a change of local parameters (COI)"
+                                    },
+                                    "lof": {
+                                        "type": "integer",
+                                        "description": "Length of file or section (LOF)"
+                                    },
+                                    "los": {
+                                        "type": "integer",
+                                        "description": "Length of segment (LOS)"
+                                    },
+                                    "lpc": {
+                                        "type": "boolean",
+                                        "description": "Local parameter change (QPM)"
+                                    },
+                                    "lsq": {
+                                        "type": "integer",
+                                        "description": "Last section or segment qualifier (LSQ)"
+                                    },
+                                    "nof": {
+                                        "type": "integer",
+                                        "description": "Name of file (NOF)"
+                                    },
+                                    "normalized": {
+                                        "type": "number",
+                                        "description": "Normalized value (NVA), from -1 to 1"
+                                    },
+                                    "nos": {
+                                        "type": "integer",
+                                        "description": "Name of section (NOS)"
+                                    },
+                                    "output_circuits": {
+                                        "type": "array",
+                                        "description": "Output circuits of protection equipment that were commanded (OCI)",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "general",
+                                                "l1",
+                                                "l2",
+                                                "l3"
+                                            ]
+                                        }
+                                    },
+                                    "pop": {
+                                        "type": "boolean",
+                                        "description": "Parameter not in operation (QPM)"
+                                    },
+                                    "ql": {
+                                        "type": "integer",
+                                        "description": "Qualifier of set-point command (QOS)"
+                                    },
+                                    "qoi": {
+                                        "type": "integer",
+                                        "description": "Qualifier of interrogation (QOI)"
+                                    },
+                                    "qpa": {
+                                        "type": "integer",
+                                        "description": "Qualifier of parameter activation (QPA)"
+                                    },
+                                    "qrp": {
+                                        "type": "integer",
+                                        "description": "Qualifier of reset process command (QRP)"
+                                    },
+                                    "qu": {
+                                        "type": "integer",
+                                        "description": "Qualifier of command (QU)"
+                                    },
+                                    "quality": {
+                                        "type": "array",
+                                        "description": "Quality flags that are set",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "overflow",
+                                                "blocked",
+                                                "substituted",
+                                                "not_topical",
+                                                "invalid",
+                                                "carry",
+                                                "adjusted",
+                                                "elapsed_time_invalid"
+                                            ]
+                                        }
+                                    },
+                                    "raw": {
+                                        "type": "string",
+                                        "description": "Information element that is not decoded, in hex"
+                                    },
+                                    "rc": {
+                                        "type": "string",
+                                        "description": "Regulating step command state (RCO)",
+                                        "enum": [
+                                            "lower",
+                                            "higher",
+                                            "not_permitted"
+                                        ]
+                                    },
+                                    "rqt": {
+                                        "type": "integer",
+                                        "description": "Request part of the counter interrogation qualifier (QCC)"
+                                    },
+                                    "sc": {
+                                        "type": "boolean",
+                                        "description": "Single command state (SCO)"
+                                    },
+                                    "scaled": {
+                                        "type": "integer",
+                                        "description": "Scaled value (SVA)"
+                                    },
+                                    "scq": {
+                                        "type": "integer",
+                                        "description": "Select and call qualifier (SCQ)"
+                                    },
+                                    "segment": {
+                                        "type": "string",
+                                        "description": "File segment, in hex"
+                                    },
+                                    "select": {
+                                        "type": "boolean",
+                                        "description": "Select (true) or execute (false) command"
+                                    },
+                                    "sof": {
+                                        "type": "integer",
+                                        "description": "Status of file (SOF)"
+                                    },
+                                    "sp": {
+                                        "type": "boolean",
+                                        "description": "Single-point information (SIQ)"
+                                    },
+                                    "srq": {
+                                        "type": "integer",
+                                        "description": "Section ready qualifier (SRQ)"
+                                    },
+                                    "start_events": {
+                                        "type": "array",
+                                        "description": "Start events of protection equipment (SPE)",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "general",
+                                                "l1",
+                                                "l2",
+                                                "l3",
+                                                "earth_current",
+                                                "reverse"
+                                            ]
+                                        }
+                                    },
+                                    "status": {
+                                        "type": "integer",
+                                        "description": "Status bits of packed single-point information (SCD)"
+                                    },
+                                    "status_change": {
+                                        "type": "integer",
+                                        "description": "Status change detection bits of packed single-point information (SCD)"
+                                    },
+                                    "step": {
+                                        "type": "integer",
+                                        "description": "Step position value (VTI)"
+                                    },
+                                    "time": {
+                                        "type": "string",
+                                        "description": "Time tag (CP56Time2a), in the time zone the stations use"
+                                    },
+                                    "time24": {
+                                        "type": "string",
+                                        "description": "Three octet time tag (CP24Time2a), as minutes:seconds.milliseconds"
+                                    },
+                                    "time_flags": {
+                                        "type": "array",
+                                        "description": "Flags of the time tag that are set",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "invalid",
+                                                "summer_time"
+                                            ]
+                                        }
+                                    },
+                                    "time_raw": {
+                                        "type": "string",
+                                        "description": "Time tag that is not a valid date, in hex"
+                                    },
+                                    "transient": {
+                                        "type": "boolean",
+                                        "description": "Equipment is in transient state (VTI)"
+                                    },
+                                    "tsc": {
+                                        "type": "integer",
+                                        "description": "Test sequence counter (TSC)"
+                                    }
+                                }
+                            }
+                        },
+                        "originator": {
+                            "type": "integer",
+                            "description": "Originator address",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.originator"
+                                ]
+                            }
+                        },
+                        "sq": {
+                            "type": "boolean",
+                            "description": "The objects form a sequence of consecutive addresses (SQ bit)"
+                        },
+                        "test": {
+                            "type": "boolean",
+                            "description": "Test bit of the cause of transmission"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "Name of the type identification",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.type_id"
+                                ]
+                            }
+                        },
+                        "type_id": {
+                            "type": "integer",
+                            "description": "Type identification",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.type_id"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "Start of data that is not an IEC 60870-5-104 APDU, in hex"
+                },
+                "length": {
+                    "type": "integer",
+                    "description": "APDU length octet"
+                }
             }
         },
         "igmp": {
@@ -4133,6 +5010,469 @@
                 }
             }
         },
+        "mms": {
+            "type": "object",
+            "description": "MMS PDU, or OSI connection event of an MMS association",
+            "additionalProperties": false,
+            "properties": {
+                "acse": {
+                    "type": "object",
+                    "description": "ACSE APDU of the association",
+                    "additionalProperties": false,
+                    "properties": {
+                        "application_context": {
+                            "type": "string",
+                            "description": "Application context name (1.0.9506.2.3 for MMS)"
+                        },
+                        "authentication": {
+                            "type": "boolean",
+                            "description": "Whether an authentication value was sent; the value itself is not logged"
+                        },
+                        "called_ae_qualifier": {
+                            "type": "integer",
+                            "description": "Called AE qualifier"
+                        },
+                        "called_ap_title": {
+                            "type": "string",
+                            "description": "Called AP title"
+                        },
+                        "calling_ae_qualifier": {
+                            "type": "integer",
+                            "description": "Calling AE qualifier"
+                        },
+                        "calling_ap_title": {
+                            "type": "string",
+                            "description": "Calling AP title"
+                        },
+                        "mechanism_name": {
+                            "type": "string",
+                            "description": "Authentication mechanism name"
+                        },
+                        "reason": {
+                            "type": "integer",
+                            "description": "Reason of a release request or response, or source of an abort"
+                        },
+                        "responding_ae_qualifier": {
+                            "type": "integer",
+                            "description": "Responding AE qualifier"
+                        },
+                        "responding_ap_title": {
+                            "type": "string",
+                            "description": "Responding AP title"
+                        },
+                        "result": {
+                            "type": "string",
+                            "description": "Result of an association response"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "ACSE APDU type",
+                            "enum": [
+                                "aarq",
+                                "aare",
+                                "rlrq",
+                                "rlre",
+                                "abrt"
+                            ]
+                        }
+                    }
+                },
+                "application": {
+                    "type": "string",
+                    "description": "Application of the association, as the names of its objects show it",
+                    "enum": [
+                        "iec61850",
+                        "tase2"
+                    ],
+                    "suricata": {
+                        "keywords": [
+                            "mms.application"
+                        ]
+                    }
+                },
+                "continue_after": {
+                    "type": "string",
+                    "description": "Identifier after which a name list continues"
+                },
+                "cotp": {
+                    "type": "object",
+                    "description": "COTP connection TPDU",
+                    "additionalProperties": false,
+                    "properties": {
+                        "called_tsap": {
+                            "type": "string",
+                            "description": "Called transport selector, in hex"
+                        },
+                        "calling_tsap": {
+                            "type": "string",
+                            "description": "Calling transport selector, in hex"
+                        },
+                        "cause": {
+                            "type": "integer",
+                            "description": "Reject cause of an error TPDU"
+                        },
+                        "class": {
+                            "type": "integer",
+                            "description": "Transport protocol class"
+                        },
+                        "dst_ref": {
+                            "type": "integer",
+                            "description": "Destination reference"
+                        },
+                        "reason": {
+                            "type": "integer",
+                            "description": "Reason of a disconnect request"
+                        },
+                        "src_ref": {
+                            "type": "integer",
+                            "description": "Source reference"
+                        },
+                        "tpdu_size": {
+                            "type": "integer",
+                            "description": "Largest TPDU size proposed or accepted, in octets"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "TPDU type",
+                            "enum": [
+                                "cr",
+                                "cc",
+                                "dr",
+                                "dc",
+                                "er"
+                            ]
+                        }
+                    }
+                },
+                "data": {
+                    "type": "array",
+                    "description": "Values of a write request",
+                    "items": {
+                        "type": "object",
+                        "description": "A value, as an object whose key is its type, or a failure",
+                        "additionalProperties": true
+                    }
+                },
+                "error": {
+                    "type": "object",
+                    "description": "Service error",
+                    "additionalProperties": false,
+                    "properties": {
+                        "class": {
+                            "type": "string",
+                            "description": "Error class"
+                        },
+                        "code": {
+                            "type": "integer",
+                            "description": "Error code within the class"
+                        }
+                    }
+                },
+                "file_names": {
+                    "type": "array",
+                    "description": "File names of a file service",
+                    "items": {
+                        "type": "string",
+                        "description": "File name",
+                        "suricata": {
+                            "keywords": [
+                                "mms.file_name"
+                            ]
+                        }
+                    }
+                },
+                "identifiers": {
+                    "type": "array",
+                    "description": "Identifiers of a name list response",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "initiate": {
+                    "type": "object",
+                    "description": "Parameters of an initiate request or response",
+                    "additionalProperties": false,
+                    "properties": {
+                        "local_detail": {
+                            "type": "integer",
+                            "description": "Largest PDU size, in octets"
+                        },
+                        "max_serv_outstanding_called": {
+                            "type": "integer",
+                            "description": "Largest number of outstanding requests of the called MMS user"
+                        },
+                        "max_serv_outstanding_calling": {
+                            "type": "integer",
+                            "description": "Largest number of outstanding requests of the calling MMS user"
+                        },
+                        "nesting_level": {
+                            "type": "integer",
+                            "description": "Deepest nesting of data structures"
+                        },
+                        "version": {
+                            "type": "integer",
+                            "description": "MMS version"
+                        }
+                    }
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "The first octets, in hex, of data that could not be read"
+                },
+                "invoke_id": {
+                    "type": "integer",
+                    "description": "Invoke ID of a confirmed service",
+                    "suricata": {
+                        "keywords": [
+                            "mms.invoke_id"
+                        ]
+                    }
+                },
+                "model": {
+                    "type": "string",
+                    "description": "Model name of an identify response"
+                },
+                "more_follows": {
+                    "type": "boolean",
+                    "description": "Whether more identifiers or files follow"
+                },
+                "object_class": {
+                    "type": "string",
+                    "description": "Object class of a name list request"
+                },
+                "object_scope": {
+                    "type": "string",
+                    "description": "Object scope of a name list request",
+                    "enum": [
+                        "vmd",
+                        "domain",
+                        "aa"
+                    ]
+                },
+                "pdu_type": {
+                    "type": "string",
+                    "description": "MMS PDU type",
+                    "enum": [
+                        "confirmed_request",
+                        "confirmed_response",
+                        "confirmed_error",
+                        "unconfirmed",
+                        "reject",
+                        "cancel_request",
+                        "cancel_response",
+                        "cancel_error",
+                        "initiate_request",
+                        "initiate_response",
+                        "initiate_error",
+                        "conclude_request",
+                        "conclude_response",
+                        "conclude_error"
+                    ],
+                    "suricata": {
+                        "keywords": [
+                            "mms.pdu_type"
+                        ]
+                    }
+                },
+                "presentation": {
+                    "type": "object",
+                    "description": "Presentation selectors of the connection",
+                    "additionalProperties": false,
+                    "properties": {
+                        "called_selector": {
+                            "type": "string",
+                            "description": "Called presentation selector, in hex"
+                        },
+                        "calling_selector": {
+                            "type": "string",
+                            "description": "Calling presentation selector, in hex"
+                        },
+                        "responding_selector": {
+                            "type": "string",
+                            "description": "Responding presentation selector, in hex"
+                        }
+                    }
+                },
+                "reject": {
+                    "type": "object",
+                    "description": "Reject PDU",
+                    "additionalProperties": false,
+                    "properties": {
+                        "code": {
+                            "type": "integer",
+                            "description": "Reject reason code"
+                        },
+                        "pdu": {
+                            "type": "string",
+                            "description": "Type of the rejected PDU"
+                        }
+                    }
+                },
+                "results": {
+                    "type": "array",
+                    "description": "Results of a read response or values of an information report",
+                    "items": {
+                        "type": "object",
+                        "description": "A value, as an object whose key is its type, or a failure",
+                        "additionalProperties": true
+                    }
+                },
+                "revision": {
+                    "type": "string",
+                    "description": "Revision of an identify response"
+                },
+                "scope_domain": {
+                    "type": "string",
+                    "description": "Domain of a name list request of domain scope",
+                    "suricata": {
+                        "keywords": [
+                            "mms.domain"
+                        ]
+                    }
+                },
+                "service": {
+                    "type": "string",
+                    "description": "Confirmed or unconfirmed service",
+                    "suricata": {
+                        "keywords": [
+                            "mms.confirmed_service",
+                            "mms.unconfirmed_service"
+                        ]
+                    }
+                },
+                "session": {
+                    "type": "object",
+                    "description": "Session SPDU of a connection event",
+                    "additionalProperties": false,
+                    "properties": {
+                        "reason": {
+                            "type": "integer",
+                            "description": "Reason of a refuse SPDU"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "SPDU type",
+                            "enum": [
+                                "connect",
+                                "accept",
+                                "refuse",
+                                "finish",
+                                "disconnect",
+                                "not_finished",
+                                "abort",
+                                "abort_accept",
+                                "data"
+                            ]
+                        }
+                    }
+                },
+                "variable_lists": {
+                    "type": "array",
+                    "description": "Named variable lists of the PDU",
+                    "items": {
+                        "type": "object",
+                        "description": "Name of an object: VMD-specific, domain-specific or association-specific",
+                        "additionalProperties": false,
+                        "properties": {
+                            "aa": {
+                                "type": "string",
+                                "description": "Identifier of an association-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            },
+                            "domain": {
+                                "type": "string",
+                                "description": "Domain of a domain-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.domain"
+                                    ]
+                                }
+                            },
+                            "item": {
+                                "type": "string",
+                                "description": "Identifier of a domain-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            },
+                            "vmd": {
+                                "type": "string",
+                                "description": "Identifier of a VMD-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "variables": {
+                    "type": "array",
+                    "description": "Named variables of the PDU",
+                    "items": {
+                        "type": "object",
+                        "description": "Name of an object: VMD-specific, domain-specific or association-specific",
+                        "additionalProperties": false,
+                        "properties": {
+                            "aa": {
+                                "type": "string",
+                                "description": "Identifier of an association-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            },
+                            "domain": {
+                                "type": "string",
+                                "description": "Domain of a domain-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.domain"
+                                    ]
+                                }
+                            },
+                            "item": {
+                                "type": "string",
+                                "description": "Identifier of a domain-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            },
+                            "vmd": {
+                                "type": "string",
+                                "description": "Identifier of a VMD-specific object",
+                                "suricata": {
+                                    "keywords": [
+                                        "mms.name"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "vendor": {
+                    "type": "string",
+                    "description": "Vendor name of an identify response"
+                },
+                "write_results": {
+                    "type": "array",
+                    "description": "Results of a write response",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
         "modbus": {
             "type": "object",
             "additionalProperties": false,
@@ -5528,6 +6868,323 @@
         "proto": {
             "type": "string"
         },
+        "ptp": {
+            "type": "object",
+            "description": "PTP (IEEE 1588) message on Ethernet",
+            "additionalProperties": false,
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "Action of a Management message"
+                },
+                "boundary_hops": {
+                    "type": "integer",
+                    "description": "Boundary hops left of a Management message"
+                },
+                "clock_accuracy": {
+                    "type": "integer",
+                    "description": "Clock accuracy of the grandmaster, from an Announce message"
+                },
+                "clock_class": {
+                    "type": "integer",
+                    "description": "Clock class of the grandmaster, from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.clock_class"
+                        ]
+                    }
+                },
+                "correction_ns": {
+                    "type": "number",
+                    "description": "Correction field in nanoseconds"
+                },
+                "current_utc_offset": {
+                    "type": "integer",
+                    "description": "Offset between TAI and UTC in seconds, from an Announce message"
+                },
+                "dest_mac": {
+                    "type": "string",
+                    "description": "Destination MAC address"
+                },
+                "domain": {
+                    "type": "integer",
+                    "description": "Domain number",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.domain"
+                        ]
+                    }
+                },
+                "flags": {
+                    "type": "array",
+                    "description": "Flags that are set",
+                    "items": {
+                        "type": "string"
+                    },
+                    "suricata": {
+                        "keywords": [
+                            "ptp.flags"
+                        ]
+                    }
+                },
+                "grandmaster_identity": {
+                    "type": "string",
+                    "description": "Clock identity of the grandmaster (EUI-64), from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.grandmaster_identity"
+                        ]
+                    }
+                },
+                "length": {
+                    "type": "integer",
+                    "description": "Length of the message"
+                },
+                "log_message_interval": {
+                    "type": "integer",
+                    "description": "Logarithm to base 2 of the mean interval between messages"
+                },
+                "major_sdo_id": {
+                    "type": "integer",
+                    "description": "Major standards organisation identifier (transportSpecific in IEEE 1588-2008)"
+                },
+                "message_type": {
+                    "type": "string",
+                    "description": "Message type",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.message_type"
+                        ]
+                    }
+                },
+                "minor_sdo_id": {
+                    "type": "integer",
+                    "description": "Minor standards organisation identifier"
+                },
+                "minor_version": {
+                    "type": "integer",
+                    "description": "Minor version of PTP"
+                },
+                "offset_scaled_log_variance": {
+                    "type": "integer",
+                    "description": "Offset scaled log variance of the grandmaster, from an Announce message"
+                },
+                "origin_timestamp": {
+                    "type": "object",
+                    "description": "Origin timestamp of a Sync, Delay_Req, Pdelay_Req or Announce message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "precise_origin_timestamp": {
+                    "type": "object",
+                    "description": "Precise origin timestamp of a Follow_Up message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "priority1": {
+                    "type": "integer",
+                    "description": "Priority 1 of the grandmaster, from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.priority1"
+                        ]
+                    }
+                },
+                "priority2": {
+                    "type": "integer",
+                    "description": "Priority 2 of the grandmaster, from an Announce message"
+                },
+                "receive_timestamp": {
+                    "type": "object",
+                    "description": "Receive timestamp of a Delay_Resp message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "request_receipt_timestamp": {
+                    "type": "object",
+                    "description": "Request receipt timestamp of a Pdelay_Resp message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "requesting_port_identity": {
+                    "type": "object",
+                    "description": "Port of the request a response answers",
+                    "additionalProperties": false,
+                    "properties": {
+                        "clock_identity": {
+                            "type": "string",
+                            "description": "Clock identity (EUI-64)"
+                        },
+                        "port_number": {
+                            "type": "integer",
+                            "description": "Port number"
+                        }
+                    }
+                },
+                "response_origin_timestamp": {
+                    "type": "object",
+                    "description": "Response origin timestamp of a Pdelay_Resp_Follow_Up message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "sequence_id": {
+                    "type": "integer",
+                    "description": "Sequence identifier"
+                },
+                "source_port_identity": {
+                    "type": "object",
+                    "description": "Port that sent the message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "clock_identity": {
+                            "type": "string",
+                            "description": "Clock identity (EUI-64)",
+                            "suricata": {
+                                "keywords": [
+                                    "ptp.clock_identity"
+                                ]
+                            }
+                        },
+                        "port_number": {
+                            "type": "integer",
+                            "description": "Port number"
+                        }
+                    }
+                },
+                "src_mac": {
+                    "type": "string",
+                    "description": "Source MAC address"
+                },
+                "starting_boundary_hops": {
+                    "type": "integer",
+                    "description": "Boundary hops a Management message started with"
+                },
+                "steps_removed": {
+                    "type": "integer",
+                    "description": "Steps removed from the grandmaster, from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.steps_removed"
+                        ]
+                    }
+                },
+                "target_port_identity": {
+                    "type": "object",
+                    "description": "Target port of a Signaling or Management message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "clock_identity": {
+                            "type": "string",
+                            "description": "Clock identity (EUI-64)"
+                        },
+                        "port_number": {
+                            "type": "integer",
+                            "description": "Port number"
+                        }
+                    }
+                },
+                "time_source": {
+                    "type": "string",
+                    "description": "Time source of the grandmaster, from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.time_source"
+                        ]
+                    }
+                },
+                "tlv_count": {
+                    "type": "integer",
+                    "description": "Number of TLVs of the message, when it has more than are logged"
+                },
+                "tlvs": {
+                    "type": "array",
+                    "description": "TLVs after the body of the message, up to 64",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "length": {
+                                "type": "integer",
+                                "description": "Length of the value of the TLV"
+                            },
+                            "management_error_id": {
+                                "type": "integer",
+                                "description": "Error identifier of a Management error status TLV"
+                            },
+                            "management_id": {
+                                "type": "integer",
+                                "description": "Management identifier of a Management or Management error status TLV"
+                            },
+                            "organization_id": {
+                                "type": "string",
+                                "description": "Organization identifier of an organization extension TLV, in hex"
+                            },
+                            "organization_subtype": {
+                                "type": "string",
+                                "description": "Organization subtype of an organization extension TLV, in hex"
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Type of the TLV, when it is known"
+                            },
+                            "type_code": {
+                                "type": "integer",
+                                "description": "Type of the TLV as a number"
+                            }
+                        }
+                    }
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Version of PTP"
+                }
+            }
+        },
         "quic": {
             "type": "object",
             "additionalProperties": false,
@@ -5840,6 +7497,388 @@
                 }
             }
         },
+        "rgoose": {
+            "type": "object",
+            "description": "R-GOOSE message of IEC 61850-90-5",
+            "additionalProperties": false,
+            "properties": {
+                "apdu_count": {
+                    "type": "integer",
+                    "description": "Number of payload elements, when more than are logged"
+                },
+                "apdus": {
+                    "type": "array",
+                    "description": "Payload elements, up to 64",
+                    "items": {
+                        "type": "object",
+                        "description": "Payload element",
+                        "additionalProperties": false,
+                        "properties": {
+                            "appid": {
+                                "type": "integer",
+                                "description": "Application identifier of the payload element",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.appid"
+                                    ]
+                                }
+                            },
+                            "asdu": {
+                                "type": "array",
+                                "description": "ASDUs of the frame, up to the first that is not valid",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "confrev": {
+                                            "type": "integer",
+                                            "description": "Configuration revision of the data set"
+                                        },
+                                        "data": {
+                                            "type": "string",
+                                            "description": "Values of the data set in hex, when they are not pairs of 32 bit values and qualities"
+                                        },
+                                        "datset": {
+                                            "type": "string",
+                                            "description": "Reference of the data set"
+                                        },
+                                        "gmidentity": {
+                                            "type": "string",
+                                            "description": "Identity of the grandmaster clock the merging unit is synchronised to (EUI-64)"
+                                        },
+                                        "refrtm": {
+                                            "type": "string",
+                                            "description": "Refresh time of the buffer"
+                                        },
+                                        "samples": {
+                                            "type": "array",
+                                            "description": "Values of the data set, each with its quality",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "quality": {
+                                                        "type": "array",
+                                                        "description": "Quality flags that are set",
+                                                        "items": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "overflow",
+                                                                "out_of_range",
+                                                                "bad_reference",
+                                                                "oscillatory",
+                                                                "failure",
+                                                                "old_data",
+                                                                "inconsistent",
+                                                                "inaccurate",
+                                                                "substituted",
+                                                                "test",
+                                                                "operator_blocked",
+                                                                "derived"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "validity": {
+                                                        "type": "string",
+                                                        "description": "Validity of the value, when it is not good",
+                                                        "enum": [
+                                                            "invalid",
+                                                            "questionable"
+                                                        ]
+                                                    },
+                                                    "value": {
+                                                        "type": "integer",
+                                                        "description": "Value, a 32 bit integer"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "smpcnt": {
+                                            "type": "integer",
+                                            "description": "Sample counter"
+                                        },
+                                        "smpmod": {
+                                            "type": "integer",
+                                            "description": "Sampling mode: 0 samples per nominal period, 1 samples per second, 2 seconds per sample"
+                                        },
+                                        "smprate": {
+                                            "type": "integer",
+                                            "description": "Sample rate"
+                                        },
+                                        "smpsynch": {
+                                            "type": "integer",
+                                            "description": "Synchronisation of the samples: 0 none, 1 local, 2 global, or the identity of a time source"
+                                        },
+                                        "svid": {
+                                            "type": "string",
+                                            "description": "Identifier of the sampled value control block"
+                                        }
+                                    }
+                                }
+                            },
+                            "confrev": {
+                                "type": "integer",
+                                "description": "Configuration revision of the data set"
+                            },
+                            "data": {
+                                "type": "array",
+                                "description": "Values of a GOOSE data set, one object per value named after its type",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "array": {
+                                            "type": "array",
+                                            "description": "Values of the array, each an object as in data",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": true
+                                            }
+                                        },
+                                        "bcd": {
+                                            "type": "integer"
+                                        },
+                                        "binary_time": {
+                                            "type": "string"
+                                        },
+                                        "bit_string": {
+                                            "type": "string",
+                                            "description": "Bits as a string of 0 and 1"
+                                        },
+                                        "boolean": {
+                                            "type": "boolean"
+                                        },
+                                        "boolean_array": {
+                                            "type": "string",
+                                            "description": "Bits as a string of 0 and 1"
+                                        },
+                                        "floating_point": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "integer": {
+                                            "type": "integer"
+                                        },
+                                        "mms_string": {
+                                            "type": "string"
+                                        },
+                                        "objid": {
+                                            "type": "string"
+                                        },
+                                        "octet_string": {
+                                            "type": "string"
+                                        },
+                                        "structure": {
+                                            "type": "array",
+                                            "description": "Values of the structure, each an object as in data",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": true
+                                            }
+                                        },
+                                        "unknown": {
+                                            "type": "object",
+                                            "description": "Value of a type the decoder does not know",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "tag": {
+                                                    "type": "integer"
+                                                },
+                                                "value": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        },
+                                        "unsigned": {
+                                            "type": "integer"
+                                        },
+                                        "utc_time": {
+                                            "type": "string"
+                                        },
+                                        "visible_string": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "datset": {
+                                "type": "string",
+                                "description": "Reference of the data set",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.datset"
+                                    ]
+                                }
+                            },
+                            "gocbref": {
+                                "type": "string",
+                                "description": "Reference of the GOOSE control block that publishes the message",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.gocbref"
+                                    ]
+                                }
+                            },
+                            "goid": {
+                                "type": "string",
+                                "description": "Identifier of the GOOSE message",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.goid"
+                                    ]
+                                }
+                            },
+                            "header_simulation": {
+                                "type": "boolean",
+                                "description": "Simulation flag of the payload element"
+                            },
+                            "length": {
+                                "type": "integer",
+                                "description": "APDU length of the payload element"
+                            },
+                            "ndscom": {
+                                "type": "boolean",
+                                "description": "Set when the data set needs commissioning"
+                            },
+                            "num_asdu": {
+                                "type": "integer",
+                                "description": "Number of ASDUs the frame announces (noASDU)"
+                            },
+                            "num_dataset_entries": {
+                                "type": "integer",
+                                "description": "Number of values in the data set, as announced by the publisher"
+                            },
+                            "simulation": {
+                                "type": "boolean",
+                                "description": "Simulation (test) flag of the PDU"
+                            },
+                            "sqnum": {
+                                "type": "integer",
+                                "description": "Sequence number, incremented on each retransmission and reset on a state change",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.sqnum"
+                                    ]
+                                }
+                            },
+                            "stnum": {
+                                "type": "integer",
+                                "description": "State number, incremented on each change of the data set",
+                                "suricata": {
+                                    "keywords": [
+                                        "rgoose.stnum"
+                                    ]
+                                }
+                            },
+                            "t": {
+                                "type": "string",
+                                "description": "Time of the last state change"
+                            },
+                            "t_quality": {
+                                "type": "object",
+                                "description": "Quality of the time of the last state change",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "clock_failure": {
+                                        "type": "boolean"
+                                    },
+                                    "clock_not_synchronized": {
+                                        "type": "boolean"
+                                    },
+                                    "leap_seconds_known": {
+                                        "type": "boolean"
+                                    },
+                                    "time_accuracy": {
+                                        "type": "integer",
+                                        "description": "Number of significant bits in the fraction of a second"
+                                    }
+                                }
+                            },
+                            "time_allowed_to_live": {
+                                "type": "integer",
+                                "description": "Time in milliseconds before the next message is expected"
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Type of the APDU: goose, sv, or the number of another type"
+                            }
+                        }
+                    }
+                },
+                "encryption_algorithm": {
+                    "type": "integer",
+                    "description": "Encryption algorithm of a version 1 header"
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "First octets in hex of a message whose headers could not be read"
+                },
+                "iv_length": {
+                    "type": "integer",
+                    "description": "Length of the initialization vector of a version 2 header"
+                },
+                "key_id": {
+                    "type": "integer",
+                    "description": "Identifier of the key",
+                    "suricata": {
+                        "keywords": [
+                            "rgoose.key_id"
+                        ]
+                    }
+                },
+                "padding_length": {
+                    "type": "integer",
+                    "description": "Length of the padding"
+                },
+                "payload_decoded": {
+                    "type": "boolean",
+                    "description": "Whether the payload was read as payload elements"
+                },
+                "payload_length": {
+                    "type": "integer",
+                    "description": "Length of the payload"
+                },
+                "signature_algorithm": {
+                    "type": "integer",
+                    "description": "Signature algorithm of a version 1 header"
+                },
+                "signature_length": {
+                    "type": "integer",
+                    "description": "Number of octets after the payload and the padding"
+                },
+                "spdu_id": {
+                    "type": "integer",
+                    "description": "Session identifier: 160 tunnelled, 161 GOOSE, 162 Sampled Values, 163 management"
+                },
+                "spdu_length": {
+                    "type": "integer",
+                    "description": "Length of the SPDU after its length field"
+                },
+                "spdu_number": {
+                    "type": "integer",
+                    "description": "SPDU number of the publisher",
+                    "suricata": {
+                        "keywords": [
+                            "rgoose.spdu_number"
+                        ]
+                    }
+                },
+                "time_of_current_key": {
+                    "type": "integer",
+                    "description": "TimeOfCurrentKey of the session header"
+                },
+                "time_to_next_key": {
+                    "type": "integer",
+                    "description": "TimeToNextKey of the session header"
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Version of the session protocol"
+                }
+            }
+        },
         "rpc": {
             "type": "object",
             "additionalProperties": false,
@@ -5867,6 +7906,373 @@
                 },
                 "xid": {
                     "type": "integer"
+                }
+            }
+        },
+        "rsv": {
+            "type": "object",
+            "description": "R-SV message of IEC 61850-90-5",
+            "additionalProperties": false,
+            "properties": {
+                "apdu_count": {
+                    "type": "integer",
+                    "description": "Number of payload elements, when more than are logged"
+                },
+                "apdus": {
+                    "type": "array",
+                    "description": "Payload elements, up to 64",
+                    "items": {
+                        "type": "object",
+                        "description": "Payload element",
+                        "additionalProperties": false,
+                        "properties": {
+                            "appid": {
+                                "type": "integer",
+                                "description": "Application identifier of the payload element",
+                                "suricata": {
+                                    "keywords": [
+                                        "rsv.appid"
+                                    ]
+                                }
+                            },
+                            "asdu": {
+                                "type": "array",
+                                "description": "ASDUs of the frame, up to the first that is not valid",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "confrev": {
+                                            "type": "integer",
+                                            "description": "Configuration revision of the data set"
+                                        },
+                                        "data": {
+                                            "type": "string",
+                                            "description": "Values of the data set in hex, when they are not pairs of 32 bit values and qualities"
+                                        },
+                                        "datset": {
+                                            "type": "string",
+                                            "description": "Reference of the data set"
+                                        },
+                                        "gmidentity": {
+                                            "type": "string",
+                                            "description": "Identity of the grandmaster clock the merging unit is synchronised to (EUI-64)"
+                                        },
+                                        "refrtm": {
+                                            "type": "string",
+                                            "description": "Refresh time of the buffer"
+                                        },
+                                        "samples": {
+                                            "type": "array",
+                                            "description": "Values of the data set, each with its quality",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "quality": {
+                                                        "type": "array",
+                                                        "description": "Quality flags that are set",
+                                                        "items": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "overflow",
+                                                                "out_of_range",
+                                                                "bad_reference",
+                                                                "oscillatory",
+                                                                "failure",
+                                                                "old_data",
+                                                                "inconsistent",
+                                                                "inaccurate",
+                                                                "substituted",
+                                                                "test",
+                                                                "operator_blocked",
+                                                                "derived"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "validity": {
+                                                        "type": "string",
+                                                        "description": "Validity of the value, when it is not good",
+                                                        "enum": [
+                                                            "invalid",
+                                                            "questionable"
+                                                        ]
+                                                    },
+                                                    "value": {
+                                                        "type": "integer",
+                                                        "description": "Value, a 32 bit integer"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "smpcnt": {
+                                            "type": "integer",
+                                            "description": "Sample counter",
+                                            "suricata": {
+                                                "keywords": [
+                                                    "rsv.smpcnt"
+                                                ]
+                                            }
+                                        },
+                                        "smpmod": {
+                                            "type": "integer",
+                                            "description": "Sampling mode: 0 samples per nominal period, 1 samples per second, 2 seconds per sample"
+                                        },
+                                        "smprate": {
+                                            "type": "integer",
+                                            "description": "Sample rate"
+                                        },
+                                        "smpsynch": {
+                                            "type": "integer",
+                                            "description": "Synchronisation of the samples: 0 none, 1 local, 2 global, or the identity of a time source"
+                                        },
+                                        "svid": {
+                                            "type": "string",
+                                            "description": "Identifier of the sampled value control block",
+                                            "suricata": {
+                                                "keywords": [
+                                                    "rsv.svid"
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "confrev": {
+                                "type": "integer",
+                                "description": "Configuration revision of the data set"
+                            },
+                            "data": {
+                                "type": "array",
+                                "description": "Values of a GOOSE data set, one object per value named after its type",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "array": {
+                                            "type": "array",
+                                            "description": "Values of the array, each an object as in data",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": true
+                                            }
+                                        },
+                                        "bcd": {
+                                            "type": "integer"
+                                        },
+                                        "binary_time": {
+                                            "type": "string"
+                                        },
+                                        "bit_string": {
+                                            "type": "string",
+                                            "description": "Bits as a string of 0 and 1"
+                                        },
+                                        "boolean": {
+                                            "type": "boolean"
+                                        },
+                                        "boolean_array": {
+                                            "type": "string",
+                                            "description": "Bits as a string of 0 and 1"
+                                        },
+                                        "floating_point": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "integer": {
+                                            "type": "integer"
+                                        },
+                                        "mms_string": {
+                                            "type": "string"
+                                        },
+                                        "objid": {
+                                            "type": "string"
+                                        },
+                                        "octet_string": {
+                                            "type": "string"
+                                        },
+                                        "structure": {
+                                            "type": "array",
+                                            "description": "Values of the structure, each an object as in data",
+                                            "items": {
+                                                "type": "object",
+                                                "additionalProperties": true
+                                            }
+                                        },
+                                        "unknown": {
+                                            "type": "object",
+                                            "description": "Value of a type the decoder does not know",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "tag": {
+                                                    "type": "integer"
+                                                },
+                                                "value": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        },
+                                        "unsigned": {
+                                            "type": "integer"
+                                        },
+                                        "utc_time": {
+                                            "type": "string"
+                                        },
+                                        "visible_string": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "datset": {
+                                "type": "string",
+                                "description": "Reference of the data set"
+                            },
+                            "gocbref": {
+                                "type": "string",
+                                "description": "Reference of the GOOSE control block that publishes the message"
+                            },
+                            "goid": {
+                                "type": "string",
+                                "description": "Identifier of the GOOSE message"
+                            },
+                            "header_simulation": {
+                                "type": "boolean",
+                                "description": "Simulation flag of the payload element"
+                            },
+                            "length": {
+                                "type": "integer",
+                                "description": "APDU length of the payload element"
+                            },
+                            "ndscom": {
+                                "type": "boolean",
+                                "description": "Set when the data set needs commissioning"
+                            },
+                            "num_asdu": {
+                                "type": "integer",
+                                "description": "Number of ASDUs the frame announces (noASDU)"
+                            },
+                            "num_dataset_entries": {
+                                "type": "integer",
+                                "description": "Number of values in the data set, as announced by the publisher"
+                            },
+                            "simulation": {
+                                "type": "boolean",
+                                "description": "Simulation (test) flag of the PDU"
+                            },
+                            "sqnum": {
+                                "type": "integer",
+                                "description": "Sequence number, incremented on each retransmission and reset on a state change"
+                            },
+                            "stnum": {
+                                "type": "integer",
+                                "description": "State number, incremented on each change of the data set"
+                            },
+                            "t": {
+                                "type": "string",
+                                "description": "Time of the last state change"
+                            },
+                            "t_quality": {
+                                "type": "object",
+                                "description": "Quality of the time of the last state change",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "clock_failure": {
+                                        "type": "boolean"
+                                    },
+                                    "clock_not_synchronized": {
+                                        "type": "boolean"
+                                    },
+                                    "leap_seconds_known": {
+                                        "type": "boolean"
+                                    },
+                                    "time_accuracy": {
+                                        "type": "integer",
+                                        "description": "Number of significant bits in the fraction of a second"
+                                    }
+                                }
+                            },
+                            "time_allowed_to_live": {
+                                "type": "integer",
+                                "description": "Time in milliseconds before the next message is expected"
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Type of the APDU: goose, sv, or the number of another type"
+                            }
+                        }
+                    }
+                },
+                "encryption_algorithm": {
+                    "type": "integer",
+                    "description": "Encryption algorithm of a version 1 header"
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "First octets in hex of a message whose headers could not be read"
+                },
+                "iv_length": {
+                    "type": "integer",
+                    "description": "Length of the initialization vector of a version 2 header"
+                },
+                "key_id": {
+                    "type": "integer",
+                    "description": "Identifier of the key",
+                    "suricata": {
+                        "keywords": [
+                            "rsv.key_id"
+                        ]
+                    }
+                },
+                "padding_length": {
+                    "type": "integer",
+                    "description": "Length of the padding"
+                },
+                "payload_decoded": {
+                    "type": "boolean",
+                    "description": "Whether the payload was read as payload elements"
+                },
+                "payload_length": {
+                    "type": "integer",
+                    "description": "Length of the payload"
+                },
+                "signature_algorithm": {
+                    "type": "integer",
+                    "description": "Signature algorithm of a version 1 header"
+                },
+                "signature_length": {
+                    "type": "integer",
+                    "description": "Number of octets after the payload and the padding"
+                },
+                "spdu_id": {
+                    "type": "integer",
+                    "description": "Session identifier: 160 tunnelled, 161 GOOSE, 162 Sampled Values, 163 management"
+                },
+                "spdu_length": {
+                    "type": "integer",
+                    "description": "Length of the SPDU after its length field"
+                },
+                "spdu_number": {
+                    "type": "integer",
+                    "description": "SPDU number of the publisher",
+                    "suricata": {
+                        "keywords": [
+                            "rsv.spdu_number"
+                        ]
+                    }
+                },
+                "time_of_current_key": {
+                    "type": "integer",
+                    "description": "TimeOfCurrentKey of the session header"
+                },
+                "time_to_next_key": {
+                    "type": "integer",
+                    "description": "TimeToNextKey of the session header"
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Version of the session protocol"
                 }
             }
         },
@@ -6541,6 +8947,14 @@
                                     "description": "Errors encountered parsing BitTorrent DHT protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
                                 },
+                                "c37118_tcp": {
+                                    "description": "Errors encountered parsing C37.118/TCP protocol",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
+                                "c37118_udp": {
+                                    "description": "Errors encountered parsing C37.118/UDP protocol",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
                                 "dcerpc_tcp": {
                                     "description": "Errors encountered parsing DCERPC/TCP protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
@@ -6596,6 +9010,10 @@
                                     "description": "Errors encountered parsing HTTP/2",
                                     "$ref": "#/$defs/stats_applayer_error"
                                 },
+                                "iec104": {
+                                    "description": "Errors encountered parsing IEC 60870-5-104 protocol",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
                                 "ike": {
                                     "description": "Errors encountered parsing IKE protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
@@ -6630,6 +9048,10 @@
                                 },
                                 "mdns": {
                                     "description": "Errors encountered parsing mDNS",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
+                                "mms": {
+                                    "description": "Errors encountered parsing MMS protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
                                 },
                                 "modbus": {
@@ -6669,6 +9091,14 @@
                                 },
                                 "rfb": {
                                     "description": "Errors encountered parsing RFB protocol",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
+                                "rgoose": {
+                                    "description": "Errors encountered parsing R-GOOSE",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
+                                "rsv": {
+                                    "description": "Errors encountered parsing R-SV",
                                     "$ref": "#/$defs/stats_applayer_error"
                                 },
                                 "sip_tcp": {
@@ -6723,6 +9153,14 @@
                                 "bittorrent_dht": {
                                     "type": "integer",
                                     "description": "Number of flows for BitTorrent DHT protocol"
+                                },
+                                "c37118_tcp": {
+                                    "type": "integer",
+                                    "description": "Number of flows for C37.118/TCP protocol"
+                                },
+                                "c37118_udp": {
+                                    "type": "integer",
+                                    "description": "Number of flows for C37.118/UDP protocol"
                                 },
                                 "dcerpc_tcp": {
                                     "type": "integer",
@@ -6783,6 +9221,10 @@
                                     "type": "integer",
                                     "description": "Number of flows for HTTP/2"
                                 },
+                                "iec104": {
+                                    "type": "integer",
+                                    "description": "Number of flows for IEC 60870-5-104 protocol"
+                                },
                                 "ike": {
                                     "type": "integer",
                                     "description": "Number of flows for IKE protocol"
@@ -6823,6 +9265,10 @@
                                     "description": "Number of flows for mDNS",
                                     "type": "integer"
                                 },
+                                "mms": {
+                                    "type": "integer",
+                                    "description": "Number of flows for MMS protocol"
+                                },
                                 "modbus": {
                                     "type": "integer",
                                     "description": "Number of flows for Modbus protocol"
@@ -6861,6 +9307,14 @@
                                 "rfb": {
                                     "type": "integer",
                                     "description": "Number of flows for RFB protocol"
+                                },
+                                "rgoose": {
+                                    "type": "integer",
+                                    "description": "Number of flows for R-GOOSE"
+                                },
+                                "rsv": {
+                                    "type": "integer",
+                                    "description": "Number of flows for R-SV"
                                 },
                                 "sip_tcp": {
                                     "type": "integer",
@@ -6910,6 +9364,14 @@
                                 "bittorrent_dht": {
                                     "type": "integer",
                                     "description": "Number of transactions for BitTorrent DHT protocol"
+                                },
+                                "c37118_tcp": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for C37.118/TCP protocol"
+                                },
+                                "c37118_udp": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for C37.118/UDP protocol"
                                 },
                                 "dcerpc_tcp": {
                                     "type": "integer",
@@ -6962,6 +9424,10 @@
                                     "type": "integer",
                                     "description": "Number of transactions for HTTP/2"
                                 },
+                                "iec104": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for IEC 60870-5-104 protocol"
+                                },
                                 "ike": {
                                     "type": "integer",
                                     "description": "Number of transactions for IKE protocol"
@@ -7002,6 +9468,10 @@
                                     "description": "Number of transactions for mDNS",
                                     "type": "integer"
                                 },
+                                "mms": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for MMS protocol"
+                                },
                                 "modbus": {
                                     "type": "integer",
                                     "description": "Number of transactions for Modbus protocol"
@@ -7040,6 +9510,14 @@
                                 "rfb": {
                                     "type": "integer",
                                     "description": "Number of transactions for RFB protocol"
+                                },
+                                "rgoose": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for R-GOOSE"
+                                },
+                                "rsv": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for R-SV"
                                 },
                                 "sip_tcp": {
                                     "type": "integer",
@@ -7351,6 +9829,32 @@
                                         "unknown_payload_type": {
                                             "type": "integer",
                                             "description": "Number of packets with unknown payload type for Geneve"
+                                        }
+                                    }
+                                },
+                                "goose": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "dataset_entries_mismatch": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets with a numDatSetEntries that differs from the number of values sent"
+                                        },
+                                        "invalid_length": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets with a length smaller than the header or past the end of the packet"
+                                        },
+                                        "invalid_pdu": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets with a PDU that is not a valid IECGoosePdu"
+                                        },
+                                        "pkt_too_small": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets too small for the header"
+                                        },
+                                        "unsupported_pdu": {
+                                            "type": "integer",
+                                            "description": "Number of GOOSE packets with a GSE management PDU, which is not decoded"
                                         }
                                     }
                                 },
@@ -7829,6 +10333,32 @@
                                         }
                                     }
                                 },
+                                "ptp": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "invalid_length": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets with a message length smaller than the header or past the end of the packet"
+                                        },
+                                        "invalid_message": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets with a body or TLVs that cannot be read"
+                                        },
+                                        "pkt_too_small": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets too small for the header"
+                                        },
+                                        "unknown_message_type": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets with a reserved message type"
+                                        },
+                                        "unsupported_version": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets with a version other than 2"
+                                        }
+                                    }
+                                },
                                 "sctp": {
                                     "type": "object",
                                     "additionalProperties": false,
@@ -7884,6 +10414,28 @@
                                         "pkt_too_small": {
                                             "type": "integer",
                                             "description": "The number of times the SLL2 header was too small to be valid"
+                                        }
+                                    }
+                                },
+                                "sv": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "asdu_count_mismatch": {
+                                            "type": "integer",
+                                            "description": "Number of Sampled Values packets with a noASDU that differs from the number of ASDUs sent"
+                                        },
+                                        "invalid_length": {
+                                            "type": "integer",
+                                            "description": "Number of Sampled Values packets with a length smaller than the header or past the end of the packet"
+                                        },
+                                        "invalid_pdu": {
+                                            "type": "integer",
+                                            "description": "Number of Sampled Values packets with a PDU that is not a valid savPdu"
+                                        },
+                                        "pkt_too_small": {
+                                            "type": "integer",
+                                            "description": "Number of Sampled Values packets too small for the header"
                                         }
                                     }
                                 },
@@ -7972,6 +10524,10 @@
                             "type": "integer",
                             "description": "Number of GENEVE packets decoded"
                         },
+                        "goose": {
+                            "type": "integer",
+                            "description": "Number of IEC 61850 GOOSE packets decoded"
+                        },
                         "gre": {
                             "type": "integer",
                             "description": "Number of GRE packets decoded"
@@ -8056,6 +10612,10 @@
                             "type": "integer",
                             "description": "Number of PPPOE packets decoded"
                         },
+                        "ptp": {
+                            "type": "integer",
+                            "description": "Number of PTP packets decoded"
+                        },
                         "raw": {
                             "type": "integer",
                             "description": "Number of RAW packets decoded"
@@ -8071,6 +10631,10 @@
                         "sll2": {
                             "type": "integer",
                             "description": "The number of SLL2 frames encountered"
+                        },
+                        "sv": {
+                            "type": "integer",
+                            "description": "Number of IEC 61850 Sampled Values packets decoded"
                         },
                         "tcp": {
                             "type": "integer",
@@ -9390,6 +11954,173 @@
         "suricata_version": {
             "type": "string"
         },
+        "sv": {
+            "type": "object",
+            "description": "IEC 61850-9-2 Sampled Values frame",
+            "additionalProperties": false,
+            "properties": {
+                "appid": {
+                    "type": "integer",
+                    "description": "Application identifier of the header",
+                    "suricata": {
+                        "keywords": [
+                            "sv.appid"
+                        ]
+                    }
+                },
+                "asdu": {
+                    "type": "array",
+                    "description": "ASDUs of the frame, up to the first that is not valid",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "confrev": {
+                                "type": "integer",
+                                "description": "Configuration revision of the data set",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.confrev"
+                                    ]
+                                }
+                            },
+                            "data": {
+                                "type": "string",
+                                "description": "Values of the data set in hex, when they are not pairs of 32 bit values and qualities"
+                            },
+                            "datset": {
+                                "type": "string",
+                                "description": "Reference of the data set",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.datset"
+                                    ]
+                                }
+                            },
+                            "gmidentity": {
+                                "type": "string",
+                                "description": "Identity of the grandmaster clock the merging unit is synchronised to (EUI-64)"
+                            },
+                            "refrtm": {
+                                "type": "string",
+                                "description": "Refresh time of the buffer"
+                            },
+                            "samples": {
+                                "type": "array",
+                                "description": "Values of the data set, each with its quality",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "quality": {
+                                            "type": "array",
+                                            "description": "Quality flags that are set",
+                                            "items": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "overflow",
+                                                    "out_of_range",
+                                                    "bad_reference",
+                                                    "oscillatory",
+                                                    "failure",
+                                                    "old_data",
+                                                    "inconsistent",
+                                                    "inaccurate",
+                                                    "substituted",
+                                                    "test",
+                                                    "operator_blocked",
+                                                    "derived"
+                                                ]
+                                            }
+                                        },
+                                        "validity": {
+                                            "type": "string",
+                                            "description": "Validity of the value, when it is not good",
+                                            "enum": [
+                                                "invalid",
+                                                "questionable"
+                                            ]
+                                        },
+                                        "value": {
+                                            "type": "integer",
+                                            "description": "Value, a 32 bit integer"
+                                        }
+                                    }
+                                }
+                            },
+                            "smpcnt": {
+                                "type": "integer",
+                                "description": "Sample counter",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.smpcnt"
+                                    ]
+                                }
+                            },
+                            "smpmod": {
+                                "type": "integer",
+                                "description": "Sampling mode: 0 samples per nominal period, 1 samples per second, 2 seconds per sample"
+                            },
+                            "smprate": {
+                                "type": "integer",
+                                "description": "Sample rate"
+                            },
+                            "smpsynch": {
+                                "type": "integer",
+                                "description": "Synchronisation of the samples: 0 none, 1 local, 2 global, or the identity of a time source",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.smpsynch"
+                                    ]
+                                }
+                            },
+                            "svid": {
+                                "type": "string",
+                                "description": "Identifier of the sampled value control block",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.svid"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "dest_mac": {
+                    "type": "string",
+                    "description": "Destination MAC address"
+                },
+                "header_simulation": {
+                    "type": "boolean",
+                    "description": "Simulation bit of Reserved 1 in the header"
+                },
+                "length": {
+                    "type": "integer",
+                    "description": "Length of the header and the PDU"
+                },
+                "num_asdu": {
+                    "type": "integer",
+                    "description": "Number of ASDUs the frame announces (noASDU)",
+                    "suricata": {
+                        "keywords": [
+                            "sv.num_asdu"
+                        ]
+                    }
+                },
+                "reserved1": {
+                    "type": "integer",
+                    "description": "Reserved 1 field of the header"
+                },
+                "reserved2": {
+                    "type": "integer",
+                    "description": "Reserved 2 field of the header"
+                },
+                "src_mac": {
+                    "type": "string",
+                    "description": "Source MAC address of the merging unit"
+                }
+            }
+        },
         "tc_progress": {
             "type": "string"
         },
@@ -10284,6 +13015,53 @@
                 },
                 "will_delay_interval": {
                     "type": "integer"
+                }
+            }
+        },
+        "c37118.stat": {
+            "type": "object",
+            "description": "STAT word of a PMU: C37.118.2-2011 Table 7",
+            "additionalProperties": false,
+            "properties": {
+                "config_change": {
+                    "type": "boolean",
+                    "description": "Configuration change bit: the configuration will change"
+                },
+                "data_error": {
+                    "type": "string",
+                    "description": "Data error code: good, pmu_error, test_mode or pmu_error_do_not_use"
+                },
+                "data_modified": {
+                    "type": "boolean",
+                    "description": "Data modified bit"
+                },
+                "pmu_sync": {
+                    "type": "boolean",
+                    "description": "Whether the PMU is synchronized to its time source"
+                },
+                "sorting": {
+                    "type": "string",
+                    "description": "Data sorting: timestamp or arrival"
+                },
+                "time_quality": {
+                    "type": "integer",
+                    "description": "PMU time quality"
+                },
+                "trigger": {
+                    "type": "boolean",
+                    "description": "PMU trigger bit"
+                },
+                "trigger_reason": {
+                    "type": "integer",
+                    "description": "Trigger reason"
+                },
+                "unlocked_time": {
+                    "type": "integer",
+                    "description": "Unlocked time"
+                },
+                "value": {
+                    "type": "integer",
+                    "description": "The STAT word"
                 }
             }
         }

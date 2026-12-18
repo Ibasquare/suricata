@@ -159,6 +159,9 @@ static void RegisterUnittests(void)
     IPPairBitRegisterTests();
     StatsRegisterTests();
     DecodeEthernetRegisterTests();
+    DecodeGOOSERegisterTests();
+    DecodeSVRegisterTests();
+    DecodePTPRegisterTests();
     DecodeCHDLCRegisterTests();
     DecodePPPRegisterTests();
     DecodeVLANRegisterTests();

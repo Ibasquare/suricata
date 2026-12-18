@@ -171,4 +171,24 @@ alert ipv4 any any -> any any (msg:"SURICATA IPv4 unknown protocol"; decode-even
 
 alert pkthdr any any -> any any (msg:"SURICATA TCP wscale over maximum"; decode-event:tcp.opt_wscale_over_max; classtype:protocol-command-decode; sid:2200130; rev:1;)
 
-# next sid is 2200133
+# GOOSE
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE packet too small"; decode-event:goose.pkt_too_small; classtype:protocol-command-decode; sid:2200133; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE invalid length"; decode-event:goose.invalid_length; classtype:protocol-command-decode; sid:2200134; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE invalid PDU"; decode-event:goose.invalid_pdu; classtype:protocol-command-decode; sid:2200135; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE unsupported PDU"; decode-event:goose.unsupported_pdu; classtype:protocol-command-decode; sid:2200136; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA GOOSE data set entries mismatch"; decode-event:goose.dataset_entries_mismatch; classtype:protocol-command-decode; sid:2200137; rev:1;)
+
+# Sampled Values
+alert pkthdr any any -> any any (msg:"SURICATA SV packet too small"; decode-event:sv.pkt_too_small; classtype:protocol-command-decode; sid:2200138; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA SV invalid length"; decode-event:sv.invalid_length; classtype:protocol-command-decode; sid:2200139; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA SV invalid PDU"; decode-event:sv.invalid_pdu; classtype:protocol-command-decode; sid:2200140; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA SV ASDU count mismatch"; decode-event:sv.asdu_count_mismatch; classtype:protocol-command-decode; sid:2200141; rev:1;)
+
+# PTP
+alert pkthdr any any -> any any (msg:"SURICATA PTP packet too small"; decode-event:ptp.pkt_too_small; classtype:protocol-command-decode; sid:2200142; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA PTP invalid length"; decode-event:ptp.invalid_length; classtype:protocol-command-decode; sid:2200143; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA PTP unsupported version"; decode-event:ptp.unsupported_version; classtype:protocol-command-decode; sid:2200144; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA PTP unknown message type"; decode-event:ptp.unknown_message_type; classtype:protocol-command-decode; sid:2200145; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA PTP invalid message"; decode-event:ptp.invalid_message; classtype:protocol-command-decode; sid:2200146; rev:1;)
+
+# next sid is 2200147

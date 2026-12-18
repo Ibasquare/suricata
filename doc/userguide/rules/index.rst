@@ -25,6 +25,10 @@ Suricata Rules
    dhcp-keywords
    dnp3-keywords
    enip-keyword
+   iec104-keywords
+   mms-keywords
+   c37118-keywords
+   rgoose-rsv-keywords
    ftp-keywords
    kerberos-keywords
    smb-keywords
@@ -34,6 +38,9 @@ Suricata Rules
    sip-keywords
    sdp-keywords
    sctp-keywords
+   goose-keywords
+   sv-keywords
+   ptp-keywords
    rfb-keywords
    mqtt-keywords
    ike-keywords

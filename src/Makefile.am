@@ -64,6 +64,9 @@ noinst_HEADERS = \
 	datasets-string.h \
 	datasets.h \
 	decode-arp.h \
+	decode-goose.h \
+	decode-sv.h \
+	decode-ptp.h \
 	decode-chdlc.h \
 	decode-erspan.h \
 	decode-esp.h \
@@ -157,6 +160,9 @@ noinst_HEADERS = \
 	detect-engine.h \
 	detect-entropy.h \
 	detect-etherhdr.h \
+	detect-goose.h \
+	detect-sv.h \
+	detect-ptp.h \
 	detect-fast-pattern.h \
 	detect-file-data.h \
 	detect-file-hash-common.h \
@@ -353,6 +359,9 @@ noinst_HEADERS = \
 	output-json-alert.h \
 	output-json-anomaly.h \
 	output-json-arp.h \
+	output-json-goose.h \
+	output-json-sv.h \
+	output-json-ptp.h \
 	output-json-dcerpc.h \
 	output-json-dhcp.h \
 	output-json-dnp3-objects.h \
@@ -638,6 +647,9 @@ libsuricata_c_a_SOURCES = \
 	datasets-string.c \
 	datasets.c \
 	decode-arp.c \
+	decode-goose.c \
+	decode-sv.c \
+	decode-ptp.c \
 	decode-chdlc.c \
 	decode-erspan.c \
 	decode-esp.c \
@@ -732,6 +744,9 @@ libsuricata_c_a_SOURCES = \
 	detect-engine.c \
 	detect-entropy.c \
 	detect-etherhdr.c \
+	detect-goose.c \
+	detect-sv.c \
+	detect-ptp.c \
 	detect-fast-pattern.c \
 	detect-file-data.c \
 	detect-file-hash-common.c \
@@ -924,6 +939,9 @@ libsuricata_c_a_SOURCES = \
 	output-json-alert.c \
 	output-json-anomaly.c \
 	output-json-arp.c \
+	output-json-goose.c \
+	output-json-sv.c \
+	output-json-ptp.c \
 	output-json-common.c \
 	output-json-dcerpc.c \
 	output-json-dhcp.c \

@@ -81,6 +81,9 @@
 #include "app-layer-parser.h"
 #include "output-filestore.h"
 #include "output-json-arp.h"
+#include "output-json-goose.h"
+#include "output-json-sv.h"
+#include "output-json-ptp.h"
 #include "output-json-llmnr.h"
 
 typedef struct RootLogger_ {
@@ -983,6 +986,14 @@ void OutputRegisterRootLoggers(void)
     RegisterSimpleJsonApplayerLogger(ALPROTO_LDAP, (EveJsonSimpleTxLogFunc)SCLdapLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(ALPROTO_DOH2, AlertJsonDoh2, NULL);
     RegisterSimpleJsonApplayerLogger(
+            ALPROTO_IEC104, (EveJsonSimpleTxLogFunc)SCIec104LoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(ALPROTO_MMS, (EveJsonSimpleTxLogFunc)SCMmsLoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(
+            ALPROTO_C37118, (EveJsonSimpleTxLogFunc)SCC37118LoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(
+            ALPROTO_RGOOSE, (EveJsonSimpleTxLogFunc)SCRgooseLoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(ALPROTO_RSV, (EveJsonSimpleTxLogFunc)SCRsvLoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(
             ALPROTO_TEMPLATE, (EveJsonSimpleTxLogFunc)SCTemplateLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(ALPROTO_RDP, (EveJsonSimpleTxLogFunc)SCRdpToJson, NULL);
     // special case : http2 is logged in http object
@@ -1037,6 +1048,25 @@ static int JsonGenericDirFlowLogger(ThreadVars *tv, void *thread_data, const Pac
         void *state, void *tx, uint64_t tx_id)
 {
     return JsonGenericLogger(tv, thread_data, p, f, state, tx, tx_id, LOG_DIR_FLOW);
+}
+
+/** \brief Log a transaction that goes one way, from its sender to its
+ *         receiver, whichever packet completes it.
+ *
+ *  A transaction created for one direction only is inspected only in that
+ *  direction. The other side's ACK may be the packet that gets it logged,
+ *  so the packet's addresses would be the wrong way round. */
+static int JsonGenericDirTxLogger(ThreadVars *tv, void *thread_data, const Packet *p, Flow *f,
+        void *state, void *tx, uint64_t tx_id)
+{
+    enum SCOutputJsonLogDirection dir = LOG_DIR_PACKET;
+    const AppLayerTxData *txd = AppLayerParserGetTxData(f->proto, f->alproto, tx);
+    if (txd->flags & APP_LAYER_TX_SKIP_INSPECT_TC) {
+        dir = LOG_DIR_FLOW_TOSERVER;
+    } else if (txd->flags & APP_LAYER_TX_SKIP_INSPECT_TS) {
+        dir = LOG_DIR_FLOW_TOCLIENT;
+    }
+    return JsonGenericLogger(tv, thread_data, p, f, state, tx, tx_id, dir);
 }
 
 #define ARRAY_CAP_STEP 16
@@ -1213,6 +1243,25 @@ void OutputRegisterLoggers(void)
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonMdnsLog", "eve-log.template",
             OutputJsonLogInitSub, ALPROTO_MDNS, JsonGenericDirPacketLogger, JsonLogThreadInit,
             JsonLogThreadDeinit);
+    /* IEC 60870-5-104 JSON logger. */
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonIec104Log", "eve-log.iec104",
+            OutputJsonLogInitSub, ALPROTO_IEC104, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    /* MMS JSON logger. */
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonMmsLog", "eve-log.mms",
+            OutputJsonLogInitSub, ALPROTO_MMS, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    /* IEEE C37.118.2 JSON logger. */
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonC37118Log", "eve-log.c37118",
+            OutputJsonLogInitSub, ALPROTO_C37118, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    /* R-GOOSE and R-SV JSON loggers. */
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonRGooseLog", "eve-log.rgoose",
+            OutputJsonLogInitSub, ALPROTO_RGOOSE, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonRSvLog", "eve-log.rsv",
+            OutputJsonLogInitSub, ALPROTO_RSV, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
     /* Template JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonTemplateLog", "eve-log.template",
             OutputJsonLogInitSub, ALPROTO_TEMPLATE, JsonGenericDirPacketLogger, JsonLogThreadInit,
@@ -1235,6 +1284,12 @@ void OutputRegisterLoggers(void)
     }
     /* ARP JSON logger */
     JsonArpLogRegister();
+    /* GOOSE JSON logger */
+    JsonGooseLogRegister();
+    /* Sampled Values JSON logger */
+    JsonSvLogRegister();
+    /* PTP JSON logger */
+    JsonPtpLogRegister();
     /* LLMNR JSON logger */
     JsonLLMNRLogRegister();
     /* IMAP JSON logger. */

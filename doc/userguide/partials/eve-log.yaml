@@ -226,6 +226,11 @@ outputs:
             #md5: [body, subject]
 
         #- dnp3
+        #- iec104
+        #- mms
+        #- c37118
+        #- rgoose
+        #- rsv
         - websocket
         - ftp
         - ftp-data
@@ -239,6 +244,12 @@ outputs:
         - bittorrent-dht
         - ssh
         - arp:
+            enabled: no
+        - goose:
+            enabled: no
+        - sv:
+            enabled: no
+        - ptp:
             enabled: no
         - ntp:
             enabled: no

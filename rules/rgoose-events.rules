@@ -1,0 +1,11 @@
+# R-GOOSE (IEC 61850-90-5) app-layer event rules.
+#
+# SIDs fall in the 2248000+ range. See rules/README.md
+
+alert rgoose any any -> any any (msg:"SURICATA RGOOSE invalid transport header"; app-layer-event:rgoose.invalid_transport_header; classtype:protocol-command-decode; sid:2248000; rev:1;)
+alert rgoose any any -> any any (msg:"SURICATA RGOOSE invalid session header"; app-layer-event:rgoose.invalid_session_header; classtype:protocol-command-decode; sid:2248001; rev:1;)
+alert rgoose any any -> any any (msg:"SURICATA RGOOSE unexpected SPDU identifier"; app-layer-event:rgoose.unexpected_spdu_id; classtype:protocol-command-decode; sid:2248002; rev:1;)
+alert rgoose any any -> any any (msg:"SURICATA RGOOSE unsupported version"; app-layer-event:rgoose.unsupported_version; classtype:protocol-command-decode; sid:2248003; rev:1;)
+alert rgoose any any -> any any (msg:"SURICATA RGOOSE invalid payload length"; app-layer-event:rgoose.invalid_payload_length; classtype:protocol-command-decode; sid:2248004; rev:1;)
+alert rgoose any any -> any any (msg:"SURICATA RGOOSE invalid payload"; app-layer-event:rgoose.invalid_payload; classtype:protocol-command-decode; sid:2248005; rev:1;)
+alert rgoose any any -> any any (msg:"SURICATA RGOOSE too many transactions"; app-layer-event:rgoose.too_many_transactions; classtype:protocol-command-decode; sid:2248006; rev:1;)

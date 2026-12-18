@@ -668,6 +668,68 @@ const struct DecodeEvents_ DEvents[] = {
             IGMP_MALFORMED,
     },
 
+    /* GOOSE EVENTS */
+    {
+            "decoder.goose.pkt_too_small",
+            GOOSE_PKT_TOO_SMALL,
+    },
+    {
+            "decoder.goose.invalid_length",
+            GOOSE_INVALID_LENGTH,
+    },
+    {
+            "decoder.goose.invalid_pdu",
+            GOOSE_INVALID_PDU,
+    },
+    {
+            "decoder.goose.unsupported_pdu",
+            GOOSE_UNSUPPORTED_PDU,
+    },
+    {
+            "decoder.goose.dataset_entries_mismatch",
+            GOOSE_DATASET_ENTRIES_MISMATCH,
+    },
+
+    /* SAMPLED VALUES EVENTS */
+    {
+            "decoder.sv.pkt_too_small",
+            SV_PKT_TOO_SMALL,
+    },
+    {
+            "decoder.sv.invalid_length",
+            SV_INVALID_LENGTH,
+    },
+    {
+            "decoder.sv.invalid_pdu",
+            SV_INVALID_PDU,
+    },
+    {
+            "decoder.sv.asdu_count_mismatch",
+            SV_ASDU_COUNT_MISMATCH,
+    },
+
+    /* PTP EVENTS */
+    {
+            "decoder.ptp.pkt_too_small",
+            PTP_PKT_TOO_SMALL,
+    },
+    {
+            "decoder.ptp.invalid_length",
+            PTP_INVALID_LENGTH,
+    },
+    {
+            "decoder.ptp.unsupported_version",
+            PTP_UNSUPPORTED_VERSION,
+    },
+    {
+            "decoder.ptp.unknown_message_type",
+            PTP_UNKNOWN_MESSAGE_TYPE,
+    },
+    {
+            "decoder.ptp.invalid_message",
+            PTP_INVALID_MESSAGE,
+    },
+
     /* GENERIC EVENTS */
     {
             "decoder.too_many_layers",

@@ -513,6 +513,9 @@ typedef enum LoggerId {
     LOGGER_JSON_FRAME,
     LOGGER_JSON_STREAM,
     LOGGER_JSON_ARP,
+    LOGGER_JSON_GOOSE,
+    LOGGER_JSON_SV,
+    LOGGER_JSON_PTP,
 
     /* An ID that can be used by loggers registered by plugins and/or
      * library users. */
