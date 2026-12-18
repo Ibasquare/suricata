@@ -18,4 +18,5 @@
 //! IEC 60870-5-104 telecontrol protocol.
 
 pub mod iec104;
+pub mod logger;
 pub mod parser;

@@ -984,6 +984,8 @@ void OutputRegisterRootLoggers(void)
     RegisterSimpleJsonApplayerLogger(ALPROTO_LDAP, (EveJsonSimpleTxLogFunc)SCLdapLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(ALPROTO_DOH2, AlertJsonDoh2, NULL);
     RegisterSimpleJsonApplayerLogger(
+            ALPROTO_IEC104, (EveJsonSimpleTxLogFunc)SCIec104LoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(
             ALPROTO_TEMPLATE, (EveJsonSimpleTxLogFunc)SCTemplateLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(ALPROTO_RDP, (EveJsonSimpleTxLogFunc)SCRdpToJson, NULL);
     // special case : http2 is logged in http object
@@ -1038,6 +1040,25 @@ static int JsonGenericDirFlowLogger(ThreadVars *tv, void *thread_data, const Pac
         void *state, void *tx, uint64_t tx_id)
 {
     return JsonGenericLogger(tv, thread_data, p, f, state, tx, tx_id, LOG_DIR_FLOW);
+}
+
+/** \brief Log a transaction that goes one way, from its sender to its
+ *         receiver, whichever packet completes it.
+ *
+ *  A transaction created for one direction only is inspected only in that
+ *  direction. The other side's ACK may be the packet that gets it logged,
+ *  so the packet's addresses would be the wrong way round. */
+static int JsonGenericDirTxLogger(ThreadVars *tv, void *thread_data, const Packet *p, Flow *f,
+        void *state, void *tx, uint64_t tx_id)
+{
+    enum SCOutputJsonLogDirection dir = LOG_DIR_PACKET;
+    const AppLayerTxData *txd = AppLayerParserGetTxData(f->proto, f->alproto, tx);
+    if (txd->flags & APP_LAYER_TX_SKIP_INSPECT_TC) {
+        dir = LOG_DIR_FLOW_TOSERVER;
+    } else if (txd->flags & APP_LAYER_TX_SKIP_INSPECT_TS) {
+        dir = LOG_DIR_FLOW_TOCLIENT;
+    }
+    return JsonGenericLogger(tv, thread_data, p, f, state, tx, tx_id, dir);
 }
 
 #define ARRAY_CAP_STEP 16
@@ -1213,6 +1234,10 @@ void OutputRegisterLoggers(void)
     /* Mdns JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonMdnsLog", "eve-log.template",
             OutputJsonLogInitSub, ALPROTO_MDNS, JsonGenericDirPacketLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    /* IEC 60870-5-104 JSON logger. */
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonIec104Log", "eve-log.iec104",
+            OutputJsonLogInitSub, ALPROTO_IEC104, JsonGenericDirTxLogger, JsonLogThreadInit,
             JsonLogThreadDeinit);
     /* Template JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonTemplateLog", "eve-log.template",

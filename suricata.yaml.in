@@ -325,6 +325,7 @@ outputs:
         #- dnp3
         - websocket
         #- enip
+        #- iec104
         - ftp
         - rdp
         - nfs

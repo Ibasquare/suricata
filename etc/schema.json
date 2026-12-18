@@ -2745,6 +2745,449 @@
                 ]
             }
         },
+        "iec104": {
+            "type": "object",
+            "description": "IEC 60870-5-104 APDU",
+            "optional": true,
+            "additionalProperties": false,
+            "properties": {
+                "apci": {
+                    "type": "object",
+                    "description": "Application protocol control information",
+                    "additionalProperties": false,
+                    "properties": {
+                        "control": {
+                            "type": "integer",
+                            "description": "First control octet of a U-format APDU that has no valid function"
+                        },
+                        "function": {
+                            "type": "string",
+                            "description": "Function of a U-format APDU",
+                            "enum": [
+                                "startdt_act",
+                                "startdt_con",
+                                "stopdt_act",
+                                "stopdt_con",
+                                "testfr_act",
+                                "testfr_con"
+                            ],
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.u_function"
+                                ]
+                            }
+                        },
+                        "recv_seq": {
+                            "type": "integer",
+                            "description": "Receive sequence number"
+                        },
+                        "send_seq": {
+                            "type": "integer",
+                            "description": "Send sequence number"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "APDU format",
+                            "enum": [
+                                "i",
+                                "s",
+                                "u"
+                            ],
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.apci_type"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "asdu": {
+                    "type": "object",
+                    "description": "Application service data unit",
+                    "additionalProperties": false,
+                    "properties": {
+                        "cause": {
+                            "type": "string",
+                            "description": "Name of the cause of transmission",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.cot"
+                                ]
+                            }
+                        },
+                        "common_address": {
+                            "type": "integer",
+                            "description": "Common address of ASDU",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.common_address"
+                                ]
+                            }
+                        },
+                        "cot": {
+                            "type": "integer",
+                            "description": "Cause of transmission",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.cot"
+                                ]
+                            }
+                        },
+                        "data": {
+                            "type": "string",
+                            "description": "Information objects that are not decoded, in hex"
+                        },
+                        "negative": {
+                            "type": "boolean",
+                            "description": "Negative confirmation (P/N bit)"
+                        },
+                        "num_objects": {
+                            "type": "integer",
+                            "description": "Number of information objects"
+                        },
+                        "objects": {
+                            "type": "array",
+                            "description": "Information objects",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "afq": {
+                                        "type": "integer",
+                                        "description": "Acknowledge file or section qualifier (AFQ)"
+                                    },
+                                    "bitstring": {
+                                        "type": "integer",
+                                        "description": "Binary state information, 32 bits (BSI)"
+                                    },
+                                    "chs": {
+                                        "type": "integer",
+                                        "description": "Checksum (CHS)"
+                                    },
+                                    "coi": {
+                                        "type": "integer",
+                                        "description": "Cause of initialization (COI)"
+                                    },
+                                    "counter": {
+                                        "type": "integer",
+                                        "description": "Binary counter reading (BCR)"
+                                    },
+                                    "counter_seq": {
+                                        "type": "integer",
+                                        "description": "Sequence number of the counter reading"
+                                    },
+                                    "dc": {
+                                        "type": "string",
+                                        "description": "Double command state (DCO)",
+                                        "enum": [
+                                            "off",
+                                            "on",
+                                            "not_permitted"
+                                        ]
+                                    },
+                                    "delay_ms": {
+                                        "type": "integer",
+                                        "description": "Delay acquisition value, in milliseconds"
+                                    },
+                                    "dp": {
+                                        "type": "string",
+                                        "description": "Double-point information (DIQ)",
+                                        "enum": [
+                                            "intermediate",
+                                            "off",
+                                            "on",
+                                            "indeterminate"
+                                        ]
+                                    },
+                                    "elapsed_ms": {
+                                        "type": "integer",
+                                        "description": "Elapsed time, relay duration or relay operating time, in milliseconds (CP16Time2a)"
+                                    },
+                                    "event_state": {
+                                        "type": "string",
+                                        "description": "Event state of protection equipment (SEP)",
+                                        "enum": [
+                                            "intermediate",
+                                            "off",
+                                            "on",
+                                            "indeterminate"
+                                        ]
+                                    },
+                                    "fbp": {
+                                        "type": "integer",
+                                        "description": "Fixed test bit pattern (FBP)"
+                                    },
+                                    "float": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "description": "Short floating point value (IEEE 754), null when not a finite number"
+                                    },
+                                    "frq": {
+                                        "type": "integer",
+                                        "description": "File ready qualifier (FRQ)"
+                                    },
+                                    "frz": {
+                                        "type": "integer",
+                                        "description": "Freeze part of the counter interrogation qualifier (QCC)"
+                                    },
+                                    "ioa": {
+                                        "type": "integer",
+                                        "description": "Information object address",
+                                        "suricata": {
+                                            "keywords": [
+                                                "iec104.ioa"
+                                            ]
+                                        }
+                                    },
+                                    "kpa": {
+                                        "type": "integer",
+                                        "description": "Kind of parameter (QPM)"
+                                    },
+                                    "local_parameters_changed": {
+                                        "type": "boolean",
+                                        "description": "Initialization after a change of local parameters (COI)"
+                                    },
+                                    "lof": {
+                                        "type": "integer",
+                                        "description": "Length of file or section (LOF)"
+                                    },
+                                    "los": {
+                                        "type": "integer",
+                                        "description": "Length of segment (LOS)"
+                                    },
+                                    "lpc": {
+                                        "type": "boolean",
+                                        "description": "Local parameter change (QPM)"
+                                    },
+                                    "lsq": {
+                                        "type": "integer",
+                                        "description": "Last section or segment qualifier (LSQ)"
+                                    },
+                                    "nof": {
+                                        "type": "integer",
+                                        "description": "Name of file (NOF)"
+                                    },
+                                    "normalized": {
+                                        "type": "number",
+                                        "description": "Normalized value (NVA), from -1 to 1"
+                                    },
+                                    "nos": {
+                                        "type": "integer",
+                                        "description": "Name of section (NOS)"
+                                    },
+                                    "output_circuits": {
+                                        "type": "array",
+                                        "description": "Output circuits of protection equipment that were commanded (OCI)",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "general",
+                                                "l1",
+                                                "l2",
+                                                "l3"
+                                            ]
+                                        }
+                                    },
+                                    "pop": {
+                                        "type": "boolean",
+                                        "description": "Parameter not in operation (QPM)"
+                                    },
+                                    "ql": {
+                                        "type": "integer",
+                                        "description": "Qualifier of set-point command (QOS)"
+                                    },
+                                    "qoi": {
+                                        "type": "integer",
+                                        "description": "Qualifier of interrogation (QOI)"
+                                    },
+                                    "qpa": {
+                                        "type": "integer",
+                                        "description": "Qualifier of parameter activation (QPA)"
+                                    },
+                                    "qrp": {
+                                        "type": "integer",
+                                        "description": "Qualifier of reset process command (QRP)"
+                                    },
+                                    "qu": {
+                                        "type": "integer",
+                                        "description": "Qualifier of command (QU)"
+                                    },
+                                    "quality": {
+                                        "type": "array",
+                                        "description": "Quality flags that are set",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "overflow",
+                                                "blocked",
+                                                "substituted",
+                                                "not_topical",
+                                                "invalid",
+                                                "carry",
+                                                "adjusted",
+                                                "elapsed_time_invalid"
+                                            ]
+                                        }
+                                    },
+                                    "raw": {
+                                        "type": "string",
+                                        "description": "Information element that is not decoded, in hex"
+                                    },
+                                    "rc": {
+                                        "type": "string",
+                                        "description": "Regulating step command state (RCO)",
+                                        "enum": [
+                                            "lower",
+                                            "higher",
+                                            "not_permitted"
+                                        ]
+                                    },
+                                    "rqt": {
+                                        "type": "integer",
+                                        "description": "Request part of the counter interrogation qualifier (QCC)"
+                                    },
+                                    "sc": {
+                                        "type": "boolean",
+                                        "description": "Single command state (SCO)"
+                                    },
+                                    "scaled": {
+                                        "type": "integer",
+                                        "description": "Scaled value (SVA)"
+                                    },
+                                    "scq": {
+                                        "type": "integer",
+                                        "description": "Select and call qualifier (SCQ)"
+                                    },
+                                    "segment": {
+                                        "type": "string",
+                                        "description": "File segment, in hex"
+                                    },
+                                    "select": {
+                                        "type": "boolean",
+                                        "description": "Select (true) or execute (false) command"
+                                    },
+                                    "sof": {
+                                        "type": "integer",
+                                        "description": "Status of file (SOF)"
+                                    },
+                                    "sp": {
+                                        "type": "boolean",
+                                        "description": "Single-point information (SIQ)"
+                                    },
+                                    "srq": {
+                                        "type": "integer",
+                                        "description": "Section ready qualifier (SRQ)"
+                                    },
+                                    "start_events": {
+                                        "type": "array",
+                                        "description": "Start events of protection equipment (SPE)",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "general",
+                                                "l1",
+                                                "l2",
+                                                "l3",
+                                                "earth_current",
+                                                "reverse"
+                                            ]
+                                        }
+                                    },
+                                    "status": {
+                                        "type": "integer",
+                                        "description": "Status bits of packed single-point information (SCD)"
+                                    },
+                                    "status_change": {
+                                        "type": "integer",
+                                        "description": "Status change detection bits of packed single-point information (SCD)"
+                                    },
+                                    "step": {
+                                        "type": "integer",
+                                        "description": "Step position value (VTI)"
+                                    },
+                                    "time": {
+                                        "type": "string",
+                                        "description": "Time tag (CP56Time2a), in the time zone the stations use"
+                                    },
+                                    "time24": {
+                                        "type": "string",
+                                        "description": "Three octet time tag (CP24Time2a), as minutes:seconds.milliseconds"
+                                    },
+                                    "time_flags": {
+                                        "type": "array",
+                                        "description": "Flags of the time tag that are set",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "invalid",
+                                                "summer_time"
+                                            ]
+                                        }
+                                    },
+                                    "time_raw": {
+                                        "type": "string",
+                                        "description": "Time tag that is not a valid date, in hex"
+                                    },
+                                    "transient": {
+                                        "type": "boolean",
+                                        "description": "Equipment is in transient state (VTI)"
+                                    },
+                                    "tsc": {
+                                        "type": "integer",
+                                        "description": "Test sequence counter (TSC)"
+                                    }
+                                }
+                            }
+                        },
+                        "originator": {
+                            "type": "integer",
+                            "description": "Originator address",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.originator"
+                                ]
+                            }
+                        },
+                        "sq": {
+                            "type": "boolean",
+                            "description": "The objects form a sequence of consecutive addresses (SQ bit)"
+                        },
+                        "test": {
+                            "type": "boolean",
+                            "description": "Test bit of the cause of transmission"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "Name of the type identification",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.type_id"
+                                ]
+                            }
+                        },
+                        "type_id": {
+                            "type": "integer",
+                            "description": "Type identification",
+                            "suricata": {
+                                "keywords": [
+                                    "iec104.type_id"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "Start of data that is not an IEC 60870-5-104 APDU, in hex"
+                },
+                "length": {
+                    "type": "integer",
+                    "description": "APDU length octet"
+                }
+            }
+        },
         "igmp": {
             "type": "object",
             "additionalProperties": false,
