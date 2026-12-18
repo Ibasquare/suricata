@@ -2330,7 +2330,85 @@
                     "description": "Configuration revision of the data set"
                 },
                 "data": {
-                    "$ref": "#/$defs/goose.data"
+                    "type": "array",
+                    "description": "Values of a GOOSE data set, one object per value named after its type",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "array": {
+                                "type": "array",
+                                "description": "Values of the array, each an object as in data",
+                                "items": {
+                                    "type": "object"
+                                }
+                            },
+                            "bcd": {
+                                "type": "integer"
+                            },
+                            "binary_time": {
+                                "type": "string"
+                            },
+                            "bit_string": {
+                                "type": "string",
+                                "description": "Bits as a string of 0 and 1"
+                            },
+                            "boolean": {
+                                "type": "boolean"
+                            },
+                            "boolean_array": {
+                                "type": "string",
+                                "description": "Bits as a string of 0 and 1"
+                            },
+                            "floating_point": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "integer": {
+                                "type": "integer"
+                            },
+                            "mms_string": {
+                                "type": "string"
+                            },
+                            "objid": {
+                                "type": "string"
+                            },
+                            "octet_string": {
+                                "type": "string"
+                            },
+                            "structure": {
+                                "type": "array",
+                                "description": "Values of the structure, each an object as in data",
+                                "items": {
+                                    "type": "object"
+                                }
+                            },
+                            "unknown": {
+                                "type": "object",
+                                "description": "Value of a type the decoder does not know",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "tag": {
+                                        "type": "integer"
+                                    },
+                                    "value": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "unsigned": {
+                                "type": "integer"
+                            },
+                            "utc_time": {
+                                "type": "string"
+                            },
+                            "visible_string": {
+                                "type": "string"
+                            }
+                        }
+                    }
                 },
                 "datset": {
                     "type": "string",
@@ -10664,79 +10742,6 @@
                     },
                     "ttl": {
                         "type": "integer"
-                    }
-                }
-            }
-        },
-        "goose.data": {
-            "type": "array",
-            "description": "Values of a GOOSE data set, one object per value named after its type",
-            "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                    "array": {
-                        "$ref": "#/$defs/goose.data"
-                    },
-                    "bcd": {
-                        "type": "integer"
-                    },
-                    "binary_time": {
-                        "type": "string"
-                    },
-                    "bit_string": {
-                        "type": "string",
-                        "description": "Bits as a string of 0 and 1"
-                    },
-                    "boolean": {
-                        "type": "boolean"
-                    },
-                    "boolean_array": {
-                        "type": "string",
-                        "description": "Bits as a string of 0 and 1"
-                    },
-                    "floating_point": {
-                        "type": [
-                            "number",
-                            "null"
-                        ]
-                    },
-                    "integer": {
-                        "type": "integer"
-                    },
-                    "mms_string": {
-                        "type": "string"
-                    },
-                    "objid": {
-                        "type": "string"
-                    },
-                    "octet_string": {
-                        "type": "string"
-                    },
-                    "structure": {
-                        "$ref": "#/$defs/goose.data"
-                    },
-                    "unknown": {
-                        "type": "object",
-                        "description": "Value of a type the decoder does not know",
-                        "additionalProperties": false,
-                        "properties": {
-                            "tag": {
-                                "type": "integer"
-                            },
-                            "value": {
-                                "type": "string"
-                            }
-                        }
-                    },
-                    "unsigned": {
-                        "type": "integer"
-                    },
-                    "utc_time": {
-                        "type": "string"
-                    },
-                    "visible_string": {
-                        "type": "string"
                     }
                 }
             }
