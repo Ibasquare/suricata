@@ -889,6 +889,7 @@ void SigTableSetup(void)
     SCDetectIec104Register();
     SCDetectMmsRegister();
     SCDetectC37118Register();
+    SCDetectRoutableRegister();
 
     for (size_t i = 0; i < preregistered_callbacks_nb; i++) {
         PreregisteredCallbacks[i]();
