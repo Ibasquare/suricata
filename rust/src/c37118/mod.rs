@@ -21,4 +21,5 @@
 //! PDCs and control centres.
 
 pub mod c37118;
+pub mod logger;
 pub mod parser;

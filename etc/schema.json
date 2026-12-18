@@ -387,6 +387,260 @@
                 }
             }
         },
+        "c37118": {
+            "type": "object",
+            "description": "IEEE C37.118.2 synchrophasor frame",
+            "additionalProperties": false,
+            "properties": {
+                "command": {
+                    "type": "string",
+                    "description": "Command, or user_designated or reserved"
+                },
+                "command_code": {
+                    "type": "integer",
+                    "description": "Code of a user designated or reserved command"
+                },
+                "continuation_index": {
+                    "type": "integer",
+                    "description": "Continuation index of a fragment of a CFG-3 frame"
+                },
+                "data_rate": {
+                    "type": "integer",
+                    "description": "Rate of data transmission: frames per second, or seconds per frame if negative"
+                },
+                "extended_length": {
+                    "type": "integer",
+                    "description": "Length of the extended frame data of a command"
+                },
+                "fracsec": {
+                    "type": "integer",
+                    "description": "Fraction of second"
+                },
+                "frame_type": {
+                    "type": "string",
+                    "description": "Frame type: data, header, cfg1, cfg2, cfg3, command or reserved"
+                },
+                "header": {
+                    "type": "string",
+                    "description": "Text of a header frame"
+                },
+                "idcode": {
+                    "type": "integer",
+                    "description": "ID code of the data stream"
+                },
+                "invalid_data": {
+                    "type": "string",
+                    "description": "Data that is not a frame, in hexadecimal"
+                },
+                "leap_second": {
+                    "type": "object",
+                    "description": "Leap second flags",
+                    "additionalProperties": false,
+                    "properties": {
+                        "direction": {
+                            "type": "string",
+                            "description": "add or delete"
+                        },
+                        "occurred": {
+                            "type": "boolean",
+                            "description": "Leap second occurred"
+                        },
+                        "pending": {
+                            "type": "boolean",
+                            "description": "Leap second pending"
+                        }
+                    }
+                },
+                "pmus": {
+                    "type": "array",
+                    "description": "PMUs of a data or configuration frame",
+                    "items": {
+                        "type": "object",
+                        "description": "PMU of a data or configuration frame",
+                        "additionalProperties": false,
+                        "properties": {
+                            "analog_names": {
+                                "type": "array",
+                                "description": "Names of the analog values",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "analogs": {
+                                "type": "array",
+                                "description": "Analog values",
+                                "items": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                }
+                            },
+                            "cfgcnt": {
+                                "type": "integer",
+                                "description": "Configuration change count"
+                            },
+                            "digital_words": {
+                                "type": "integer",
+                                "description": "Number of 16-bit digital status words"
+                            },
+                            "digitals": {
+                                "type": "array",
+                                "description": "Digital status words",
+                                "items": {
+                                    "type": "integer"
+                                }
+                            },
+                            "elevation": {
+                                "type": "number",
+                                "description": "Elevation of the PMU, in metres"
+                            },
+                            "format": {
+                                "type": "object",
+                                "description": "Data format of the PMU",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "analogs": {
+                                        "type": "string",
+                                        "description": "integer or float"
+                                    },
+                                    "frequency": {
+                                        "type": "string",
+                                        "description": "integer or float"
+                                    },
+                                    "phasor_notation": {
+                                        "type": "string",
+                                        "description": "polar or rectangular"
+                                    },
+                                    "phasors": {
+                                        "type": "string",
+                                        "description": "integer or float"
+                                    }
+                                }
+                            },
+                            "frequency": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ],
+                                "description": "Frequency, in Hz"
+                            },
+                            "global_pmu_id": {
+                                "type": "string",
+                                "description": "Global PMU ID, in hexadecimal"
+                            },
+                            "group_delay": {
+                                "type": "integer",
+                                "description": "Group delay, in microseconds"
+                            },
+                            "idcode": {
+                                "type": "integer",
+                                "description": "ID code of the PMU"
+                            },
+                            "latitude": {
+                                "type": "number",
+                                "description": "Latitude of the PMU, in degrees"
+                            },
+                            "longitude": {
+                                "type": "number",
+                                "description": "Longitude of the PMU, in degrees"
+                            },
+                            "nominal_frequency": {
+                                "type": "integer",
+                                "description": "Nominal frequency, in Hz"
+                            },
+                            "phasor_names": {
+                                "type": "array",
+                                "description": "Names of the phasors",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "phasors": {
+                                "type": "array",
+                                "description": "Phasors: magnitude and angle in polar notation, real and imaginary parts in rectangular notation; integer values are not scaled",
+                                "items": {
+                                    "type": "object",
+                                    "description": "Phasor",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "angle": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "description": "Angle, in radians for a floating-point phasor"
+                                        },
+                                        "imaginary": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "description": "Imaginary part"
+                                        },
+                                        "magnitude": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "description": "Magnitude"
+                                        },
+                                        "real": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "description": "Real part"
+                                        }
+                                    }
+                                }
+                            },
+                            "rocof": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ],
+                                "description": "Rate of change of frequency, in Hz/s"
+                            },
+                            "service_class": {
+                                "type": "string",
+                                "description": "Service class: M or P"
+                            },
+                            "stat": {
+                                "$ref": "#/$defs/c37118.stat"
+                            },
+                            "station": {
+                                "type": "string",
+                                "description": "Station name"
+                            },
+                            "window": {
+                                "type": "integer",
+                                "description": "Measurement window, in microseconds"
+                            }
+                        }
+                    }
+                },
+                "soc": {
+                    "type": "integer",
+                    "description": "Second of century"
+                },
+                "stat": {
+                    "$ref": "#/$defs/c37118.stat"
+                },
+                "time_base": {
+                    "type": "integer",
+                    "description": "Time base of the fraction of second"
+                },
+                "time_quality": {
+                    "type": "integer",
+                    "description": "Message time quality"
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Version of the frame: 1 for 2005, 2 for 2011"
+                }
+            }
+        },
         "capture_file": {
             "type": "string"
         },
@@ -11641,6 +11895,53 @@
                 },
                 "will_delay_interval": {
                     "type": "integer"
+                }
+            }
+        },
+        "c37118.stat": {
+            "type": "object",
+            "description": "STAT word of a PMU: C37.118.2-2011 Table 7",
+            "additionalProperties": false,
+            "properties": {
+                "config_change": {
+                    "type": "boolean",
+                    "description": "Configuration change bit: the configuration will change"
+                },
+                "data_error": {
+                    "type": "string",
+                    "description": "Data error code: good, pmu_error, test_mode or pmu_error_do_not_use"
+                },
+                "data_modified": {
+                    "type": "boolean",
+                    "description": "Data modified bit"
+                },
+                "pmu_sync": {
+                    "type": "boolean",
+                    "description": "Whether the PMU is synchronized to its time source"
+                },
+                "sorting": {
+                    "type": "string",
+                    "description": "Data sorting: timestamp or arrival"
+                },
+                "time_quality": {
+                    "type": "integer",
+                    "description": "PMU time quality"
+                },
+                "trigger": {
+                    "type": "boolean",
+                    "description": "PMU trigger bit"
+                },
+                "trigger_reason": {
+                    "type": "integer",
+                    "description": "Trigger reason"
+                },
+                "unlocked_time": {
+                    "type": "integer",
+                    "description": "Unlocked time"
+                },
+                "value": {
+                    "type": "integer",
+                    "description": "The STAT word"
                 }
             }
         }

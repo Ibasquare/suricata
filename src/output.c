@@ -988,6 +988,8 @@ void OutputRegisterRootLoggers(void)
             ALPROTO_IEC104, (EveJsonSimpleTxLogFunc)SCIec104LoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(ALPROTO_MMS, (EveJsonSimpleTxLogFunc)SCMmsLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(
+            ALPROTO_C37118, (EveJsonSimpleTxLogFunc)SCC37118LoggerLog, NULL);
+    RegisterSimpleJsonApplayerLogger(
             ALPROTO_TEMPLATE, (EveJsonSimpleTxLogFunc)SCTemplateLoggerLog, NULL);
     RegisterSimpleJsonApplayerLogger(ALPROTO_RDP, (EveJsonSimpleTxLogFunc)SCRdpToJson, NULL);
     // special case : http2 is logged in http object
@@ -1244,6 +1246,10 @@ void OutputRegisterLoggers(void)
     /* MMS JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonMmsLog", "eve-log.mms",
             OutputJsonLogInitSub, ALPROTO_MMS, JsonGenericDirTxLogger, JsonLogThreadInit,
+            JsonLogThreadDeinit);
+    /* IEEE C37.118.2 JSON logger. */
+    OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonC37118Log", "eve-log.c37118",
+            OutputJsonLogInitSub, ALPROTO_C37118, JsonGenericDirTxLogger, JsonLogThreadInit,
             JsonLogThreadDeinit);
     /* Template JSON logger. */
     OutputRegisterTxSubModule(LOGGER_JSON_TX, "eve-log", "JsonTemplateLog", "eve-log.template",
