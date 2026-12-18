@@ -247,6 +247,8 @@ outputs:
             enabled: no
         - sv:
             enabled: no
+        - ptp:
+            enabled: no
         - ntp:
             enabled: no
         - snmp

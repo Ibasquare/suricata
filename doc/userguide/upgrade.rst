@@ -63,6 +63,10 @@ Major Changes
   They can be logged with the new ``sv`` EVE event type, disabled by
   default, and matched with the new ``sv.*`` keywords. See
   :doc:`rules/sv-keywords`.
+- PTP (IEEE 1588) packets on Ethernet, Ethernet type ``0x88F7``, are now
+  decoded instead of being counted as an unknown Ethernet type. They can
+  be logged with the new ``ptp`` EVE event type, disabled by default, and
+  matched with the new ``ptp.*`` keywords. See :doc:`rules/ptp-keywords`.
 - IEC 60870-5-104 protocol parser, logger and keywords are implemented. The
   parser is disabled by default. See :doc:`rules/iec104-keywords`.
 - MMS (ISO 9506) protocol parser, logger and keywords are implemented, with

@@ -3850,6 +3850,106 @@ A merging unit of the 9-2LE profile, its 4 currents and 4 voltages:
     ]
   }
 
+Event type: PTP
+---------------
+
+PTP (IEEE 1588) messages on Ethernet are logged one event per packet.
+See :doc:`../../rules/ptp-keywords` for the protocol.
+
+Fields
+~~~~~~
+
+* "src_mac", "dest_mac": source and destination MAC addresses
+* "message_type": type of the message, such as "sync", "follow_up",
+  "pdelay_req" or "announce", or "reserved"
+* "version", "minor_version": version of PTP, 2, and its minor version,
+  1 for IEEE 1588-2019
+* "length": length of the message
+* "domain": domain number
+* "major_sdo_id", "minor_sdo_id": standards organisation identifiers
+* "flags": the flags that are set, among "leap61", "leap59",
+  "current_utc_offset_valid", "ptp_timescale", "time_traceable",
+  "frequency_traceable", "synchronization_uncertain",
+  "alternate_master", "two_step", "unicast", "profile_specific_1",
+  "profile_specific_2" and "security"
+* "correction_ns": correction field in nanoseconds
+* "source_port_identity": "clock_identity" and "port_number" of the port
+  that sent the message
+* "sequence_id": sequence identifier
+* "log_message_interval": logarithm to base 2 of the mean interval
+  between messages
+* the timestamp of the message, with its "seconds" and "nanoseconds":
+  "origin_timestamp" (Sync, Delay_Req, Pdelay_Req, Announce),
+  "precise_origin_timestamp" (Follow_Up), "receive_timestamp"
+  (Delay_Resp), "request_receipt_timestamp" (Pdelay_Resp) or
+  "response_origin_timestamp" (Pdelay_Resp_Follow_Up)
+* "requesting_port_identity": port of the request that a Delay_Resp,
+  Pdelay_Resp or Pdelay_Resp_Follow_Up answers
+* for an Announce message, the grandmaster: "grandmaster_identity",
+  "priority1", "priority2", "clock_class", "clock_accuracy",
+  "offset_scaled_log_variance", "steps_removed", "time_source" (such as
+  "gnss", "alternate_profile" or "reserved"), and "current_utc_offset"
+* for Signaling and Management messages, "target_port_identity"; for
+  Management messages, "starting_boundary_hops", "boundary_hops" and
+  "action" ("get", "set", "response", "command" or "acknowledge")
+* "tlvs" (optional): the first 64 TLVs after the body, each with its
+  "type" when it is known, "type_code" and "length"; "management_id"
+  for a Management TLV; "management_error_id" and "management_id" for a
+  Management error status TLV; "organization_id" and
+  "organization_subtype" in hexadecimal for an organization extension
+  TLV
+* "tlv_count" (optional): the number of TLVs of the message, when it has
+  more than 64
+
+Only the header fields are logged when the body or the TLVs cannot be
+read.
+
+Example
+~~~~~~~
+
+An Announce message of a linuxptp grandmaster that announces a GNSS
+time source and clock class 6:
+
+::
+
+  "ptp": {
+    "src_mac": "02:1b:19:00:00:01",
+    "dest_mac": "01:1b:19:00:00:00",
+    "message_type": "announce",
+    "version": 2,
+    "minor_version": 1,
+    "length": 64,
+    "domain": 0,
+    "major_sdo_id": 0,
+    "minor_sdo_id": 0,
+    "flags": [
+      "current_utc_offset_valid",
+      "ptp_timescale",
+      "time_traceable",
+      "frequency_traceable"
+    ],
+    "correction_ns": 0,
+    "source_port_identity": {
+      "clock_identity": "02:1b:19:ff:fe:00:00:01",
+      "port_number": 1
+    },
+    "sequence_id": 0,
+    "log_message_interval": 0,
+    "origin_timestamp": {
+      "seconds": 0,
+      "nanoseconds": 0
+    },
+    "current_utc_offset": 37,
+    "grandmaster_identity": "02:1b:19:ff:fe:00:00:01",
+    "priority1": 128,
+    "priority2": 128,
+    "clock_class": 6,
+    "clock_accuracy": 33,
+    "offset_scaled_log_variance": 20061,
+    "steps_removed": 0,
+    "time_source": "gnss"
+  }
+
 Event type: POP3
 ----------------
 

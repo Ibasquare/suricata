@@ -384,6 +384,19 @@ YAML::
 The logger is disabled by default: a merging unit sends thousands of
 packets per second.
 
+PTP
+~~~
+
+PTP (IEEE 1588) packets on Ethernet are logged as one entry per packet.
+
+YAML::
+
+        - ptp:
+            enabled: no
+
+The logger is disabled by default: every clock of a domain sends
+several messages per second.
+
 Netflow
 ~~~~~~~
 
