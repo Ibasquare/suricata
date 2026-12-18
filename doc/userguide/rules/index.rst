@@ -25,6 +25,7 @@ Suricata Rules
    dhcp-keywords
    dnp3-keywords
    enip-keyword
+   iec104-keywords
    ftp-keywords
    kerberos-keywords
    smb-keywords

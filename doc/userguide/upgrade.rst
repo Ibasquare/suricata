@@ -58,6 +58,8 @@ Major Changes
   can be logged with the new ``goose`` EVE event type, disabled by
   default, and matched with the new ``goose.*`` keywords. See
   :doc:`rules/goose-keywords`.
+- IEC 60870-5-104 protocol parser, logger and keywords are implemented. The
+  parser is disabled by default. See :doc:`rules/iec104-keywords`.
 - ERSPAN Type III (GRE protocol type ``0x22EB``) is now decoded. Only
   Ethernet frames are supported; other frame types set the
   ``erspan.unsupported_encapsulation`` decoder event.

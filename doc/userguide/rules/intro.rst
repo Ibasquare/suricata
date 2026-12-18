@@ -111,6 +111,7 @@ you can pick from. These are:
 * modbus (disabled by default)
 * dnp3 (disabled by default)
 * enip (disabled by default)
+* iec104 (disabled by default)
 * nfs
 * ike
 * krb5

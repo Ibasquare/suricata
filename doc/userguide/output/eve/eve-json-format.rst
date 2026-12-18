@@ -3168,6 +3168,106 @@ Example of Modbus logging of a request and response:
     },
   }
 
+Event type: IEC104
+------------------
+
+One record is written for each IEC 60870-5-104 APDU, from the station
+that sent it.
+
+Fields
+~~~~~~
+
+* "length": The APDU length octet
+* "apci.type": The APDU format: "i", "s" or "u"
+* "apci.send_seq", "apci.recv_seq": The send and receive sequence numbers
+  of I-format APDUs; "recv_seq" only for S-format APDUs
+* "apci.function": The function of a U-format APDU, such as "startdt_act"
+  or "testfr_con"; "apci.control" holds the first control octet instead
+  when it is not a valid function
+* "asdu.type_id", "asdu.type": The type identification, as a number and
+  as its name, such as "C_SC_NA_1"
+* "asdu.sq": Whether the objects form a sequence of consecutive addresses
+* "asdu.num_objects": The number of information objects
+* "asdu.cot", "asdu.cause": The cause of transmission, as a number and
+  as a name, such as "activation_con"
+* "asdu.test", "asdu.negative": The test and negative confirmation bits
+* "asdu.originator": The originator address
+* "asdu.common_address": The common address of ASDU
+* "asdu.objects": The information objects. Each has its address, "ioa",
+  and one field per information element, named after the element:
+  "sp" and "dp" for single and double points, "normalized", "scaled"
+  and "float" for measured values and set-points, "counter", "sc", "dc"
+  and "rc" for commands with "select" and "qu", "qoi" for interrogations,
+  "time" for the CP56Time2a time tag, and so on. "quality" lists the
+  quality flags that are set, and "time_flags" those of the time tag.
+* "asdu.data": The information objects in hex, when their type is
+  unknown or not decoded
+* "invalid_data": The first octets of data that is not an APDU
+
+Examples
+~~~~~~~~
+
+A single command, the select step of a select-before-operate::
+
+  "iec104": {
+    "length": 14,
+    "apci": {
+      "type": "i",
+      "send_seq": 1,
+      "recv_seq": 6
+    },
+    "asdu": {
+      "type_id": 45,
+      "type": "C_SC_NA_1",
+      "sq": false,
+      "num_objects": 1,
+      "cot": 6,
+      "cause": "activation",
+      "test": false,
+      "negative": false,
+      "originator": 3,
+      "common_address": 1,
+      "objects": [
+        {
+          "ioa": 5000,
+          "sc": true,
+          "qu": 0,
+          "select": true
+        }
+      ]
+    }
+  }
+
+A measured value with a time tag, sent spontaneously::
+
+  "iec104": {
+    "length": 25,
+    "apci": {
+      "type": "i",
+      "send_seq": 12,
+      "recv_seq": 6
+    },
+    "asdu": {
+      "type_id": 36,
+      "type": "M_ME_TF_1",
+      "sq": false,
+      "num_objects": 1,
+      "cot": 3,
+      "cause": "spontaneous",
+      "test": false,
+      "negative": false,
+      "originator": 0,
+      "common_address": 1,
+      "objects": [
+        {
+          "ioa": 302,
+          "float": 50.01,
+          "time": "2026-12-17T10:00:09.500"
+        }
+      ]
+    }
+  }
+
 Event type: QUIC
 -----------------
 

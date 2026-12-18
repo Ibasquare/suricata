@@ -226,6 +226,7 @@ outputs:
             #md5: [body, subject]
 
         #- dnp3
+        #- iec104
         - websocket
         - ftp
         - ftp-data
