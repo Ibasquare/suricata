@@ -193,6 +193,7 @@
 #include "detect-udphdr.h"
 #include "detect-etherhdr.h"
 #include "detect-goose.h"
+#include "detect-sv.h"
 #include "detect-icmpv6hdr.h"
 #include "detect-icmpv6-mtu.h"
 #include "detect-ipv4hdr.h"
@@ -817,6 +818,7 @@ void SigTableSetup(void)
     DetectIPAddrBufferRegister();
     DetectEtherhdrRegister();
     DetectGooseRegister();
+    DetectSvRegister();
     DetectIpv4hdrRegister();
     DetectIpv6hdrRegister();
     DetectSipMethodRegister();

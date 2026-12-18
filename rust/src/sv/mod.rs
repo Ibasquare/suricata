@@ -19,6 +19,7 @@
 
 //! IEC 61850-9-2 Sampled Values, the frames of Ethernet type 0x88ba.
 
+pub mod detect;
 pub mod log;
 pub mod parser;
 pub mod sv;
