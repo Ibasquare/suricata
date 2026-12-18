@@ -22,6 +22,7 @@
 
 pub mod ber;
 pub mod cotp;
+pub mod detect;
 pub mod logger;
 pub mod mms;
 pub mod osi;
