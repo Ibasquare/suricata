@@ -109,9 +109,9 @@ pub mod krb;
 pub mod mdns;
 pub mod modbus;
 pub mod nfs;
+pub mod ptp;
 pub mod smb;
 pub mod sv;
-pub mod ptp;
 
 pub mod ike;
 pub mod snmp;
