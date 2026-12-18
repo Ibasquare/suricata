@@ -378,6 +378,7 @@ static int DetectSvTest01(void)
     ThreadVars tv;
     DecodeThreadVars dtv;
     memset(&tv, 0, sizeof(tv));
+    StatsThreadInit(&tv.stats);
     memset(&dtv, 0, sizeof(dtv));
 
     Packet *p = PacketGetFromAlloc();
@@ -423,6 +424,7 @@ static int DetectSvTest01(void)
 
     DetectEngineThreadCtxDeinit(&tv, (void *)det_ctx);
     DetectEngineCtxFree(de_ctx);
+    StatsThreadCleanup(&tv.stats);
     PacketFree(p);
     PASS;
 }

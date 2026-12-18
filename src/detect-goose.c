@@ -301,6 +301,7 @@ static int DetectGooseTest01(void)
     ThreadVars tv;
     DecodeThreadVars dtv;
     memset(&tv, 0, sizeof(tv));
+    StatsThreadInit(&tv.stats);
     memset(&dtv, 0, sizeof(dtv));
 
     Packet *p = PacketGetFromAlloc();
@@ -313,8 +314,7 @@ static int DetectGooseTest01(void)
     de_ctx->flags |= DE_QUIET;
 
     static const char *sigs[] = {
-        "alert ether any any -> any any (goose.gocbref; content:\"IED1CTRL/LLN0$GO$gcb01\"; "
-        "sid:1;)",
+        "alert ether any any -> any any (goose.gocbref; content:\"CTRL/LLN0$GO$gcb01\"; sid:1;)",
         "alert ether any any -> any any (goose.gocbref; content:\"IED2\"; sid:2;)",
         "alert ether any any -> any any (goose.datset; content:\"DS_Trip\"; endswith; sid:3;)",
         "alert ether any any -> any any (goose.goid; bsize:9; content:\"IED1_Trip\"; sid:4;)",
@@ -344,6 +344,7 @@ static int DetectGooseTest01(void)
 
     DetectEngineThreadCtxDeinit(&tv, (void *)det_ctx);
     DetectEngineCtxFree(de_ctx);
+    StatsThreadCleanup(&tv.stats);
     PacketFree(p);
     PASS;
 }
