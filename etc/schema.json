@@ -10079,6 +10079,173 @@
         "suricata_version": {
             "type": "string"
         },
+        "sv": {
+            "type": "object",
+            "description": "IEC 61850-9-2 Sampled Values frame",
+            "additionalProperties": false,
+            "properties": {
+                "appid": {
+                    "type": "integer",
+                    "description": "Application identifier of the header",
+                    "suricata": {
+                        "keywords": [
+                            "sv.appid"
+                        ]
+                    }
+                },
+                "asdu": {
+                    "type": "array",
+                    "description": "ASDUs of the frame, up to the first that is not valid",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "confrev": {
+                                "type": "integer",
+                                "description": "Configuration revision of the data set",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.confrev"
+                                    ]
+                                }
+                            },
+                            "data": {
+                                "type": "string",
+                                "description": "Values of the data set in hex, when they are not pairs of 32 bit values and qualities"
+                            },
+                            "datset": {
+                                "type": "string",
+                                "description": "Reference of the data set",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.datset"
+                                    ]
+                                }
+                            },
+                            "gmidentity": {
+                                "type": "string",
+                                "description": "Identity of the grandmaster clock the merging unit is synchronised to (EUI-64)"
+                            },
+                            "refrtm": {
+                                "type": "string",
+                                "description": "Refresh time of the buffer"
+                            },
+                            "samples": {
+                                "type": "array",
+                                "description": "Values of the data set, each with its quality",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "quality": {
+                                            "type": "array",
+                                            "description": "Quality flags that are set",
+                                            "items": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "overflow",
+                                                    "out_of_range",
+                                                    "bad_reference",
+                                                    "oscillatory",
+                                                    "failure",
+                                                    "old_data",
+                                                    "inconsistent",
+                                                    "inaccurate",
+                                                    "substituted",
+                                                    "test",
+                                                    "operator_blocked",
+                                                    "derived"
+                                                ]
+                                            }
+                                        },
+                                        "validity": {
+                                            "type": "string",
+                                            "description": "Validity of the value, when it is not good",
+                                            "enum": [
+                                                "invalid",
+                                                "questionable"
+                                            ]
+                                        },
+                                        "value": {
+                                            "type": "integer",
+                                            "description": "Value, a 32 bit integer"
+                                        }
+                                    }
+                                }
+                            },
+                            "smpcnt": {
+                                "type": "integer",
+                                "description": "Sample counter",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.smpcnt"
+                                    ]
+                                }
+                            },
+                            "smpmod": {
+                                "type": "integer",
+                                "description": "Sampling mode: 0 samples per nominal period, 1 samples per second, 2 seconds per sample"
+                            },
+                            "smprate": {
+                                "type": "integer",
+                                "description": "Sample rate"
+                            },
+                            "smpsynch": {
+                                "type": "integer",
+                                "description": "Synchronisation of the samples: 0 none, 1 local, 2 global, or the identity of a time source",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.smpsynch"
+                                    ]
+                                }
+                            },
+                            "svid": {
+                                "type": "string",
+                                "description": "Identifier of the sampled value control block",
+                                "suricata": {
+                                    "keywords": [
+                                        "sv.svid"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "dest_mac": {
+                    "type": "string",
+                    "description": "Destination MAC address"
+                },
+                "header_simulation": {
+                    "type": "boolean",
+                    "description": "Simulation bit of Reserved 1 in the header"
+                },
+                "length": {
+                    "type": "integer",
+                    "description": "Length of the header and the PDU"
+                },
+                "num_asdu": {
+                    "type": "integer",
+                    "description": "Number of ASDUs the frame announces (noASDU)",
+                    "suricata": {
+                        "keywords": [
+                            "sv.num_asdu"
+                        ]
+                    }
+                },
+                "reserved1": {
+                    "type": "integer",
+                    "description": "Reserved 1 field of the header"
+                },
+                "reserved2": {
+                    "type": "integer",
+                    "description": "Reserved 2 field of the header"
+                },
+                "src_mac": {
+                    "type": "string",
+                    "description": "Source MAC address of the merging unit"
+                }
+            }
+        },
         "tc_progress": {
             "type": "string"
         },
