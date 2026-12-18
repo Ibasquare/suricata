@@ -184,4 +184,11 @@ alert pkthdr any any -> any any (msg:"SURICATA SV invalid length"; decode-event:
 alert pkthdr any any -> any any (msg:"SURICATA SV invalid PDU"; decode-event:sv.invalid_pdu; classtype:protocol-command-decode; sid:2200140; rev:1;)
 alert pkthdr any any -> any any (msg:"SURICATA SV ASDU count mismatch"; decode-event:sv.asdu_count_mismatch; classtype:protocol-command-decode; sid:2200141; rev:1;)
 
-# next sid is 2200142
+# PTP
+alert pkthdr any any -> any any (msg:"SURICATA PTP packet too small"; decode-event:ptp.pkt_too_small; classtype:protocol-command-decode; sid:2200142; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA PTP invalid length"; decode-event:ptp.invalid_length; classtype:protocol-command-decode; sid:2200143; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA PTP unsupported version"; decode-event:ptp.unsupported_version; classtype:protocol-command-decode; sid:2200144; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA PTP unknown message type"; decode-event:ptp.unknown_message_type; classtype:protocol-command-decode; sid:2200145; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA PTP invalid message"; decode-event:ptp.invalid_message; classtype:protocol-command-decode; sid:2200146; rev:1;)
+
+# next sid is 2200147

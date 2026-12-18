@@ -298,6 +298,11 @@ const uint8_t *SCPacketGetL3(const Packet *p, uint32_t *len)
             *len = SCNtohs(svh->length);
             return (const uint8_t *)svh;
         }
+        case PACKET_L3_PTP: {
+            const PTPHdr *ptph = PacketGetPTP(p);
+            *len = SCNtohs(ptph->length);
+            return (const uint8_t *)ptph;
+        }
         case PACKET_L3_UNKNOWN:
             break;
     }

@@ -66,6 +66,7 @@ noinst_HEADERS = \
 	decode-arp.h \
 	decode-goose.h \
 	decode-sv.h \
+	decode-ptp.h \
 	decode-chdlc.h \
 	decode-erspan.h \
 	decode-esp.h \
@@ -646,6 +647,7 @@ libsuricata_c_a_SOURCES = \
 	decode-arp.c \
 	decode-goose.c \
 	decode-sv.c \
+	decode-ptp.c \
 	decode-chdlc.c \
 	decode-erspan.c \
 	decode-esp.c \

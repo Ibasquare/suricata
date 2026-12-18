@@ -257,6 +257,13 @@ enum {
     SV_INVALID_PDU,         /**< sv pdu is not a valid savPdu */
     SV_ASDU_COUNT_MISMATCH, /**< sv noASDU differs from the ASDUs sent */
 
+    /* PTP EVENTS */
+    PTP_PKT_TOO_SMALL,        /**< ptp packet smaller than its header */
+    PTP_INVALID_LENGTH,       /**< ptp length smaller than its header or past the packet */
+    PTP_UNSUPPORTED_VERSION,  /**< ptp version is not 2 */
+    PTP_UNKNOWN_MESSAGE_TYPE, /**< ptp message type is reserved */
+    PTP_INVALID_MESSAGE,      /**< ptp body or tlvs cannot be read */
+
     /* generic events */
     GENERIC_TOO_MANY_LAYERS,
 

@@ -54,6 +54,7 @@
 #define ETHERNET_TYPE_VNTAG 0x8926 /* 802.1Qbh */
 #define ETHERNET_TYPE_GOOSE 0x88B8 /* IEC 61850-8-1 GOOSE */
 #define ETHERNET_TYPE_SV    0x88BA /* IEC 61850-9-2 Sampled Values */
+#define ETHERNET_TYPE_PTP   0x88F7 /* IEEE 1588 PTP */
 
 typedef struct EthernetHdr_ {
     uint8_t eth_dst[6];

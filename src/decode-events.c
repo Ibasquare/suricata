@@ -708,6 +708,28 @@ const struct DecodeEvents_ DEvents[] = {
             SV_ASDU_COUNT_MISMATCH,
     },
 
+    /* PTP EVENTS */
+    {
+            "decoder.ptp.pkt_too_small",
+            PTP_PKT_TOO_SMALL,
+    },
+    {
+            "decoder.ptp.invalid_length",
+            PTP_INVALID_LENGTH,
+    },
+    {
+            "decoder.ptp.unsupported_version",
+            PTP_UNSUPPORTED_VERSION,
+    },
+    {
+            "decoder.ptp.unknown_message_type",
+            PTP_UNKNOWN_MESSAGE_TYPE,
+    },
+    {
+            "decoder.ptp.invalid_message",
+            PTP_INVALID_MESSAGE,
+    },
+
     /* GENERIC EVENTS */
     {
             "decoder.too_many_layers",

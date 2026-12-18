@@ -161,6 +161,7 @@ static void RegisterUnittests(void)
     DecodeEthernetRegisterTests();
     DecodeGOOSERegisterTests();
     DecodeSVRegisterTests();
+    DecodePTPRegisterTests();
     DecodeCHDLCRegisterTests();
     DecodePPPRegisterTests();
     DecodeVLANRegisterTests();

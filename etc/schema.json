@@ -9243,6 +9243,32 @@
                                         }
                                     }
                                 },
+                                "ptp": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "invalid_length": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets with a message length smaller than the header or past the end of the packet"
+                                        },
+                                        "invalid_message": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets with a body or TLVs that cannot be read"
+                                        },
+                                        "pkt_too_small": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets too small for the header"
+                                        },
+                                        "unknown_message_type": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets with a reserved message type"
+                                        },
+                                        "unsupported_version": {
+                                            "type": "integer",
+                                            "description": "Number of PTP packets with a version other than 2"
+                                        }
+                                    }
+                                },
                                 "sctp": {
                                     "type": "object",
                                     "additionalProperties": false,
@@ -9495,6 +9521,10 @@
                         "pppoe": {
                             "type": "integer",
                             "description": "Number of PPPOE packets decoded"
+                        },
+                        "ptp": {
+                            "type": "integer",
+                            "description": "Number of PTP packets decoded"
                         },
                         "raw": {
                             "type": "integer",
