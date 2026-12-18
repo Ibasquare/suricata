@@ -129,6 +129,7 @@ pub mod iec104;
 pub mod ldap;
 pub mod lzma;
 pub mod mime;
+pub mod mms;
 pub mod mqtt;
 pub mod ntp;
 pub mod pgsql;

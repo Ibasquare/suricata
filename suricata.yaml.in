@@ -1313,6 +1313,17 @@ app-layer:
       # Maximum number of APDUs waiting to be inspected and logged.
       #max-tx: 256
 
+    # MMS (ISO 9506) over TPKT and COTP, as used by IEC 61850 and
+    # TASE.2 (ICCP)
+    mms:
+      enabled: no
+      detection-ports:
+        dp: 102
+      # Maximum number of PDUs waiting to be inspected and logged.
+      #max-tx: 256
+      # Largest TSDU reassembled from COTP data TPDUs, in octets.
+      #max-tsdu-size: 131072
+
     ntp:
       enabled: yes
 

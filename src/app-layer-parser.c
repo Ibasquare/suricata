@@ -2051,6 +2051,7 @@ void AppLayerParserRegisterProtocolParsers(void)
     SCRegisterLdapUdpParser();
     SCRegisterMdnsParser();
     SCRegisterIec104Parser();
+    SCRegisterMmsParser();
     SCRegisterTemplateParser();
     SCRfbRegisterParser();
     SCMqttRegisterParser();

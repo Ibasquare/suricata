@@ -1,0 +1,12 @@
+# MMS app-layer event rules.
+#
+# SIDs fall in the 2246000+ range. See rules/README.md
+
+alert mms any any -> any any (msg:"SURICATA MMS invalid TPKT"; app-layer-event:mms.invalid_tpkt; classtype:protocol-command-decode; sid:2246000; rev:1;)
+alert mms any any -> any any (msg:"SURICATA MMS invalid COTP TPDU"; app-layer-event:mms.invalid_tpdu; classtype:protocol-command-decode; sid:2246001; rev:1;)
+alert mms any any -> any any (msg:"SURICATA MMS invalid session SPDU"; app-layer-event:mms.invalid_spdu; classtype:protocol-command-decode; sid:2246002; rev:1;)
+alert mms any any -> any any (msg:"SURICATA MMS invalid presentation PPDU"; app-layer-event:mms.invalid_ppdu; classtype:protocol-command-decode; sid:2246003; rev:1;)
+alert mms any any -> any any (msg:"SURICATA MMS invalid PDU"; app-layer-event:mms.invalid_pdu; classtype:protocol-command-decode; sid:2246004; rev:1;)
+alert mms any any -> any any (msg:"SURICATA MMS malformed PDU"; app-layer-event:mms.malformed_pdu; classtype:protocol-command-decode; sid:2246005; rev:1;)
+alert mms any any -> any any (msg:"SURICATA MMS TSDU too large"; app-layer-event:mms.tsdu_too_large; classtype:protocol-command-decode; sid:2246006; rev:1;)
+alert mms any any -> any any (msg:"SURICATA MMS too many transactions"; app-layer-event:mms.too_many_transactions; classtype:protocol-command-decode; sid:2246007; rev:1;)

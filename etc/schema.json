@@ -7257,6 +7257,10 @@
                                     "description": "Errors encountered parsing mDNS",
                                     "$ref": "#/$defs/stats_applayer_error"
                                 },
+                                "mms": {
+                                    "description": "Errors encountered parsing MMS protocol",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
                                 "modbus": {
                                     "description": "Errors encountered parsing Modbus protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
@@ -7452,6 +7456,10 @@
                                     "description": "Number of flows for mDNS",
                                     "type": "integer"
                                 },
+                                "mms": {
+                                    "type": "integer",
+                                    "description": "Number of flows for MMS protocol"
+                                },
                                 "modbus": {
                                     "type": "integer",
                                     "description": "Number of flows for Modbus protocol"
@@ -7634,6 +7642,10 @@
                                 "mdns": {
                                     "description": "Number of transactions for mDNS",
                                     "type": "integer"
+                                },
+                                "mms": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for MMS protocol"
                                 },
                                 "modbus": {
                                     "type": "integer",

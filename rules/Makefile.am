@@ -18,6 +18,7 @@ ipsec-events.rules \
 kerberos-events.rules \
 ldap-events.rules \
 mdns-events.rules \
+mms-events.rules \
 modbus-events.rules \
 mqtt-events.rules \
 nfs-events.rules \
