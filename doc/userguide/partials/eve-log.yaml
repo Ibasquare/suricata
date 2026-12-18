@@ -227,6 +227,7 @@ outputs:
 
         #- dnp3
         #- iec104
+        #- mms
         - websocket
         - ftp
         - ftp-data

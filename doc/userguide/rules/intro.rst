@@ -112,6 +112,7 @@ you can pick from. These are:
 * dnp3 (disabled by default)
 * enip (disabled by default)
 * iec104 (disabled by default)
+* mms (disabled by default)
 * nfs
 * ike
 * krb5

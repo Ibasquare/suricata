@@ -3268,6 +3268,137 @@ A measured value with a time tag, sent spontaneously::
     }
   }
 
+Event type: MMS
+---------------
+
+One record is written for each MMS PDU, and for each connection event
+of the OSI layers below it: COTP connection TPDUs and the session SPDUs
+that set up or clear the association. Each record comes from the side
+that sent it.
+
+Fields
+~~~~~~
+
+* "cotp.type": The COTP TPDU: "cr", "cc", "dr", "dc" or "er"
+* "cotp.dst_ref", "cotp.src_ref", "cotp.class": The references and the
+  transport class of a connection TPDU
+* "cotp.calling_tsap", "cotp.called_tsap": The transport selectors, in
+  hex
+* "cotp.tpdu_size": The largest TPDU size proposed or accepted, in octets
+* "cotp.reason", "cotp.cause": The reason of a disconnect request and
+  the cause of an error TPDU
+* "session.type": The session SPDU of a connection event: "connect",
+  "accept", "refuse", "finish", "disconnect", "abort" and so on
+* "session.reason": The reason of a refuse SPDU
+* "presentation": The calling, called and responding presentation
+  selectors, in hex
+* "acse.type": The ACSE APDU: "aarq", "aare", "rlrq", "rlre" or "abrt"
+* "acse.application_context": The application context, "1.0.9506.2.3"
+  for MMS
+* "acse.called_ap_title", "acse.calling_ap_title",
+  "acse.responding_ap_title": The AP titles, as object identifiers
+* "acse.called_ae_qualifier", "acse.calling_ae_qualifier",
+  "acse.responding_ae_qualifier": The AE qualifiers
+* "acse.mechanism_name": The authentication mechanism
+* "acse.authentication": Whether the association request or response
+  sent an authentication value. The value itself, a password with the
+  mechanism of ISO/IEC 8650-1, is never logged
+* "acse.result": The result of an association response: "accepted",
+  "rejected_permanent" or "rejected_transient"
+* "acse.reason": The reason of a release request or response, or the
+  source of an abort
+* "pdu_type": The MMS PDU, such as "confirmed_request",
+  "unconfirmed" or "initiate_response"
+* "invoke_id": The invoke ID of a confirmed service or of a cancel
+* "service": The confirmed or unconfirmed service, such as "read",
+  "write", "get_name_list" or "information_report"
+* "variables", "variable_lists": The named variables and variable lists
+  of the PDU. Each is an object with "domain" and "item" for a
+  domain-specific name, "vmd" or "aa" for a VMD-specific or
+  association-specific name
+* "data": The values of a write request
+* "results": The results of a read response or the values of an
+  information report. Each is a value, as an object whose key is its
+  type, as for GOOSE, or a "failure" with the data access error
+* "write_results": The result of each write: "success" or the data
+  access error
+* "object_class", "object_scope", "scope_domain", "continue_after": The
+  request of a name list
+* "identifiers", "more_follows": The response of a name list
+* "vendor", "model", "revision": The response of an identify
+* "file_names": The file names of a file service request, or of a file
+  directory response
+* "initiate": The parameters of an initiate request or response:
+  "local_detail" (the largest PDU size), "max_serv_outstanding_calling",
+  "max_serv_outstanding_called", "nesting_level" and "version"
+* "error.class", "error.code": The service error of an error PDU
+* "reject.pdu", "reject.code": The type of PDU a reject refers to, and
+  the reason
+* "application": The application of the association, "iec61850" or
+  "tase2", once the names of its objects have shown it
+* "invalid_data": The first octets, in hex, of data that could not be
+  read, with the event that reports it
+
+Examples
+~~~~~~~~
+
+The association request of an IEC 61850 client::
+
+  "mms": {
+    "session": {
+      "type": "connect"
+    },
+    "presentation": {
+      "calling_selector": "00000001",
+      "called_selector": "00000001"
+    },
+    "acse": {
+      "type": "aarq",
+      "application_context": "1.0.9506.2.3",
+      "called_ap_title": "1.1.1.999.1",
+      "calling_ap_title": "1.1.1.999",
+      "called_ae_qualifier": 12,
+      "calling_ae_qualifier": 12,
+      "authentication": false
+    },
+    "pdu_type": "initiate_request",
+    "initiate": {
+      "local_detail": 65000,
+      "max_serv_outstanding_calling": 5,
+      "max_serv_outstanding_called": 5,
+      "nesting_level": 10,
+      "version": 1
+    }
+  }
+
+The operate step of an IEC 61850 control, a write of the ``Oper``
+attribute of a controllable point::
+
+  "mms": {
+    "pdu_type": "confirmed_request",
+    "invoke_id": 3,
+    "service": "write",
+    "variables": [
+      {
+        "domain": "simpleIOGenericIO",
+        "item": "GGIO1$CO$SPCSO1$Oper"
+      }
+    ],
+    "data": [
+      {
+        "structure": [
+          {"boolean": true},
+          {"structure": [{"integer": 3}, {"octet_string": ""}]},
+          {"unsigned": 1},
+          {"utc_time": "2026-12-18T13:46:43.018999+0000"},
+          {"boolean": false},
+          {"bit_string": "00"}
+        ]
+      }
+    ],
+    "application": "iec61850"
+  }
+
 Event type: QUIC
 -----------------
 

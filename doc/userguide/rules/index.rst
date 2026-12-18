@@ -26,6 +26,7 @@ Suricata Rules
    dnp3-keywords
    enip-keyword
    iec104-keywords
+   mms-keywords
    ftp-keywords
    kerberos-keywords
    smb-keywords

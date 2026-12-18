@@ -65,6 +65,10 @@ Major Changes
   :doc:`rules/sv-keywords`.
 - IEC 60870-5-104 protocol parser, logger and keywords are implemented. The
   parser is disabled by default. See :doc:`rules/iec104-keywords`.
+- MMS (ISO 9506) protocol parser, logger and keywords are implemented, with
+  the TPKT, COTP, session, presentation and ACSE layers below it. The
+  parser recognises the associations of IEC 61850 and TASE.2 (ICCP) and is
+  disabled by default. See :doc:`rules/mms-keywords`.
 - ERSPAN Type III (GRE protocol type ``0x22EB``) is now decoded. Only
   Ethernet frames are supported; other frame types set the
   ``erspan.unsupported_encapsulation`` decoder event.
