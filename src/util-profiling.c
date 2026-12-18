@@ -1291,6 +1291,7 @@ const char *PacketProfileLoggerIdToString(LoggerId id)
         CASE_CODE(LOGGER_JSON_ARP);
         CASE_CODE(LOGGER_JSON_GOOSE);
         CASE_CODE(LOGGER_JSON_SV);
+        CASE_CODE(LOGGER_JSON_PTP);
         CASE_CODE(LOGGER_USER);
 
         case LOGGER_SIZE:

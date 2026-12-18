@@ -6868,6 +6868,323 @@
         "proto": {
             "type": "string"
         },
+        "ptp": {
+            "type": "object",
+            "description": "PTP (IEEE 1588) message on Ethernet",
+            "additionalProperties": false,
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "Action of a Management message"
+                },
+                "boundary_hops": {
+                    "type": "integer",
+                    "description": "Boundary hops left of a Management message"
+                },
+                "clock_accuracy": {
+                    "type": "integer",
+                    "description": "Clock accuracy of the grandmaster, from an Announce message"
+                },
+                "clock_class": {
+                    "type": "integer",
+                    "description": "Clock class of the grandmaster, from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.clock_class"
+                        ]
+                    }
+                },
+                "correction_ns": {
+                    "type": "number",
+                    "description": "Correction field in nanoseconds"
+                },
+                "current_utc_offset": {
+                    "type": "integer",
+                    "description": "Offset between TAI and UTC in seconds, from an Announce message"
+                },
+                "dest_mac": {
+                    "type": "string",
+                    "description": "Destination MAC address"
+                },
+                "domain": {
+                    "type": "integer",
+                    "description": "Domain number",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.domain"
+                        ]
+                    }
+                },
+                "flags": {
+                    "type": "array",
+                    "description": "Flags that are set",
+                    "items": {
+                        "type": "string"
+                    },
+                    "suricata": {
+                        "keywords": [
+                            "ptp.flags"
+                        ]
+                    }
+                },
+                "grandmaster_identity": {
+                    "type": "string",
+                    "description": "Clock identity of the grandmaster (EUI-64), from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.grandmaster_identity"
+                        ]
+                    }
+                },
+                "length": {
+                    "type": "integer",
+                    "description": "Length of the message"
+                },
+                "log_message_interval": {
+                    "type": "integer",
+                    "description": "Logarithm to base 2 of the mean interval between messages"
+                },
+                "major_sdo_id": {
+                    "type": "integer",
+                    "description": "Major standards organisation identifier (transportSpecific in IEEE 1588-2008)"
+                },
+                "message_type": {
+                    "type": "string",
+                    "description": "Message type",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.message_type"
+                        ]
+                    }
+                },
+                "minor_sdo_id": {
+                    "type": "integer",
+                    "description": "Minor standards organisation identifier"
+                },
+                "minor_version": {
+                    "type": "integer",
+                    "description": "Minor version of PTP"
+                },
+                "offset_scaled_log_variance": {
+                    "type": "integer",
+                    "description": "Offset scaled log variance of the grandmaster, from an Announce message"
+                },
+                "origin_timestamp": {
+                    "type": "object",
+                    "description": "Origin timestamp of a Sync, Delay_Req, Pdelay_Req or Announce message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "precise_origin_timestamp": {
+                    "type": "object",
+                    "description": "Precise origin timestamp of a Follow_Up message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "priority1": {
+                    "type": "integer",
+                    "description": "Priority 1 of the grandmaster, from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.priority1"
+                        ]
+                    }
+                },
+                "priority2": {
+                    "type": "integer",
+                    "description": "Priority 2 of the grandmaster, from an Announce message"
+                },
+                "receive_timestamp": {
+                    "type": "object",
+                    "description": "Receive timestamp of a Delay_Resp message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "request_receipt_timestamp": {
+                    "type": "object",
+                    "description": "Request receipt timestamp of a Pdelay_Resp message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "requesting_port_identity": {
+                    "type": "object",
+                    "description": "Port of the request a response answers",
+                    "additionalProperties": false,
+                    "properties": {
+                        "clock_identity": {
+                            "type": "string",
+                            "description": "Clock identity (EUI-64)"
+                        },
+                        "port_number": {
+                            "type": "integer",
+                            "description": "Port number"
+                        }
+                    }
+                },
+                "response_origin_timestamp": {
+                    "type": "object",
+                    "description": "Response origin timestamp of a Pdelay_Resp_Follow_Up message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "nanoseconds": {
+                            "type": "integer",
+                            "description": "Nanoseconds of the timestamp"
+                        },
+                        "seconds": {
+                            "type": "integer",
+                            "description": "Seconds of the timestamp, on the timescale of the domain"
+                        }
+                    }
+                },
+                "sequence_id": {
+                    "type": "integer",
+                    "description": "Sequence identifier"
+                },
+                "source_port_identity": {
+                    "type": "object",
+                    "description": "Port that sent the message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "clock_identity": {
+                            "type": "string",
+                            "description": "Clock identity (EUI-64)",
+                            "suricata": {
+                                "keywords": [
+                                    "ptp.clock_identity"
+                                ]
+                            }
+                        },
+                        "port_number": {
+                            "type": "integer",
+                            "description": "Port number"
+                        }
+                    }
+                },
+                "src_mac": {
+                    "type": "string",
+                    "description": "Source MAC address"
+                },
+                "starting_boundary_hops": {
+                    "type": "integer",
+                    "description": "Boundary hops a Management message started with"
+                },
+                "steps_removed": {
+                    "type": "integer",
+                    "description": "Steps removed from the grandmaster, from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.steps_removed"
+                        ]
+                    }
+                },
+                "target_port_identity": {
+                    "type": "object",
+                    "description": "Target port of a Signaling or Management message",
+                    "additionalProperties": false,
+                    "properties": {
+                        "clock_identity": {
+                            "type": "string",
+                            "description": "Clock identity (EUI-64)"
+                        },
+                        "port_number": {
+                            "type": "integer",
+                            "description": "Port number"
+                        }
+                    }
+                },
+                "time_source": {
+                    "type": "string",
+                    "description": "Time source of the grandmaster, from an Announce message",
+                    "suricata": {
+                        "keywords": [
+                            "ptp.time_source"
+                        ]
+                    }
+                },
+                "tlv_count": {
+                    "type": "integer",
+                    "description": "Number of TLVs of the message, when it has more than are logged"
+                },
+                "tlvs": {
+                    "type": "array",
+                    "description": "TLVs after the body of the message, up to 64",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "length": {
+                                "type": "integer",
+                                "description": "Length of the value of the TLV"
+                            },
+                            "management_error_id": {
+                                "type": "integer",
+                                "description": "Error identifier of a Management error status TLV"
+                            },
+                            "management_id": {
+                                "type": "integer",
+                                "description": "Management identifier of a Management or Management error status TLV"
+                            },
+                            "organization_id": {
+                                "type": "string",
+                                "description": "Organization identifier of an organization extension TLV, in hex"
+                            },
+                            "organization_subtype": {
+                                "type": "string",
+                                "description": "Organization subtype of an organization extension TLV, in hex"
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Type of the TLV, when it is known"
+                            },
+                            "type_code": {
+                                "type": "integer",
+                                "description": "Type of the TLV as a number"
+                            }
+                        }
+                    }
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Version of PTP"
+                }
+            }
+        },
         "quic": {
             "type": "object",
             "additionalProperties": false,

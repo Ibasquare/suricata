@@ -357,6 +357,8 @@ outputs:
             enabled: no        # Many events can be logged. Disabled by default
         - sv:
             enabled: no        # Thousands of events per second and stream. Disabled by default
+        - ptp:
+            enabled: no        # Several events per second and clock. Disabled by default
         - dhcp:
             enabled: yes
             # When extended mode is on, all DHCP messages are logged

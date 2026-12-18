@@ -360,6 +360,7 @@ noinst_HEADERS = \
 	output-json-arp.h \
 	output-json-goose.h \
 	output-json-sv.h \
+	output-json-ptp.h \
 	output-json-dcerpc.h \
 	output-json-dhcp.h \
 	output-json-dnp3-objects.h \
@@ -938,6 +939,7 @@ libsuricata_c_a_SOURCES = \
 	output-json-arp.c \
 	output-json-goose.c \
 	output-json-sv.c \
+	output-json-ptp.c \
 	output-json-common.c \
 	output-json-dcerpc.c \
 	output-json-dhcp.c \

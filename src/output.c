@@ -83,6 +83,7 @@
 #include "output-json-arp.h"
 #include "output-json-goose.h"
 #include "output-json-sv.h"
+#include "output-json-ptp.h"
 #include "output-json-llmnr.h"
 
 typedef struct RootLogger_ {
@@ -1277,6 +1278,8 @@ void OutputRegisterLoggers(void)
     JsonGooseLogRegister();
     /* Sampled Values JSON logger */
     JsonSvLogRegister();
+    /* PTP JSON logger */
+    JsonPtpLogRegister();
     /* LLMNR JSON logger */
     JsonLLMNRLogRegister();
     /* IMAP JSON logger. */
