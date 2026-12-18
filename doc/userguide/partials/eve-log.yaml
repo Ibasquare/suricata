@@ -243,6 +243,8 @@ outputs:
             enabled: no
         - goose:
             enabled: no
+        - sv:
+            enabled: no
         - ntp:
             enabled: no
         - snmp

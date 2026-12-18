@@ -58,6 +58,11 @@ Major Changes
   can be logged with the new ``goose`` EVE event type, disabled by
   default, and matched with the new ``goose.*`` keywords. See
   :doc:`rules/goose-keywords`.
+- IEC 61850-9-2 Sampled Values packets, Ethernet type ``0x88BA``, are
+  now decoded instead of being counted as an unknown Ethernet type.
+  They can be logged with the new ``sv`` EVE event type, disabled by
+  default, and matched with the new ``sv.*`` keywords. See
+  :doc:`rules/sv-keywords`.
 - IEC 60870-5-104 protocol parser, logger and keywords are implemented. The
   parser is disabled by default. See :doc:`rules/iec104-keywords`.
 - ERSPAN Type III (GRE protocol type ``0x22EB``) is now decoded. Only

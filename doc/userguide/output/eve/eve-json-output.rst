@@ -370,6 +370,20 @@ YAML::
 The logger is disabled by default: every publisher sends a message at
 least once per second, and many in a burst when its state changes.
 
+Sampled Values
+~~~~~~~~~~~~~~
+
+IEC 61850-9-2 Sampled Values packets are logged as one entry per
+packet.
+
+YAML::
+
+        - sv:
+            enabled: no
+
+The logger is disabled by default: a merging unit sends thousands of
+packets per second.
+
 Netflow
 ~~~~~~~
 

@@ -3504,6 +3504,85 @@ A protection relay that reports a trip:
     ]
   }
 
+Event type: SV
+--------------
+
+Sampled Values (IEC 61850-9-2) frames are logged one event per packet.
+See :doc:`../../rules/sv-keywords` for the protocol.
+
+Fields
+~~~~~~
+
+* "src_mac": source MAC address, which identifies the merging unit
+* "dest_mac": destination MAC address, usually a multicast address
+* "appid": application identifier of the header
+* "length": length of the header and the PDU
+* "header_simulation": simulation bit of Reserved 1 in the header
+* "reserved1", "reserved2": the reserved fields of the header
+* "num_asdu": number of ASDUs the frame announces (``noASDU``)
+* "asdu": the ASDUs of the frame, up to the first that is not valid,
+  each with:
+
+  * "svid": identifier of the sampled value control block
+  * "datset" (optional): reference of the data set
+  * "smpcnt": sample counter
+  * "confrev": configuration revision of the data set
+  * "refrtm" (optional): refresh time of the buffer
+  * "smpsynch" (optional): synchronisation of the samples: 0 none,
+    1 local clock, 2 global clock, or the identifier of a time source
+  * "smprate" (optional): sample rate
+  * "smpmod" (optional): unit of "smprate": 0 samples per nominal
+    period, 1 samples per second, 2 seconds per sample
+  * "gmidentity" (optional): identity of the grandmaster clock the
+    merging unit is synchronised to
+  * "samples": the values of the data set when they are pairs of a
+    32-bit value and a 32-bit quality, as in the 9-2LE profile. Each
+    sample has its "value", its "validity" when it is "invalid" or
+    "questionable", and in "quality" the quality flags that are set:
+    "overflow", "out_of_range", "bad_reference", "oscillatory",
+    "failure", "old_data", "inconsistent", "inaccurate", "substituted",
+    "test", "operator_blocked" and "derived"
+  * "data": the values of the data set in hexadecimal, for other data
+    sets
+
+Only the header fields are logged when the PDU is not valid.
+
+Example
+~~~~~~~
+
+A merging unit of the 9-2LE profile, its 4 currents and 4 voltages:
+
+::
+
+  "sv": {
+    "src_mac": "02:30:a7:00:00:02",
+    "dest_mac": "01:0c:cd:04:00:01",
+    "appid": 16384,
+    "length": 102,
+    "header_simulation": false,
+    "reserved1": 0,
+    "reserved2": 0,
+    "num_asdu": 1,
+    "asdu": [
+      {
+        "svid": "MU01",
+        "smpcnt": 0,
+        "confrev": 1,
+        "smpsynch": 2,
+        "samples": [
+          {"value": 1000},
+          {"value": -500},
+          {"value": -500},
+          {"value": 0},
+          {"value": 23000},
+          {"value": -11500},
+          {"value": -11500},
+          {"value": 0}
+        ]
+      }
+    ]
+  }
+
 Event type: POP3
 ----------------
 
