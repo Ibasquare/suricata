@@ -1302,6 +1302,14 @@ app-layer:
         dp: 44818
         sp: 44818
 
+    # SCADA IEC 60870-5-104 telecontrol protocol support
+    iec104:
+      enabled: no
+      detection-ports:
+        dp: 2404
+      # Maximum number of APDUs waiting to be inspected and logged.
+      #max-tx: 256
+
     ntp:
       enabled: yes
 

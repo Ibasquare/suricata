@@ -6697,6 +6697,10 @@
                                     "description": "Errors encountered parsing HTTP/2",
                                     "$ref": "#/$defs/stats_applayer_error"
                                 },
+                                "iec104": {
+                                    "description": "Errors encountered parsing IEC 60870-5-104 protocol",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
                                 "ike": {
                                     "description": "Errors encountered parsing IKE protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
@@ -6884,6 +6888,10 @@
                                     "type": "integer",
                                     "description": "Number of flows for HTTP/2"
                                 },
+                                "iec104": {
+                                    "type": "integer",
+                                    "description": "Number of flows for IEC 60870-5-104 protocol"
+                                },
                                 "ike": {
                                     "type": "integer",
                                     "description": "Number of flows for IKE protocol"
@@ -7062,6 +7070,10 @@
                                 "http2": {
                                     "type": "integer",
                                     "description": "Number of transactions for HTTP/2"
+                                },
+                                "iec104": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for IEC 60870-5-104 protocol"
                                 },
                                 "ike": {
                                     "type": "integer",

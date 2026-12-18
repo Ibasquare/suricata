@@ -124,6 +124,7 @@ pub mod ffi;
 pub mod flow;
 pub mod goose;
 pub mod http2;
+pub mod iec104;
 pub mod ldap;
 pub mod lzma;
 pub mod mime;

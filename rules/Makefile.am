@@ -12,6 +12,7 @@ files.rules \
 ftp-events.rules \
 http-events.rules \
 http2-events.rules \
+iec104-events.rules \
 imap-events.rules \
 ipsec-events.rules \
 kerberos-events.rules \
