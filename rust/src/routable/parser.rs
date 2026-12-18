@@ -407,15 +407,15 @@ pub(crate) mod tests {
 
     /// A version 2 message as libiec61850 sends it, with a signature
     /// after the payload.
-    pub(crate) fn message_v2(spdu_id: u8, payload: &[u8], iv: &[u8]) -> Vec<u8> {
+    pub(crate) fn message_v2(spdu_id: u8, payload: &[u8], init_vector: &[u8]) -> Vec<u8> {
         let mut m = vec![0x01, 0x40, spdu_id, 24, 0x80, 18];
         m.extend_from_slice(&(20 + payload.len() as u32).to_be_bytes());
         m.extend_from_slice(&5u32.to_be_bytes()); // SPDU number
         m.extend_from_slice(&2u16.to_be_bytes());
         m.extend_from_slice(&[0, 0, 0, 0, 0, 0]); // key times
         m.extend_from_slice(&7u32.to_be_bytes());
-        m.push(iv.len() as u8);
-        m.extend_from_slice(iv);
+        m.push(init_vector.len() as u8);
+        m.extend_from_slice(init_vector);
         m.extend_from_slice(&(payload.len() as u32).to_be_bytes());
         m.extend_from_slice(payload);
         m.extend_from_slice(&[0x85, 0x10]);
