@@ -1325,6 +1325,18 @@ app-layer:
       # Largest TSDU reassembled from COTP data TPDUs, in octets.
       #max-tsdu-size: 131072
 
+    # IEEE C37.118.2 synchrophasor data transfer, between PMUs and PDCs
+    c37118:
+      enabled: no
+      tcp:
+        detection-ports:
+          dp: 4712
+      udp:
+        detection-ports:
+          dp: 4712, 4713
+      # Maximum number of frames waiting to be inspected and logged.
+      #max-tx: 256
+
     ntp:
       enabled: yes
 

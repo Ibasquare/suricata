@@ -7627,6 +7627,14 @@
                                     "description": "Errors encountered parsing BitTorrent DHT protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
                                 },
+                                "c37118_tcp": {
+                                    "description": "Errors encountered parsing C37.118/TCP protocol",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
+                                "c37118_udp": {
+                                    "description": "Errors encountered parsing C37.118/UDP protocol",
+                                    "$ref": "#/$defs/stats_applayer_error"
+                                },
                                 "dcerpc_tcp": {
                                     "description": "Errors encountered parsing DCERPC/TCP protocol",
                                     "$ref": "#/$defs/stats_applayer_error"
@@ -7817,6 +7825,14 @@
                                 "bittorrent_dht": {
                                     "type": "integer",
                                     "description": "Number of flows for BitTorrent DHT protocol"
+                                },
+                                "c37118_tcp": {
+                                    "type": "integer",
+                                    "description": "Number of flows for C37.118/TCP protocol"
+                                },
+                                "c37118_udp": {
+                                    "type": "integer",
+                                    "description": "Number of flows for C37.118/UDP protocol"
                                 },
                                 "dcerpc_tcp": {
                                     "type": "integer",
@@ -8012,6 +8028,14 @@
                                 "bittorrent_dht": {
                                     "type": "integer",
                                     "description": "Number of transactions for BitTorrent DHT protocol"
+                                },
+                                "c37118_tcp": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for C37.118/TCP protocol"
+                                },
+                                "c37118_udp": {
+                                    "type": "integer",
+                                    "description": "Number of transactions for C37.118/UDP protocol"
                                 },
                                 "dcerpc_tcp": {
                                     "type": "integer",

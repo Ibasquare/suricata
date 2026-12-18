@@ -118,6 +118,7 @@ pub mod snmp;
 pub mod applayertemplate;
 pub mod asn1;
 pub mod bittorrent_dht;
+pub mod c37118;
 pub mod dhcp;
 pub mod enip;
 pub mod feature;
