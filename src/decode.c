@@ -708,6 +708,7 @@ void DecodeRegisterPerfCounters(DecodeThreadVars *dtv, ThreadVars *tv)
     dtv->counter_eth = StatsRegisterCounter("decoder.ethernet", &tv->stats);
     dtv->counter_arp = StatsRegisterCounter("decoder.arp", &tv->stats);
     dtv->counter_goose = StatsRegisterCounter("decoder.goose", &tv->stats);
+    dtv->counter_sv = StatsRegisterCounter("decoder.sv", &tv->stats);
     dtv->counter_ethertype_unknown = StatsRegisterCounter("decoder.unknown_ethertype", &tv->stats);
     dtv->counter_chdlc = StatsRegisterCounter("decoder.chdlc", &tv->stats);
     dtv->counter_raw = StatsRegisterCounter("decoder.raw", &tv->stats);

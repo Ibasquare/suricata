@@ -160,6 +160,7 @@ static void RegisterUnittests(void)
     StatsRegisterTests();
     DecodeEthernetRegisterTests();
     DecodeGOOSERegisterTests();
+    DecodeSVRegisterTests();
     DecodeCHDLCRegisterTests();
     DecodePPPRegisterTests();
     DecodeVLANRegisterTests();

@@ -112,6 +112,7 @@ enum PktSrcEnum {
 #include "decode-mpls.h"
 #include "decode-arp.h"
 #include "decode-goose.h"
+#include "decode-sv.h"
 
 #include "util-validate.h"
 
@@ -466,6 +467,7 @@ struct PacketL3 {
         IPV6Hdr *ip6h;
         ARPHdr *arph;
         GOOSEHdr *gooseh;
+        SVHdr *svh;
     } hdrs;
     /* IPv4 and IPv6 are mutually exclusive */
     union {
@@ -1014,6 +1016,25 @@ static inline bool PacketIsGOOSE(const Packet *p)
     return p->l3.type == PACKET_L3_GOOSE;
 }
 
+static inline const SVHdr *PacketGetSV(const Packet *p)
+{
+    DEBUG_VALIDATE_BUG_ON(p->l3.type != PACKET_L3_SV);
+    return p->l3.hdrs.svh;
+}
+
+static inline SVHdr *PacketSetSV(Packet *p, const uint8_t *buf)
+{
+    DEBUG_VALIDATE_BUG_ON(p->l3.type != PACKET_L3_UNKNOWN);
+    p->l3.type = PACKET_L3_SV;
+    p->l3.hdrs.svh = (SVHdr *)buf;
+    return p->l3.hdrs.svh;
+}
+
+static inline bool PacketIsSV(const Packet *p)
+{
+    return p->l3.type == PACKET_L3_SV;
+}
+
 static inline IGMPHdr *PacketSetIGMP(Packet *p, const uint8_t *buf)
 {
     DEBUG_VALIDATE_BUG_ON(p->l4.type != PACKET_L4_UNKNOWN);
@@ -1064,6 +1085,7 @@ typedef struct DecodeThreadVars_
     StatsCounterId counter_igmp;
     StatsCounterId counter_arp;
     StatsCounterId counter_goose;
+    StatsCounterId counter_sv;
     StatsCounterId counter_ethertype_unknown;
 
     StatsCounterId counter_sll;
@@ -1248,6 +1270,7 @@ int DecodeTEMPLATE(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, 
 int DecodeNSH(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
 int DecodeARP(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
 int DecodeGOOSE(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
+int DecodeSV(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
 int DecodeIGMP(ThreadVars *, DecodeThreadVars *, Packet *, const uint8_t *, uint32_t);
 
 #ifdef UNITTESTS
@@ -1569,6 +1592,9 @@ static inline bool DecodeNetworkLayer(ThreadVars *tv, DecodeThreadVars *dtv,
             break;
         case ETHERNET_TYPE_GOOSE:
             DecodeGOOSE(tv, dtv, p, data, len);
+            break;
+        case ETHERNET_TYPE_SV:
+            DecodeSV(tv, dtv, p, data, len);
             break;
         case ETHERNET_TYPE_MPLS_UNICAST:
         case ETHERNET_TYPE_MPLS_MULTICAST:

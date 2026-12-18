@@ -8546,6 +8546,28 @@
                                         }
                                     }
                                 },
+                                "sv": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "asdu_count_mismatch": {
+                                            "type": "integer",
+                                            "description": "Number of Sampled Values packets with a noASDU that differs from the number of ASDUs sent"
+                                        },
+                                        "invalid_length": {
+                                            "type": "integer",
+                                            "description": "Number of Sampled Values packets with a length smaller than the header or past the end of the packet"
+                                        },
+                                        "invalid_pdu": {
+                                            "type": "integer",
+                                            "description": "Number of Sampled Values packets with a PDU that is not a valid savPdu"
+                                        },
+                                        "pkt_too_small": {
+                                            "type": "integer",
+                                            "description": "Number of Sampled Values packets too small for the header"
+                                        }
+                                    }
+                                },
                                 "tcp": {
                                     "type": "object",
                                     "additionalProperties": false,
@@ -8734,6 +8756,10 @@
                         "sll2": {
                             "type": "integer",
                             "description": "The number of SLL2 frames encountered"
+                        },
+                        "sv": {
+                            "type": "integer",
+                            "description": "Number of IEC 61850 Sampled Values packets decoded"
                         },
                         "tcp": {
                             "type": "integer",

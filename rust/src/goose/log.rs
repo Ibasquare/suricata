@@ -30,7 +30,7 @@ const TIME_QUALITY_CLOCK_NOT_SYNCHRONIZED: u8 = 0x20;
 const TIME_QUALITY_ACCURACY: u8 = 0x1f;
 
 /// Format a UtcTime like the EVE timestamps, with microseconds.
-fn format_utc_time(t: &[u8]) -> Option<String> {
+pub(crate) fn format_utc_time(t: &[u8]) -> Option<String> {
     let (secs, usecs, _) = utc_time(t)?;
     let format = format_description!("[year]-[month]-[day]T[hour]:[minute]:[second]");
     let ts = time::OffsetDateTime::from_unix_timestamp(secs as i64).ok()?;

@@ -178,4 +178,10 @@ alert pkthdr any any -> any any (msg:"SURICATA GOOSE invalid PDU"; decode-event:
 alert pkthdr any any -> any any (msg:"SURICATA GOOSE unsupported PDU"; decode-event:goose.unsupported_pdu; classtype:protocol-command-decode; sid:2200136; rev:1;)
 alert pkthdr any any -> any any (msg:"SURICATA GOOSE data set entries mismatch"; decode-event:goose.dataset_entries_mismatch; classtype:protocol-command-decode; sid:2200137; rev:1;)
 
-# next sid is 2200138
+# Sampled Values
+alert pkthdr any any -> any any (msg:"SURICATA SV packet too small"; decode-event:sv.pkt_too_small; classtype:protocol-command-decode; sid:2200138; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA SV invalid length"; decode-event:sv.invalid_length; classtype:protocol-command-decode; sid:2200139; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA SV invalid PDU"; decode-event:sv.invalid_pdu; classtype:protocol-command-decode; sid:2200140; rev:1;)
+alert pkthdr any any -> any any (msg:"SURICATA SV ASDU count mismatch"; decode-event:sv.asdu_count_mismatch; classtype:protocol-command-decode; sid:2200141; rev:1;)
+
+# next sid is 2200142

@@ -123,7 +123,7 @@ pub enum GooseData<'a> {
     },
 }
 
-fn fail<T>(i: &[u8], kind: ErrorKind) -> IResult<&[u8], T> {
+pub(crate) fn fail<T>(i: &[u8], kind: ErrorKind) -> IResult<&[u8], T> {
     Err(Err::Error(make_error(i, kind)))
 }
 
@@ -160,7 +160,7 @@ fn parse_ber_length(i: &[u8]) -> IResult<&[u8], usize> {
 }
 
 /// A BER tag, length and value. GOOSE only uses single octet tags.
-fn parse_tlv(i: &[u8]) -> IResult<&[u8], (u8, &[u8])> {
+pub(crate) fn parse_tlv(i: &[u8]) -> IResult<&[u8], (u8, &[u8])> {
     let (i, tag) = be_u8(i)?;
     if tag & 0x1f == 0x1f {
         return fail(i, ErrorKind::Tag);
@@ -170,7 +170,7 @@ fn parse_tlv(i: &[u8]) -> IResult<&[u8], (u8, &[u8])> {
     Ok((i, (tag, value)))
 }
 
-fn expect_tlv(i: &[u8], tag: u8) -> IResult<&[u8], &[u8]> {
+pub(crate) fn expect_tlv(i: &[u8], tag: u8) -> IResult<&[u8], &[u8]> {
     let (rem, (t, value)) = parse_tlv(i)?;
     if t != tag {
         return fail(i, ErrorKind::Tag);
@@ -178,7 +178,7 @@ fn expect_tlv(i: &[u8], tag: u8) -> IResult<&[u8], &[u8]> {
     Ok((rem, value))
 }
 
-fn optional_tlv(i: &[u8], tag: u8) -> IResult<&[u8], Option<&[u8]>> {
+pub(crate) fn optional_tlv(i: &[u8], tag: u8) -> IResult<&[u8], Option<&[u8]>> {
     if i.first() == Some(&tag) {
         let (i, value) = expect_tlv(i, tag)?;
         return Ok((i, Some(value)));

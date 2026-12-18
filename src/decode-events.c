@@ -690,6 +690,24 @@ const struct DecodeEvents_ DEvents[] = {
             GOOSE_DATASET_ENTRIES_MISMATCH,
     },
 
+    /* SAMPLED VALUES EVENTS */
+    {
+            "decoder.sv.pkt_too_small",
+            SV_PKT_TOO_SMALL,
+    },
+    {
+            "decoder.sv.invalid_length",
+            SV_INVALID_LENGTH,
+    },
+    {
+            "decoder.sv.invalid_pdu",
+            SV_INVALID_PDU,
+    },
+    {
+            "decoder.sv.asdu_count_mismatch",
+            SV_ASDU_COUNT_MISMATCH,
+    },
+
     /* GENERIC EVENTS */
     {
             "decoder.too_many_layers",

@@ -251,6 +251,12 @@ enum {
     GOOSE_UNSUPPORTED_PDU,          /**< goose pdu is a GSE management pdu */
     GOOSE_DATASET_ENTRIES_MISMATCH, /**< goose numDatSetEntries differs from the values sent */
 
+    /* SAMPLED VALUES EVENTS */
+    SV_PKT_TOO_SMALL,       /**< sv packet smaller than its header */
+    SV_INVALID_LENGTH,      /**< sv length smaller than its header or past the packet */
+    SV_INVALID_PDU,         /**< sv pdu is not a valid savPdu */
+    SV_ASDU_COUNT_MISMATCH, /**< sv noASDU differs from the ASDUs sent */
+
     /* generic events */
     GENERIC_TOO_MANY_LAYERS,
 
